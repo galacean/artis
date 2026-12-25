@@ -135,7 +135,50 @@ Lorsque `contextRecovery` est configuré, Artis gère la perte et la récupérat
 
 L'hôte fournit `assetImportProvider` pour les imports locaux d'images, de vidéos et d'Effects. Utilisez `artis.screenshot.generateByItemIds()` pour les captures d'écran partielles. Les HTML Cards sont rastérisées à leur taille courante avant d'être combinées avec d'autres éléments.
 
+### Captures de cartes
+
+Un export d’affiche tient généralement compte de la rotation et du recadrage sur le canevas. Pour annoter un bouton web, capturez la zone visible de la carte au moment du clic. Utilisez `artis.screenshot` dans les deux cas.
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` renvoie une URL de données PNG avant transformation de la scène. Par défaut, avec `fail`, le groupe contenant une carte impossible à capturer renvoie `undefined`. Les autres groupes peuvent être exportés. L’option `placeholder` dessine un symbole d’image manquante au même endroit. `cardCaptureStyle` s’applique uniquement pendant la capture.
+
+Les cartes HTML isolées du SDK nécessitent des scripts et des modules Blob. Avec ESM, conservez `dist/capture/` pour le chargement lors de la première capture. Un hôte Node qui sert ses propres aperçus HTTP peut importer `captureAssets` depuis `@galacean/artis/capture`. Ajoutez le contenu de `bridge` comme script intégré à la fin de la réponse initiale de l’iframe et servez `renderer` comme module JavaScript à cette même URL avec `?__artis_capture=v1`. Appliquez aux deux le contrôle d’accès et la CSP de l’aperçu. Les pages tierces isolées doivent intégrer le script de capture.
+
 Pour les déploiements UMD, chargez d'abord le runtime GE, puis les plugins dans l'ordre des dépendances, et Artis en dernier. `editor-gizmo` dépend des plugins GUI, rich-text et multimédia. Consultez la [référence UMD du paquet](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn) pour les noms globaux et un exemple de script complet. Hébergez vous-même les ressources CDN en production.
+
+### Annoter des objets dans une visionneuse Artis App
+
+Au montage d’une visionneuse de confiance, utilisez la propriété facultative `DocumentContext.annotation`. On peut marquer la diapositive active sur le canevas ou via un bouton de la visionneuse. L’appel à `request()` ouvre un brouillon modifiable. La tâche démarre à l’envoi par l’utilisateur.
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+Enregistrez une surface par carte et gardez les identifiants stables pour chaque version du document. `hitTest([x, y], signal)` reçoit des coordonnées relatives à la zone visible, de `[0, 0]` en haut à gauche à `[1, 1]` en bas à droite. La réponse peut être asynchrone. Après 350 ms, Artis utilise un repère ordinaire du canevas. Le champ facultatif `rect` exprime gauche, haut, largeur et hauteur dans ces mêmes unités. Limitez `metadata` aux données que l’utilisateur accepte de partager.
+
+Le champ `controls` du résultat permet de proposer une couleur, un curseur, une liste ou un interrupteur. Traitez `preview`, `preview-original` et `reset` dans `applyControl(id, value, phase)` pour prévisualiser, comparer et rétablir. N’enregistrez pas l’aperçu temporaire dans l’œuvre. Le message contient les valeurs initiales et proposées des champs modifiés.
 
 ## Liste de vérification de l'intégration
 

@@ -34,13 +34,13 @@ If objects move or swap places inside a marked region, review the region before 
 
 ## Point out changes on the canvas
 
-Choose **Annotate** on the left. Click to place a pin or drag a rectangle. Describe the change and press Enter to add it to the chat. For example, mark a headline and a button on the same page, then add “Keep the date and location” and send both notes together.
+Choose **Annotate** on the left. Click to place a pin or drag a rectangle. Describe the change and press Enter to add it to the chat. For example, mark the headline with “Change to Lakeside Ride” and the button with “Make the background orange”. Add “Keep the date and location” in the composer and send both notes together.
 
 Select a pin or a draft note to edit or reposition it. Remove notes in the composer. After switching tools, select **Resume note** above the composer to continue editing. Escape cancels editing and a second press exits the tool. Draft notes stay with their conversation in the current tab and survive a failed send. If you reload before receiving confirmation, retrying checks for the original run first. An accepted run resumes without starting a duplicate. Reselect any ordinary file attachments after reloading. A message supports up to 12 notes. The numbered preview uses one attachment slot. Canvas exports omit the marks.
 
 Artis captures the visible page when you place a pin or finish drawing a box. If you scroll between notes, each view appears in its own panel in one numbered image. Include the control name or original text. If the view changes after a reload, return to the original view or reposition the note. Artis tells you when only an outline is available. Sent notes and their preview remain in chat history.
 
-Select a heading or button in a published UI Design page to preview text color, font size, bold and alignment. Hold Show original to compare. Adding the note restores the page and keeps the proposed values for the agent. In a slide deck, choose Annotate beside the page controls to include the current page number and file path.
+Select a heading or button in a published UI Design page to preview text color, font size, bold and alignment. Hold **Show original** to compare. Adding the note restores the page and keeps the proposed values for the agent. In a slide deck, choose **Annotate** beside the page controls to include the current page number and file path.
 
 ## Conversation Is Not a Canvas Change
 

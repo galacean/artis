@@ -176,9 +176,9 @@ button.onclick = () => surface?.request({ target: current() });
 return () => surface?.dispose();
 ```
 
-Register one surface per card. Keep object IDs stable within a document revision. The coordinates in `hitTest([x, y], signal)` go from zero to one within the visible card. Optional bounds use the same units for left, top, width and height. After 350 ms the app falls back to a regular canvas mark. Include only shareable data in `metadata`.
+Register one surface per card. Keep object IDs stable within a document revision. The coordinates in `hitTest([x, y], signal)` range from `[0, 0]` at the top left of the visible card to `[1, 1]` at the bottom right. The optional `rect` uses the same units for left, top, width and height. The handler can return a promise. After 350 ms the app falls back to a regular canvas mark. Include only shareable data in `metadata`.
 
-Return color, range, select or toggle controls with the hit. Handle `preview`, `preview-original` and `reset` in `applyControl(id, value, phase)`. Keep previews separate from saved work. The message contains the previous and proposed values for changed fields.
+Use `controls` in the hit result to offer a color picker, range slider, dropdown or toggle. Handle `preview`, `preview-original` and `reset` in `applyControl(id, value, phase)`. Keep previews separate from saved work. The message contains the previous and proposed values for changed fields.
 
 ## Integration Checklist
 

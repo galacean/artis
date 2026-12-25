@@ -132,7 +132,50 @@ artis.command.executePlan([
 
 本地圖片、影片和 Effect 匯入透過宿主提供的 `assetImportProvider` 完成。區域性截圖可使用 `artis.screenshot.generateByItemIds()`；HTML Card 會先按當前尺寸柵格化，再與其他元素組合。
 
+### 卡片截圖
+
+匯出海報時，通常要保留畫布上的旋轉和裁切效果。標註網頁按鈕時，則需要點選當下卡片內的可見區域。兩種截圖都可以用 `artis.screenshot` 取得。
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` 會傳回尚未套用場景變換的 PNG 資料 URL。預設策略 `fail` 會讓無法擷取卡片的群組傳回 `undefined`，其他群組仍可繼續匯出。`placeholder` 會在原位置顯示缺圖符號。`cardCaptureStyle` 僅在擷取期間生效。
+
+SDK 建立的隔離 HTML 卡片需允許指令碼和 Blob 模組。使用 ESM 時請保留 `dist/capture/`，首次截圖時會按需載入。自行提供 HTTP 預覽的 Node 宿主可從 `@galacean/artis/capture` 匯入 `captureAssets`，將 `bridge` 內容作為行內指令碼附加至 iframe 入口回應末尾，並對該入口的 `?__artis_capture=v1` 請求提供 `renderer` JavaScript 模組。兩者均沿用預覽的存取控制與 CSP。隔離的第三方頁面需自行接入截圖指令碼。
+
 UMD 部署須先載入 GE runtime，再按依賴順序載入外掛，最後載入 Artis。`editor-gizmo` 依賴 GUI、rich-text 和 multimedia 外掛；各外掛全域性名稱及完整指令碼示例見[包級參考](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn)。生產環境請自託管 CDN 資源。
+
+### 在 Artis App 閱讀器中接入標註
+
+在可信任閱讀器的掛載函式中使用選用的 `DocumentContext.annotation`。使用者可以透過畫布工具點選目前投影片，也可以按閱讀器的標註按鈕。`request()` 會開啟可編輯的草稿，使用者確認傳送後才建立任務。
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+每張卡片可註冊一個 Surface。同一版本內的物件 ID 應保持穩定。`hitTest([x, y], signal)` 接收卡片可見區域的相對座標，左上為 `[0, 0]`，右下為 `[1, 1]`。可非同步傳回結果，超過 350 毫秒就改用一般畫布標註。選用的 `rect` 以相同比例填寫左、上、寬、高。`metadata` 只放使用者願意分享的必要資訊。
+
+命中結果的 `controls` 可宣告顏色、範圍、下拉式選單和開關。用 `applyControl(id, value, phase)` 處理 `preview`、`preview-original` 和 `reset`，分別用於預覽、比對原樣及還原。請勿將暫時預覽寫入作品。訊息只保留變更欄位的原值和目標值。
 
 ## 接入清單
 

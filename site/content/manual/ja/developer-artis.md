@@ -135,7 +135,50 @@ artis.command.executePlan([
 
 ホストは、ローカルの画像、動画、および Effect のインポート用に `assetImportProvider` を提供します。部分的なスクリーンショットには `artis.screenshot.generateByItemIds()` を使用してください。HTML Card は、他の要素と合成される前に現在のサイズでラスタライズされます。
 
+### カードのスクリーンショット
+
+ポスターの書き出しにはキャンバスでの回転や切り抜きを反映し、Web ページのボタンへの注釈にはクリック時にカード内で見えていた範囲を使います。どちらも `artis.screenshot` で取得できます。
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` はシーン変換前の PNG データ URL を返します。既定の `fail` ではカードを撮影できないグループが `undefined` を返し、他のグループの書き出しは続行できます。`placeholder` は元の位置に欠落を示す記号を描きます。`cardCaptureStyle` は撮影時だけ適用されます。
+
+SDK が作成する隔離 HTML カードではスクリプトと Blob モジュールを許可します。ESM では初回撮影時に読み込む `dist/capture/` を残してください。独自の HTTP プレビューを提供する Node ホストは `@galacean/artis/capture` から `captureAssets` をインポートし、iframe のエントリーレスポンス末尾に `bridge` の内容をインラインスクリプトとして追加します。同じ URL への `?__artis_capture=v1` リクエストには `renderer` を JavaScript モジュールとして返します。両方にプレビューのアクセス制御と CSP を適用します。隔離された外部ページには撮影用スクリプトの組み込みが必要です。
+
 UMD デプロイメントでは、最初に GE ランタイムを読み込み、次に依存関係の順序でプラグインを読み込み、最後に Artis を読み込んでください。`editor-gizmo` は GUI、リッチテキスト、およびマルチメディアのプラグインに依存しています。グローバル名と完全なスクリプト例については、[パッケージ UMD リファレンス](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn)を参照してください。本番環境では CDN アセットをセルフホストしてください。
+
+### Artis App のビューアーで注釈を有効にする
+
+信頼できるビューアーのマウント関数で、任意の `DocumentContext.annotation` を使います。スライドの現在のページをキャンバスから選択するか、ビューアーのボタンで `request()` を呼び出すと編集可能な下書きが開きます。ユーザーが送信するとタスクが作成されます。
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+カードごとに Surface を 1 つ登録できます。同じ文書バージョン内でオブジェクト ID を維持します。`hitTest([x, y], signal)` には表示領域の左上を `[0, 0]`、右下を `[1, 1]` とした相対座標が渡ります。非同期で応答でき、350 ミリ秒を過ぎると通常のキャンバス注釈に切り替わります。任意の `rect` に左端、上端、幅、高さを同じ単位で指定します。`metadata` にはユーザーが共有を認めた情報だけを含めてください。
+
+ヒット結果の `controls` には色、範囲、選択リスト、スイッチを指定できます。`applyControl(id, value, phase)` でプレビューの `preview`、元の表示との比較の `preview-original`、復元の `reset` を処理します。一時的なプレビューは作品に保存しません。メッセージには変更した項目の元の値と希望の値が含まれます。
 
 ## 統合チェックリスト
 
