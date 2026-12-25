@@ -135,7 +135,11 @@ If you changed the Web port, update `--app-url`. To use a specific CLI executabl
 | CLI, backend entry points, skills or bundled resources | [Test the distribution](#source-and-artifact-tests) to check that the built entry points run and bundled files are present |
 | Combined site and App deployment | Follow the [Pages guide](../site/README.md#build-and-preview) to check navigation and pairing under the target path |
 
-Install Chromium before the first run of `pnpm ci:verify`. Run it before opening a pull request. It includes `pnpm lint` and `pnpm test:scripts`. [CI](../.github/workflows/ci.yml) also runs `pnpm check:connect-package --all-packages`. Pull requests check Pages under `/preview/fork/`. The [deployment workflow](../.github/workflows/deploy-site.yml) calls the same CI checks with the production site path and publishes the verified artifact.
+Install Chromium and FFmpeg before the first run. The workspace tests use `ffmpeg` and `ffprobe` on your `PATH` to create a short video, read its metadata and extract a poster. Install FFmpeg with `sudo apt-get update && sudo apt-get install -y ffmpeg` on Ubuntu or `brew install ffmpeg` on macOS.
+
+Run `pnpm ci:verify` before opening a pull request. It includes `pnpm lint` and `pnpm test:scripts`. [CI](../.github/workflows/ci.yml) also runs `pnpm check:connect-package --all-packages`.
+
+Opening, reopening, or pushing changes to a pull request starts CI, cancels any previous run for that PR, and checks Pages under `/preview/fork/`. Branch pushes do not start a separate CI run. Tag pushes run checks independently. On pushes to `main`, the [deployment workflow](../.github/workflows/deploy-site.yml) calls the same CI checks with the production site path and publishes the verified artifact.
 
 ### Artis browser tests
 
