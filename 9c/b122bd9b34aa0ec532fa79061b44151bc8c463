@@ -1,0 +1,26 @@
+.github/workflows/commitlint.yml
+  s_a4591f6dfb7fde::t_b446637b7bcd52 1-58
+CONTRIBUTING.md
+  s_a4591f6dfb7fde::t_b446637b7bcd52 21
+CONTRIBUTING-zh_CN.md
+  s_a4591f6dfb7fde::t_b446637b7bcd52 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "9cb122bd9b34aa0ec532fa79061b44151bc8c463",
+  "prompts": {},
+  "sessions": {
+    "s_a4591f6dfb7fde": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac3b-7c71-7d52-9890-3255f7b5a22e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_b446637b7bcd52": 2
+  }
+}
