@@ -1,0 +1,26 @@
+docs/developing-zh_CN.md
+  s_a4591f6dfb7fde::t_965808e7fadf69 139-141
+.github/workflows/ci.yml
+  s_a4591f6dfb7fde::t_965808e7fadf69 44-50
+docs/developing.md
+  s_a4591f6dfb7fde::t_965808e7fadf69 138-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "b42da77bb3b431f6b2d5bc77ee0ea94d655aceae",
+  "prompts": {},
+  "sessions": {
+    "s_a4591f6dfb7fde": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac3b-7c71-7d52-9890-3255f7b5a22e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_965808e7fadf69": 11
+  }
+}
