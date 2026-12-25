@@ -1,0 +1,252 @@
+packages/plugins/src/ui-design/web/ui-design-card.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 7-8,58-64,319,322-323,610,612-615,645-647,650-669
+apps/web/src/features/collaboration/workspace-canvas-session.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 3,14-15,19-22,31-35,37-38,41-46,56-70
+  s_f7c46f6b950ee1::t_eab88aab68c024 71-74
+apps/web/src/shared/i18n/locales/ko.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 489-508
+packages/artis/README-zh_CN.md
+  s_f7c46f6b950ee1::t_ae6c1b4272b914 177-182
+packages/app-server/src/storage/database.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 64,67-70,258-262
+packages/app-server/tests/runtime-resources.artifact.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 4,9-15
+  s_f7c46f6b950ee1::t_dc8cd38a994400 16
+tests/acceptance/annotation-alignment.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-171
+packages/app-server/src/storage/message-store.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 24,89,112,131-136,142,159-168,278-283
+apps/web/src/features/annotations/preview.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-208
+apps/web/src/features/canvas/canvas-left-toolbar.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 12-13,87,92,167,184,191-200
+packages/app-protocol/src/api.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 157-159,171-174
+  s_f7c46f6b950ee1::t_f8d35c8c514774 175-176
+packages/app-protocol/src/conversation.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 42-82,103
+apps/web/src/features/annotations/surface.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-103
+packages/artis/tests/e2e/cases/card-capture/index.html
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-5
+packages/artis/tests/consumer/consumer.ts.fixture
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 201-205
+site/content/manual/en/agent-context.md
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 33-44
+apps/web/src/shared/i18n/locales/en.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 514-533
+packages/app-server/src/http/document-preview-routes.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-2,10,34-36,43-65
+packages/artis/rollup.config.js
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-3,23-42,49-50,52-53,70,77
+site/content/manual/zh-CN/agent-context.md
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 33-44
+apps/web/src/shared/i18n/locales/uk.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 492-511
+apps/web/src/features/chat/chat-composer.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 2,14-15,33-35,41-69,72-74,76,82,93-94,96-97
+packages/app-server/tests/document-preview.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 73-86,104
+apps/web/src/features/annotations/geometry.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-80
+apps/web/src/features/annotations/controls.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-46
+apps/web/src/features/chat/use-agent-run.test.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 108-121
+apps/web/src/shared/i18n/locales/fr.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 491-510
+apps/web/src/shared/i18n/locales/th.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 489-508
+packages/app-server/tests/annotations.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-117
+packages/app-client/src/client.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 5,260-267,486-488
+  s_f7c46f6b950ee1::t_749858e9005192 489
+packages/artis/capture/bridge.js
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-74
+apps/web/src/features/chat/chat-log.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 41
+apps/web/src/shared/i18n/locales/ja.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 489-508
+apps/web/src/shared/i18n/locales/zh-CN.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 535-554
+apps/web/src/features/chat/use-agent-run.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 25,49,52,156-158,512-529,565,569,575,608-619,629,642,655
+apps/web/src/features/composer/composer-shell.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 40,61,77
+apps/web/src/shared/i18n/locales/ar.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 494-513
+packages/app-server/src/http/conversation-routes.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 5,72-92
+packages/artis/package.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 11,19-22
+packages/artis/src/features/html-card/html-capture-runtime.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 66-68
+apps/web/src/features/annotations/surface.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-61
+apps/web/src/shared/i18n/locales/ru.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 492-511
+packages/app-server/src/http/document-capture.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-14
+packages/artis/tests/e2e/run-browser-tests.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 57-61
+packages/artis/tests/unit/features/html-card/document-runtime.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 48-49
+packages/artis/src/features/screenshot/types.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 45-48,58-62
+packages/app-client/src/renderer/annotation.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-32
+apps/web/src/features/canvas/use-artis-canvas-bridge.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 29,56-57,406-408,467,480,582,584,624,629,756-759,989,1017,1214-1216,1503-1504
+packages/app-client/src/renderer/types.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 20
+packages/app-server/src/runs/run-service.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-2,132,143-144,146,257,294,333-335,407-408,437-438,541-556,562,585,627-632,804,811
+packages/artis/tests/e2e/cases/card-capture/main.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-90
+scripts/accept.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 5
+docs/app-service-integration-zh_CN.md
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 106-118
+apps/web/src/features/annotations/frames.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-99
+apps/web/src/shared/i18n/locales/pt.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 491-510
+apps/web/src/shared/i18n/locales/es.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 491-510
+apps/web/src/features/annotations/session.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-400
+apps/web/src/shared/upload-attachments.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 2,4,32-55
+  s_f7c46f6b950ee1::t_78a7a847b58f0b 56
+packages/app-protocol/src/validation/runs.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 6,42-97,114-115,170-188
+  s_f7c46f6b950ee1::t_aaa84447a1a1bf 189
+packages/artis/src/features/html-card/document-runtime.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 10,51-54,56,61-65,72
+packages/artis/src/features/html-card/types.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 56
+packages/plugins/src/ui-design/web/annotations.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-109
+packages/plugins/src/ui-design/web/canvas.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 2,7,9,276
+packages/artis/capture/assets.d.mts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-2
+site/content/manual/zh-CN/developer-artis.md
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 133-153,157-178
+  s_f7c46f6b950ee1::t_ecc082c1199a0b 179
+packages/app-server/scripts/copy-runtime-resources.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 4,9-10
+tests/acceptance/annotations.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-818
+packages/artis/src/core/plugin/io-plugin.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 3,23,85,92,98,108,835,838-844,883,1087,1095,1143-1144,1172-1174,1176-1177,1180-1181,1183-1190,1192-1193,1195-1198,1200,1203
+apps/web/src/features/annotations/geometry.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-147
+apps/web/src/features/annotations/annotations.css
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-150
+apps/web/src/shared/i18n/locales/tr.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 490-509
+packages/artis/src/features/html-card/capture-assets.d.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-2,4-5
+  s_f7c46f6b950ee1::t_ae6c1b4272b914 3
+apps/web/src/features/code-workspace/document-card.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 3,46-48,63,65
+scripts/tests/accept.test.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 10
+tests/acceptance/ui-intent.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 95,108,276-301,303,324,332-406
+packages/artis/README.md
+  s_f7c46f6b950ee1::t_ae6c1b4272b914 159-164
+packages/artis/src/features/html-card/card-capture.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1,23-29,32,53-54,182,209-211
+apps/web/src/features/annotations/annotation-layer.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-219
+apps/web/src/features/chat/user-message.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 13,29,39
+apps/web/src/shared/upload-attachments.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1,3,18-37
+apps/web/src/app/workspace.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 38,45-46,174-180,182-184,186-187,198,204,215-217,289,339,362
+apps/web/src/features/canvas/artis-canvas.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 13-14,125,144-149,162,420
+packages/app-server/package.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 41
+packages/app-server/src/runtimes/openai/index.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 523,540,546
+packages/artis/capture/assets.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-8
+docs/annotation-plan-zh_CN.md
+  s_f7c46f6b950ee1::t_b474288b66a97b 3
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-2,4-145
+site/content/manual/en/developer-artis.md
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 138-157,160-181
+  s_f7c46f6b950ee1::t_2219add251dc05 182
+packages/app-server/src/runs/annotations.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-46
+packages/app-client/src/renderer/index.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 6
+apps/web/src/features/annotations/frames.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-71
+apps/web/src/features/canvas/canvas-tools-overlay.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 22,53,423,466-467,488
+apps/web/src/features/annotations/context.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-77
+packages/artis/scripts/audit-tarball-consumer.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 27,46-52
+packages/artis/src/features/html-card/iframe-capture.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-103
+tests/acceptance/slides.mjs
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 47,109-125,156
+apps/web/src/features/annotations/scene.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-68
+apps/web/src/features/canvas/canvas-session.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 13
+apps/web/src/features/annotations/session.test.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-359
+apps/web/src/features/annotations/context.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-115
+docs/app-service-integration.md
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 106-118
+apps/web/src/features/annotations/annotation-list.tsx
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 1-88
+apps/web/src/shared/i18n/locales/zh-TW.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 489-508
+apps/web/src/features/canvas/ui-design-card.test.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 12,34-39,145,410
+apps/web/src/features/collaboration/workspace-canvas-session.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 118-120
+apps/daemon/src/runtimes/agy/index.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 3,89-90
+apps/web/src/shared/i18n/locales/de.json
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 490-509
+packages/artis/src/features/screenshot/screenshot-service.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 3,5,28-60,88,237-264
+  s_f7c46f6b950ee1::t_88cf4021787cdc 265
+packages/plugins/src/slides/index.ts
+  s_f7c46f6b950ee1::t_0cbd0f29e8df07 58,109-126,154
+pnpm-lock.yaml
+  s_f7c46f6b950ee1::t_0b341b17e530f5 489-491
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "3a3665878f426fdb36265676ff57085909eff484",
+  "prompts": {},
+  "sessions": {
+    "s_f7c46f6b950ee1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b89-9040-7a72-b96f-28ddede2b96b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0cbd0f29e8df07": 1,
+    "t_8fcf2df04ffeac": 1,
+    "t_ae6c1b4272b914": 1,
+    "t_b474288b66a97b": 1
+  }
+}
