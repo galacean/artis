@@ -41,6 +41,13 @@ jobs:
 
       - run: pnpm --filter @galacean/artis exec playwright install --with-deps chromium
 
+      - name: Install FFmpeg for workspace video tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          command -v ffmpeg
+          command -v ffprobe
+
       - run: pnpm ci:verify
         env:
           # Type-aware ESLint loads the root TypeScript project and exceeds a 2 GiB heap.
