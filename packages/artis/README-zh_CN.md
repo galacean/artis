@@ -174,6 +174,12 @@ import type { ArtisOptions } from '@galacean/artis'
 
 `@galacean/artis/core`、`@galacean/artis/utils`、`@galacean/artis/artis`、`@galacean/artis/features` 和 `@galacean/artis/shared` 都不是公共子路径。
 
+### 截取 HTML 卡片
+
+调用 `await artis.screenshot.captureCard(id, { cardCaptureMode: 'viewport' })` 可以截取已挂载卡片的当前可见区域，得到 PNG 数据 URL。截图失败时默认返回 `undefined`。
+
+直接部署 ESM 构建产物时，请将 `dist/capture/` 和 `dist/index.mjs` 一起部署。提供隔离 HTML 预览的 Node 宿主可以从 `@galacean/artis/capture` 导入 `captureAssets`。接入方式和失败处理见[卡片截图](https://github.com/galacean/artis/blob/HEAD/site/content/manual/zh-CN/developer-artis.md#卡片截图)。
+
 ## 文档
 
 - [Artis 开发文档导览](https://github.com/galacean/artis/blob/HEAD/site/content/manual/zh-CN/developer-overview.md)

@@ -19,6 +19,7 @@ import { pasteToCanvas } from './canvas-paste';
 import { classifySelection, resolveContextSelectionAction, shouldKeepContextSelection, supportsCanvasLayersPanel } from './canvas-selection-model';
 import { triggerDownload } from './canvas-export-service';
 import { useCanvasEscapeVersion } from './canvas-escape-manager';
+import { useAnnotations } from '../annotations/session';
 
 type MenuPosition = { x: number; y: number } | null
 
@@ -49,6 +50,7 @@ export function CanvasToolsOverlay (props: CanvasToolsOverlayProps): React.JSX.E
   const [menuPos, setMenuPos] = useState<MenuPosition>(null);
   const [menuSelection, setMenuSelection] = useState<ContextMenuSelection | null>(null);
   const [canvasBounds, setCanvasBounds] = useState<DOMRect | undefined>(undefined);
+  const annotations = useAnnotations();
   const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
   const [filesOpen, setFilesOpen] = useState(false);
   const [hiddenLayersPanelIds, setHiddenLayersPanelIds] = useState<Set<string>>(() => new Set());
@@ -418,7 +420,7 @@ export function CanvasToolsOverlay (props: CanvasToolsOverlayProps): React.JSX.E
           setMenuSelection(null);
         }}
       />
-      <CanvasElementToolbar
+      {!annotations?.active && <CanvasElementToolbar
         projectId={props.projectId}
         conversationId={props.conversationId}
         onManagePlugins={props.onManagePlugins}
@@ -461,8 +463,8 @@ export function CanvasToolsOverlay (props: CanvasToolsOverlayProps): React.JSX.E
         layersPanelSupported={layersPanelSupported}
         layersPanelVisible={layersPanelVisible}
         onToggleLayersPanel={toggleLayersPanel}
-      />
-      <CanvasSelectionToolbar
+      />}
+      {!annotations?.active && <CanvasSelectionToolbar
         locked={locked}
         disabled={disabled}
         selectedIds={bridge.selectedIds}
@@ -483,7 +485,7 @@ export function CanvasToolsOverlay (props: CanvasToolsOverlayProps): React.JSX.E
         layersPanelSupported={layersPanelSupported}
         layersPanelVisible={layersPanelVisible}
         onToggleLayersPanel={toggleLayersPanel}
-      />
+      />}
       {uploadDialogOpen && (
         <CanvasUploadDialog
           onImport={file => {

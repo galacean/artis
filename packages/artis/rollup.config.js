@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
 import { getBanner, getPlugins } from '../../scripts/rollup-config-helper';
 import pkg from './package.json';
 
@@ -17,17 +20,37 @@ const globals = {
 };
 const external = Object.keys(globals);
 const banner = getBanner(pkg);
-const plugins = getPlugins(pkg);
+// Vite's ?raw imports are also used in the SDK's standalone Rollup builds.
+const rawCaptureAssets = {
+  name: 'artis-capture-assets',
+  async resolveId (id) {
+    if (!id.endsWith('?raw')) return null;
+    const { captureAssets } = await import(pathToFileURL(resolve('capture/assets.mjs')).href);
+
+    if (id === '@zumer/snapdom?raw') return captureAssets.renderer + '?raw';
+    if (id.endsWith('/capture/bridge.js?raw')) return captureAssets.bridge + '?raw';
+    return null;
+  },
+  load (id) {
+    if (!id.endsWith('?raw')) return null;
+    const file = id.slice(0, -4);
+
+    this.addWatchFile(file);
+    return { code: 'export default ' + JSON.stringify(readFileSync(file, 'utf8')), moduleSideEffects: false };
+  },
+};
+const plugins = [rawCaptureAssets, ...getPlugins(pkg)];
 
 export default () => {
   return [
     {
       input: 'src/index.ts',
       output: [{
-        file: pkg.module,
+        dir: 'dist',
+        entryFileNames: 'index.mjs',
         format: 'es',
-        // Store dynamic imports in a single published ESM artifact.
-        inlineDynamicImports: true,
+        // Load the sandbox capture code on the first isolated card screenshot.
+        chunkFileNames: 'capture/[name]-[hash].mjs',
         banner,
         sourcemap: true,
       }, {
@@ -44,13 +67,14 @@ export default () => {
       output: {
         file: pkg.browser,
         format: 'umd',
+        inlineDynamicImports: true,
         name: 'artis',
         banner,
         sourcemap: true,
         globals,
       },
       external,
-      plugins: getPlugins(pkg, { min: true }),
+      plugins: [rawCaptureAssets, ...getPlugins(pkg, { min: true })],
     },
   ];
 };

@@ -39,6 +39,47 @@ export type UpdateConversationRequest = {
   title: string;
 }
 
+export type AnnotationPoint = [number, number];
+export type AnnotationMetadataValue = string | number | boolean | null;
+export type AnnotationMetadata = Record<string, AnnotationMetadataValue>;
+export type AnnotationControlValue = string | boolean | number;
+/** Viewer object identity is scoped to the real canvas item in elementIds. */
+export type AnnotationSubject = {
+  surfaceId: string;
+  id: string;
+  label?: string;
+  role?: string;
+  metadata?: AnnotationMetadata;
+  version?: string;
+  /** Left, top, width and height in fractions of the owning card. */
+  rect?: [number, number, number, number];
+};
+export type AnnotationControlChange = {
+  id: string;
+  label: string;
+  reference?: string;
+  previous: AnnotationControlValue;
+  value: AnnotationControlValue;
+};
+export type CanvasAnnotation = {
+  id: string;
+  text: string;
+  space: 'element' | 'canvas';
+  elementIds: string[];
+  /** One point or the four corners in clockwise order. Element coordinates are normalized. */
+  points: AnnotationPoint[];
+  label?: string;
+  workId?: string;
+  generationId?: string;
+  subject?: AnnotationSubject;
+  controls?: AnnotationControlChange[];
+};
+
+export type CanvasAnnotations = {
+  notes: CanvasAnnotation[];
+  schematic?: boolean;
+};
+
 /** Persistent and replayable message records in session history. */
 export type ChatMessageRecord = {
   id: string;
@@ -59,6 +100,7 @@ export type ChatMessageRecord = {
   endedAt?: string;
   attachments?: AssetAttachment[];
   canvasElementIds?: string[];
+  annotations?: CanvasAnnotations & { hasPreview?: boolean };
 }
 
 /** Retrieve the collection of message records from the session message history. */

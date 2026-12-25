@@ -37,7 +37,7 @@ export function ComposerShell ({ state, execution, placeholder, disabled, attach
   const onDrop = (event: DragEvent<HTMLDivElement>): void => {
     event.preventDefault();
     setDragging(false);
-    state.appendFiles(Array.from(event.dataTransfer.files));
+    if (!attachmentDisabled) { state.appendFiles(Array.from(event.dataTransfer.files)); }
   };
 
   return (
@@ -58,7 +58,7 @@ export function ComposerShell ({ state, execution, placeholder, disabled, attach
             return <span key={key} className={thumbnail ? 'composer-attachment-thumb' : ''}>
               {thumbnail ? <img src={thumbnail} alt={file.name} /> : <Icon name='attach' />}
               <span className='composer-attachment-name'>{file.name}</span>
-              <button type='button' aria-label={t('composer:composerShell.remove', { value1: file.name })} onClick={() => state.removeFile(index)}><Icon name='close' /></button>
+              <button type='button' disabled={attachmentDisabled} aria-label={t('composer:composerShell.remove', { value1: file.name })} onClick={() => state.removeFile(index)}><Icon name='close' /></button>
             </span>;
           })}
         </div>}
@@ -74,7 +74,7 @@ export function ComposerShell ({ state, execution, placeholder, disabled, attach
           {leadingSlot}
           <ExecutionAvatarMenu activeProfileId={execution.providerProfileId} daemonOnline={execution.daemonOnline} profiles={execution.providerProfiles} runtimeId={execution.runtimeId} runtimes={execution.runtimes} onOpenSettings={execution.onOpenSettings} onProviderProfileChange={execution.onProviderProfileChange} onRefreshRuntimes={execution.onRefreshRuntimes} onRuntimeChange={execution.onRuntimeChange} />
           {extraSlot}
-          <input ref={fileRef} type='file' multiple hidden onChange={event => {
+          <input ref={fileRef} type='file' multiple hidden disabled={attachmentDisabled} onChange={event => {
             if (event.target.files) {
               state.appendFiles(Array.from(event.target.files));
             }

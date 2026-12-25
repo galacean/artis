@@ -156,6 +156,12 @@ import type { ArtisOptions } from '@galacean/artis'
 
 `@galacean/artis/core`, `@galacean/artis/utils`, `@galacean/artis/artis`, `@galacean/artis/features`, and `@galacean/artis/shared` are not public subpaths.
 
+### Capture an HTML card
+
+Use `await artis.screenshot.captureCard(id, { cardCaptureMode: 'viewport' })` to capture the visible area of a mounted card as a PNG data URL. If capture fails, the default result is `undefined`.
+
+When deploying the ESM build directly, keep `dist/capture/` alongside `dist/index.mjs`. Node hosts serving isolated HTML previews can import `captureAssets` from `@galacean/artis/capture`. See [Card screenshots](https://github.com/galacean/artis/blob/HEAD/site/content/manual/en/developer-artis.md#card-screenshots) for setup and failure handling.
+
 ## Documentation
 
 - [Integrate the Artis canvas](https://github.com/galacean/artis/blob/HEAD/site/content/manual/en/developer-artis.md)

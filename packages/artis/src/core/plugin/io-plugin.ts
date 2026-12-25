@@ -1,5 +1,6 @@
 import { snapshotGeometryComponent, geometryComponentData, geometryExportFit } from '../item/geometry-projection';
 import {
+  getItemViewTransform,
   ShapeComponent,
   Box2,
   spec,
@@ -19,7 +20,7 @@ import { GeneratorType } from '../types';
 import type { ItemSchema } from '../types';
 import { AssetType } from '../asset';
 import type { AssetManager } from '../asset';
-import type { ItemService, ViewService } from '../service';
+import type { InteractionService, ItemService, ViewService } from '../service';
 import type { ArtisPlugin } from './plugin-system';
 import { FrameItem, EffectsItem, ArtisItemType } from '../item';
 import type { ArtisItem } from '../item';
@@ -81,18 +82,20 @@ export class IOPlugin implements ArtisPlugin {
   private assetManager: AssetManager | null = null;
   private renderer: Renderer | null = null;
   private viewService: ViewService | null = null;
+  private interaction?: Pick<InteractionService, 'getPixelPositionByViewPoint'>;
 
   /**
    * Activate the plugin, injecting Store / AssetManager / Renderer / ViewService dependencies.
    *
    * @param host The set of dependencies provided by the host.
    */
-  activate (host: { serializeCustomItem?: ItemService['serializeCustomItem']; store: BaseStore; assetManager: AssetManager; renderer: Renderer; viewService: ViewService }): void {
+  activate (host: { serializeCustomItem?: ItemService['serializeCustomItem']; store: BaseStore; assetManager: AssetManager; renderer: Renderer; viewService: ViewService; interactionService?: Pick<InteractionService, 'getPixelPositionByViewPoint'> }): void {
     this.serializeCustomItem = host.serializeCustomItem;
     this.store = host.store;
     this.assetManager = host.assetManager;
     this.renderer = host.renderer;
     this.viewService = host.viewService;
+    this.interaction = host.interactionService;
   }
 
   /** Disable the plugin and clear all dependencies. */
@@ -102,6 +105,7 @@ export class IOPlugin implements ArtisPlugin {
     this.assetManager = null;
     this.renderer = null;
     this.viewService = null;
+    this.interaction = undefined;
   }
 
   /**
@@ -828,9 +832,16 @@ export class IOPlugin implements ArtisPlugin {
     // Artboard exports must clip to the artboard itself; otherwise overflowing children enlarge the export canvas.
     // The entry point for taking a screenshot of the board uses the board ID, allowing for a stable use of the board's pixel grid.
     const frameExportTarget = this.resolveFrameExportTarget(requestedIds);
+    const boxes = this.exportPixelBoxes(itemIds);
     const unionBox = frameExportTarget
       ? getPixelBoxBySchema(frameExportTarget.toSchema(false))
-      : this.computeSelectedItemsPixelBox(itemIds);
+      : new Box2();
+
+    if (!frameExportTarget) {
+      for (const box of boxes.values()) {
+        if (!box.isEmpty()) { unionBox.union(box); }
+      }
+    }
     let previewSize: spec.vec2;
 
     if (options?.sceneSize) {
@@ -869,7 +880,7 @@ export class IOPlugin implements ArtisPlugin {
         continue;
       }
 
-      const transform = this.computeExportTransform(artisItem, unionBox, xRatio, yRatio);
+      const transform = this.computeExportTransform(artisItem, boxes.get(artisItem.id), unionBox, xRatio, yRatio);
 
       if (!transform) {
         continue;
@@ -1073,6 +1084,7 @@ export class IOPlugin implements ArtisPlugin {
   /**
    * Convert the element's pixel attributes to world transformation for the export scene.
    * @param artisItem Business layer element
+   * @param itemBox Pixel bounds from this selection snapshot.
    * @param unionBox Select the union of the selected elements.
    * @param xRatio X axis represents world units per pixel.
    * @param yRatio Y axis represents world units per pixel.
@@ -1080,6 +1092,7 @@ export class IOPlugin implements ArtisPlugin {
    */
   private computeExportTransform (
     artisItem: ArtisItem,
+    itemBox: Box2 | undefined,
     unionBox: Box2,
     xRatio: number,
     yRatio: number,
@@ -1127,9 +1140,8 @@ export class IOPlugin implements ArtisPlugin {
       return undefined;
     }
 
-    // itemBox.center centers the element (rotation invariant), translates relative to unionBox's center, and converts to world coordinates.
-    const schema = artisItem.toSchema(false);
-    const itemBox = getPixelBoxBySchema(schema);
+    // Use the same snapshot for placement and cropping.
+    if (!itemBox || itemBox.isEmpty()) { return; }
     const center = itemBox.getCenter();
     const unionCenter = unionBox.getCenter();
     const worldPosition = new Vector3(
@@ -1157,36 +1169,38 @@ export class IOPlugin implements ArtisPlugin {
   }
 
   /**
-   * Calculate the union of the pixel bounding boxes of the selected elements.
-   * @param itemIds The selected element ID list
-   * @returns Create an empty bounding box if there are no valid elements.
+   * Snapshot live positions so grouped children include the group offset even before
+   * their stored positions are updated. This does not mutate the canvas.
+   * @param ids Element IDs after expanding container subtrees.
    */
-  private computeSelectedItemsPixelBox (itemIds: string[]): Box2 {
-    const store = this.store;
-
-    if (!store) {
-      return new Box2();
-    }
-
+  private exportPixelBoxes (ids: string[]): Map<string, Box2> {
+    const items = new Map(this.store?.items.map(item => [item.id, item]));
     const schemas: ItemSchema[] = [];
 
-    for (const id of itemIds) {
-      const schema = store.items.find(i => i.id === id)?.toSchema(false);
+    for (const id of ids) {
+      const item = items.get(id);
 
-      if (schema) {
-        schemas.push(schema);
+      if (!item) { continue; }
+      const schema = item.toSchema(false);
+
+      if (item.parentId != null && items.get(item.parentId)?.type === ArtisItemType.GROUP &&
+        this.interaction && this.viewService && this.renderer) {
+        const playerItem = getPlayerItemById(this.renderer.player.getCompositions()[0], item.vfxItemId);
+        const view = playerItem && getItemViewTransform(playerItem, this.viewService.size, false);
+        const p = view?.transformPoint(new Vector3(0.5, 0.5, 1));
+
+        if (p && p.z !== 0) {
+          const center = this.interaction.getPixelPositionByViewPoint(new Vector2(p.x / p.z, p.y / p.z));
+
+          if (Number.isFinite(center.x) && Number.isFinite(center.y)) {
+            schema.property.position = [center.x, center.y];
+          }
+        }
       }
+      schemas.push(schema);
     }
 
-    const unionBox = new Box2();
-
-    for (const box of getPixelBoxBySchemas(schemas).values()) {
-      if (!box.isEmpty()) {
-        unionBox.union(box);
-      }
-    }
-
-    return unionBox;
+    return getPixelBoxBySchemas(schemas);
   }
 
   /**

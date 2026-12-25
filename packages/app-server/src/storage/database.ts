@@ -61,7 +61,12 @@ CREATE TABLE IF NOT EXISTS messages (
   ended_at INTEGER,
   attachments_json TEXT,
   canvas_element_ids_json TEXT,
+  annotations_json TEXT,
   UNIQUE(conversation_id, position)
+);
+CREATE TABLE IF NOT EXISTS message_annotation_previews (
+  message_id TEXT PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE,
+  png BLOB NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS messages_by_request_role ON messages(conversation_id, client_request_id, role) WHERE client_request_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS assistant_message_by_run ON messages(run_id) WHERE run_id IS NOT NULL;
@@ -250,6 +255,11 @@ export class AgentDatabase {
       connection.pragma('foreign_keys = ON');
       connection.pragma('busy_timeout = 5000');
       connection.exec(SCHEMA);
+      const columns = connection.pragma('table_info(messages)') as { name: string }[];
+
+      if (!columns.some(column => column.name === 'annotations_json')) {
+        connection.exec('ALTER TABLE messages ADD COLUMN annotations_json TEXT');
+      }
       const integrity = connection.pragma('quick_check', { simple: true });
 
       if (integrity !== 'ok') {

@@ -10,7 +10,7 @@ export type CanvasSessionOptions = {
   projectId: string;
   client: Pick<AppClient, 'getCanvas'>;
   getItems(): ItemSchema[];
-  getSnapshot(items?: ItemSchema[]): Promise<CanvasSnapshot>;
+  getSnapshot(): Promise<CanvasSnapshot>;
   onStatus(status: CanvasSaveStatus): void;
   onError(message?: string): void;
   onSnapshot(snapshot: CanvasSnapshot): void;

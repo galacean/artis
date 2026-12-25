@@ -1,6 +1,6 @@
 import type { CardTypeConfig, ItemSchema } from '@galacean/artis';
 import { createProjectDocumentResources, mountDocument } from '@galacean/artis-app-client/renderer';
-import type { DocumentDescriptor } from '@galacean/artis-app-client/renderer';
+import type { ViewerAnnotations, DocumentDescriptor } from '@galacean/artis-app-client/renderer';
 import { describeDocument } from '@galacean/artis-app-protocol';
 import { packageResource } from './use-package-cards';
 import type { MountPackage } from './use-package-cards';
@@ -43,7 +43,9 @@ export function workspaceDocumentContext(projectId: string, item: Pick<ItemSchem
     }, resources,
   };
 }
-export function workspaceCardType(projectId: string, type = 'artis.workspace', mountPackage?: MountPackage): CardTypeConfig {
+export function workspaceCardType(
+  projectId: string, type: string, annotations: (id: string) => ViewerAnnotations, mountPackage?: MountPackage,
+): CardTypeConfig {
   const mounted = new WeakMap<HTMLElement, () => void>();
 
   return {
@@ -58,9 +60,9 @@ export function workspaceCardType(projectId: string, type = 'artis.workspace', m
             preview.style.cssText = 'width:100%;height:100%;overflow:auto';
             container.append(preview);
             const metadata = item.getExtension('artisWorkspace');
-            const context = workspaceDocumentContext(projectId, { id: item.id, name: item.name, extension: {
+            const context = { annotation: annotations(item.id), ...workspaceDocumentContext(projectId, { id: item.id, name: item.name, extension: {
               artisWorkspace: metadata, artisFile: type === PROJECT_FILE_CARD ? item.getExtension('artisFile') : undefined,
-            } });
+            } }) };
             const resource = packageResource(context.document);
 
             if (resource && mountPackage) {

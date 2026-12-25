@@ -2,6 +2,7 @@ import { PROTOCOL_VERSION } from '@galacean/artis-agent-sdk/protocol';
 import type { CanvasCommandResult, CanvasContextUpdate } from '@galacean/artis-agent-sdk/protocol';
 import { HEALTH_PATH } from '@galacean/artis-app-protocol';
 import type {
+  RunReceiptResponse,
   CancelRunResponse,
   CanvasRenderResult,
   CanvasExportResult,
@@ -256,6 +257,14 @@ export class AppClient {
   async deleteConversation (projectId: string, conversationId: string): Promise<void> {
     await this.request(`/v1/projects/${encodeURIComponent(projectId)}/conversations/${encodeURIComponent(conversationId)}`, { method: 'DELETE', expectJSON: false });
   }
+  async getAnnotationPreview(projectId: string, conversationId: string, clientRequestId: string, signal?: AbortSignal): Promise<Blob> {
+    const response = await this.transport.fetch(`/v1/projects/${encodeURIComponent(projectId)}/conversations/${encodeURIComponent(conversationId)}/annotation-previews/${encodeURIComponent(clientRequestId)}`, { signal });
+
+    if (!response.ok) { throw await this.createRequestError(response, projectId); }
+
+    return response.blob();
+  }
+
   /** Read historical messages in batches. Pass `before` to load earlier messages. Set `includeRunHistory` to `false` to skip task event replay. */
   async getMessages (projectId: string, conversationId: string, before?: number, signal?: AbortSignal, options: { includeRunHistory?: boolean } = {}): Promise<MessageListResponse> {
     if (this.runHistoryConversationId !== conversationId) {
@@ -472,6 +481,10 @@ export class AppClient {
   /** Restore access to existing upstream media tasks to avoid re-submitting generation requests. */
   async repollMediaTask (taskId: string): Promise<MediaTaskResponse> {
     return this.request(`/v1/media/tasks/${encodeURIComponent(taskId)}/repoll`, { method: 'POST' });
+  }
+
+  async getRunReceipt(projectId: string, conversationId: string, clientRequestId: string, signal?: AbortSignal): Promise<RunReceiptResponse> {
+    return this.request<RunReceiptResponse>(`/v1/projects/${encodeURIComponent(projectId)}/conversations/${encodeURIComponent(conversationId)}/run-requests/${encodeURIComponent(clientRequestId)}`, { signal, projectId, conversationId });
   }
 
   /** Query the status of the task and the latest event sequence number within the conversation. */

@@ -1,3 +1,5 @@
+import { Readable } from 'node:stream';
+import { annotationContext, decodePreview, validateAnnotationTargets } from './annotations.js';
 import { isResourceReference, parseResourceReference } from '@galacean/artis-app-protocol';
 import { workspaceToolDirectory } from '@galacean/artis-workspace/node';
 import { WorkspaceError } from '@galacean/artis-workspace';
@@ -127,7 +129,7 @@ export type RunServiceOptions = {
   messageStore?: MessageStore;
   canvasStore?: CanvasRepository;
   codeWorkspaces?: WorkspaceProjectHost;
-  mediaService?: Pick<MediaService, 'openResource'> & Partial<Pick<MediaService, 'get' | 'releasePreviews' | 'readProjectImage' | 'cancel' | 'cancelTasksAndWait' | 'cancelProjectTasksAndWait' | 'cancelConversationTasksAndWait'>>;
+  mediaService?: Pick<MediaService, 'openResource'> & Partial<Pick<MediaService, 'get' | 'uploadCanvasRender' | 'releasePreviews' | 'readProjectImage' | 'cancel' | 'cancelTasksAndWait' | 'cancelProjectTasksAndWait' | 'cancelConversationTasksAndWait'>>;
   createToolEnvironment?: (runId: string, projectId: string, conversationId: string) => NodeJS.ProcessEnv;
   revokeToolAccess?: (runId: string) => void;
   findCreativeExecutionContext?: (projectId: string, conversationId: string) => CreativeExecutionContext | undefined | Promise<CreativeExecutionContext | undefined>;
@@ -138,9 +140,10 @@ export type RunServiceOptions = {
 }
 
 export type RunContinuationContext = Pick<CreateRunRequest,
-  'runtimeId' | 'agentId' | 'task' | 'locale' | 'canvasRevision' | 'canvasVersion' | 'canvasContentHash' | 'canvasSnapshot' | 'modelConfigRef' | 'runtimeModel' | 'attachments' | 'canvasElementIds'>
-  & { pluginData?: Record<string, unknown> }
+  'runtimeId' | 'agentId' | 'task' | 'locale' | 'canvasRevision' | 'canvasVersion' | 'canvasContentHash' | 'canvasSnapshot' | 'modelConfigRef' | 'runtimeModel' | 'attachments' | 'canvasElementIds' | 'annotations'>
+  & { pluginData?: Record<string, unknown>; previewRequestId?: string }
 type RunCreationOptions = {
+  previewRequestId?: string;
   creativeExecution?: CreativeExecutionContext;
   hiddenInstruction?: string;
   // Form submissions are the user's reply; the run message is model-only and not stored as a user turn.
@@ -251,7 +254,7 @@ export class RunService {
     if (request.message.length > MAX_MESSAGE_LENGTH) {
       throw new HTTPError(413, 'MESSAGE_TOO_LARGE', `Message exceeds ${MAX_MESSAGE_LENGTH} characters.`);
     }
-    if (!request.message.trim() && !request.attachments?.length && !request.canvasElementIds?.length) {
+    if (!request.message.trim() && !request.attachments?.length && !request.canvasElementIds?.length && !request.annotations) {
       throw new HTTPError(400, 'MESSAGE_REQUIRED', 'A message, attachment, or canvas reference is required.');
     }
     const existing = await this.store.findByClientRequestId(request.projectId, request.conversationId, request.clientRequestId);
@@ -288,6 +291,7 @@ export class RunService {
       if (request.canvasSnapshot.canvasRevision !== request.canvasRevision) {
         throw new HTTPError(400, 'CANVAS_SNAPSHOT_REVISION_MISMATCH', 'Canvas snapshot revision must match the Run request.');
       }
+      validateAnnotationTargets(request.annotations, canvas.items);
       let selectedIds: string[] = [];
 
       if (request.canvasElementIds?.length) {
@@ -326,6 +330,9 @@ export class RunService {
     if (!runtime) {
       throw new HTTPError(400, 'RUNTIME_NOT_FOUND', `Runtime ${request.runtimeId} is not registered.`);
     }
+    const previewRequestId = internal?.previewRequestId ?? (request.annotationPreview ? request.clientRequestId : undefined);
+    const preview = request.annotationPreview ? decodePreview(request.annotationPreview)
+      : previewRequestId ? this.options.messageStore?.annotationPreview(request.projectId, request.conversationId, previewRequestId) : undefined;
     const attachmentTexts = new Map<string, string>();
     let textBudget = 64 * 1024;
 
@@ -397,6 +404,8 @@ export class RunService {
       runtimeId: request.runtimeId,
       providerProfileId: request.modelConfigRef,
       canvasElementIds: request.canvasElementIds,
+      annotations: request.annotations,
+      annotationPreview: preview,
     });
     if (!created.created) {
       plugins?.end(runId);
@@ -425,6 +434,8 @@ export class RunService {
         ...(request.modelConfigRef ? { modelConfigRef: request.modelConfigRef } : {}),
         ...(request.runtimeModel ? { runtimeModel: request.runtimeModel } : {}),
         ...(request.attachments ? { attachments: request.attachments } : {}),
+        ...(request.annotations ? { annotations: request.annotations } : {}),
+        ...(previewRequestId ? { previewRequestId } : {}),
         ...(request.canvasElementIds ? { canvasElementIds: request.canvasElementIds } : {}),
       },
     });
@@ -527,13 +538,28 @@ export class RunService {
       if (launch.signal.aborted) {
         return { created: true, run: this.toRunRecord((await this.requireRun(created.run.runId)).run) };
       }
-      const attachmentContext = buildAttachmentContext(request.attachments, workspaceInputs, attachmentTexts) + buildCanvasReferenceContext(initialCanvasSnapshot, request.canvasElementIds);
+      // Annotation images belong to the message. Only expose a temporary copy to the active runtime.
+      let reference: AssetAttachment | undefined;
+
+      if (preview) {
+        if (codeWorkspaceEnabled) {
+          const file = await this.options.codeWorkspaces!.stagePreview(request.projectId, request.conversationId, runId, preview);
+
+          if (!file) { throw new WorkspaceError('RUN_CLOSED', '标注图交付前任务已结束。'); }
+          reference = { fileName: 'artis-annotations.png', path: file, mimeType: 'image/png', size: preview.length };
+        } else {
+          reference = await this.options.mediaService?.uploadCanvasRender?.(request.projectId, runId, Readable.from([preview]));
+        }
+      }
+      const runtimeInputs = workspaceInputs ?? request.attachments;
+      const attachmentContext = buildAttachmentContext(request.attachments, workspaceInputs, attachmentTexts) +
+        buildCanvasReferenceContext(initialCanvasSnapshot, request.canvasElementIds) + annotationContext(request.annotations, reference?.path);
       const storedTranscript = this.options.messageStore?.transcript(request.projectId, request.conversationId);
       const transcript = (storedTranscript
         ? internal?.omitUserMessage ? [...storedTranscript, { role: 'user' as const, content: request.message }] : storedTranscript
         : [{ role: 'user' as const, content: request.message }])
         .map((entry, index, all) => index === all.length - 1 && entry.role === 'user'
-          ? { ...entry, content: entry.content + attachmentContext }
+          ? { ...entry, content: request.message + attachmentContext }
           : entry);
       const launchRestorationEpoch = currentContext.projectRestoration?.epoch;
       const handle = await runtime.start({
@@ -556,7 +582,7 @@ export class RunService {
         modelConfigRef: request.modelConfigRef,
         runtimeModel: request.runtimeModel,
         transcript,
-        attachments: workspaceInputs ?? request.attachments,
+        attachments: reference ? [...(runtimeInputs ?? []), reference] : runtimeInputs,
       }, sink, {
         availability,
         invalidateAvailability: () => this.runtimeRegistry.invalidate(request.runtimeId),
@@ -596,6 +622,12 @@ export class RunService {
     }
 
     return { created: true, run: this.toRunRecord((await this.requireRun(created.run.runId)).run) };
+  }
+
+  async findRunByRequest(projectId: string, conversationId: string, clientRequestId: string): Promise<RunRecord | null> {
+    const stored = await this.store.findByClientRequestId(projectId, conversationId, clientRequestId);
+
+    return stored ? this.toRunRecord(stored) : null;
   }
 
   async getRun (runId: string, conversationId: string): Promise<RunRecord> {
@@ -769,12 +801,14 @@ export class RunService {
       canvasContentHash: context.canvasContentHash,
       canvasSnapshot: context.canvasSnapshot,
       ...(context.attachments ? { attachments: context.attachments } : {}),
+      ...(context.annotations ? { annotations: context.annotations } : {}),
       ...(context.canvasElementIds ? { canvasElementIds: context.canvasElementIds } : {}),
       ...(context.modelConfigRef ? { modelConfigRef: context.modelConfigRef } : {}),
       ...(context.runtimeModel ? { runtimeModel: context.runtimeModel } : {}),
     });
 
     return this.createRun(request, {
+      previewRequestId: context.previewRequestId,
       ...(job.sessionState === 'executing'
         ? { creativeExecution: creativeExecution ?? { sessionId: job.sessionId, briefVersion: job.briefVersion } }
         : {}),

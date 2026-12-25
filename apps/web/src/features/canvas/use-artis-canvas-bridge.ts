@@ -26,7 +26,7 @@ import type { CanvasDocumentResponse, MediaModelDescriptor } from '@galacean/art
 import { productConfig } from 'virtual:product-config';
 import type { AssetAttachment } from '@galacean/artis-app-protocol';
 import { AppClient } from '../../shared/api/app-client';
-import { LocalizedError, localizedMessage, renderMessage, useDisplayMessage } from '../../shared/i18n/react';
+import { translate as t, LocalizedError, localizedMessage, renderMessage, useDisplayMessage } from '../../shared/i18n/react';
 import type { DisplayMessage } from '../../shared/i18n/react';
 import { canvasBackgroundConfig, canvasGizmoConfigs } from './canvas-theme';
 import type { CanvasBackground } from './canvas-theme';
@@ -53,6 +53,8 @@ import {
 } from './rich-text/rich-text-bridge-adapter';
 import { workspaceCardType } from '../code-workspace/document-card';
 import { projectFileSchema, PROJECT_FILE_CARD } from '../../shared/project-file';
+import { AnnotationSurfaceRegistry } from '../annotations/surface';
+import { annotationScene } from '../annotations/scene';
 
 type OperationsOpenText = {
   openTextGizmo?(itemId: string): void;
@@ -401,6 +403,9 @@ export type ArtisCanvasBridgeState = {
   startCreate: (type: ItemCreateType) => void;
   importAsset: (input: AssetImportCommandInput) => void;
   attachProjectFile: (asset: AssetAttachment, itemId: string) => Promise<void>;
+  annotationSurfaces: AnnotationSurfaceRegistry;
+  annotationScene: () => ReturnType<typeof annotationScene>;
+  panBy: (x: number, y: number) => void;
   hitTest: (x: number, y: number) => string[];
   duplicate: (itemIds: string[], offset?: [number, number]) => void;
   deleteSelection: () => void;
@@ -459,6 +464,7 @@ export interface CanvasContribution {
     selection(): string[];
     locked(): boolean;
     flush(): Promise<void>;
+    annotations(itemId: string): import('@galacean/artis-app-client/renderer').ViewerAnnotations;
   }): {
     persistent(item: ItemSchema): boolean;
     load(items: ItemSchema[], signal: AbortSignal): Promise<void>;
@@ -471,6 +477,7 @@ const noContributions: readonly CanvasContribution[] = [];
 
 export function useArtisCanvasBridge (projectId: string, conversationId: string, initialCanvas: CanvasDocumentResponse<ItemSchema>, keyboardLocked = false, projectGone = false, contributions: readonly CanvasContribution[] = noContributions, mountPackage?: import('../code-workspace/use-package-cards').MountPackage): ArtisCanvasBridgeState {
   const canvasRef = useRef<HTMLDivElement>(null);
+  const [annotationSurfaces] = useState(() => new AnnotationSurfaceRegistry());
   const [canvasBackground, setCanvasBackground] = useState<CanvasBackground>({ type: 'theme' });
   const canvasBackgroundRef = useRef(canvasBackground);
   const artisRef = useRef<Artis | undefined>(undefined);
@@ -572,7 +579,9 @@ export function useArtisCanvasBridge (projectId: string, conversationId: string,
     let disposed = false;
     let unsubscribeTheme: (() => void) | undefined;
     const controller = new AbortController();
+    const annotations = (id: string) => annotationSurfaces.forItem(id, t('chat:mark.tool'));
     const extensions = contributions.map(plugin => plugin.connect({
+      annotations,
       artis: () => artisRef.current, selection: () => selectedIdsRef.current,
       locked: () => keyboardLockedRef.current, flush: () => flushRef.current(),
     }));
@@ -612,12 +621,12 @@ export function useArtisCanvasBridge (projectId: string, conversationId: string,
     };
     const saveOptions: CanvasSessionOptions = {
       projectId, client, getItems: exportItems,
-      getSnapshot: items => {
+      getSnapshot: () => {
         if (!bridgeInstance) {
           throw new Error('Canvas is not ready.');
         }
 
-        return items === undefined ? bridgeInstance.getSnapshot() : bridgeInstance.getSnapshotFromSchemas(items);
+        return bridgeInstance.getSnapshot();
       },
       onStatus: setSaveStatus, onError: setError, onSnapshot: setSnapshot,
     };
@@ -744,7 +753,10 @@ export function useArtisCanvasBridge (projectId: string, conversationId: string,
             throw new Error('Unable to register canvas card types.');
           }
         }
-        artisInstance.operations.registerCardTypes([workspaceCardType(projectId, 'artis.workspace', mountPackage), workspaceCardType(projectId, PROJECT_FILE_CARD, mountPackage)]);
+        artisInstance.operations.registerCardTypes([
+          workspaceCardType(projectId, 'artis.workspace', annotations, mountPackage),
+          workspaceCardType(projectId, PROJECT_FILE_CARD, annotations, mountPackage),
+        ]);
         await artisInstance.run({ items: initialCanvas.items });
         if (disposed) {
           artisInstance.dispose();
@@ -974,6 +986,7 @@ export function useArtisCanvasBridge (projectId: string, conversationId: string,
       window.removeEventListener('keydown', onCollaborationKey, true);
       controller.abort();
       for (const extension of extensions) { extension.dispose(); }
+      annotationSurfaces.clear();
       invalidateImageExpandOperation();
       expandController.dispose();
       if (expandControllerRef.current === expandController) {
@@ -1001,7 +1014,7 @@ export function useArtisCanvasBridge (projectId: string, conversationId: string,
       interactionStateRef.current = { stateId: DEFAULT_STATE_ID };
       syncSelectionRef.current = () => undefined;
     };
-  }, [projectId, initialCanvas, contributions, mountPackage]);
+  }, [projectId, initialCanvas, contributions, mountPackage, annotationSurfaces]);
 
   const withUnlockedArtis = (action: (artis: Artis) => void): void => {
     const artis = artisRef.current;
@@ -1198,6 +1211,9 @@ export function useArtisCanvasBridge (projectId: string, conversationId: string,
         }
       });
     },
+    annotationSurfaces,
+    annotationScene: () => annotationScene(artisRef.current),
+    panBy: (x, y) => artisRef.current?.view.pan(new Vector2(x, y)),
     hitTest: (x, y) => artisRef.current?.operations.hitTest(x, y) ?? [],
     importAsset: input => {
       withUnlockedArtis(artis => {
@@ -1484,7 +1500,8 @@ export function useArtisCanvasBridge (projectId: string, conversationId: string,
         return Promise.resolve(undefined);
       }
 
-      return current.screenshot.generateByItemIds(ids, { time: time ?? current.renderer.time, size: [1536, 1536], fit: 'contain' });
+      return current.screenshot.generateByItemIds(ids, { time: time ?? current.renderer.time, size: [1536, 1536], fit: 'contain',
+        cardCaptureMode: 'viewport', onCardCaptureFailure: 'placeholder' });
     },
     openTextGizmo: itemId => {
       withUnlockedArtis(artis => {

@@ -10,6 +10,7 @@ import type { MediaKind } from './model/user-attachments';
 import { writeCanvasDragPayload } from '../../shared/canvas-drag-drop';
 import type { CanvasImportKind } from '../../shared/canvas-drag-drop';
 import { projectExportURL } from '../../shared/project-asset';
+import { SentAnnotations } from '../annotations/annotation-list';
 
 const KIND_ICON: Record<MediaKind, IconName> = {
   image: 'picture',
@@ -25,7 +26,7 @@ export function UserMessage ({ message, projectId }: { message: ChatMessageRecor
     : [];
   const text = message.content;
   const copy = (): void => {
-    void navigator.clipboard.writeText(message.content).then(() => {
+    void navigator.clipboard.writeText([message.content, ...(message.annotations?.notes.map((note, i) => (i + 1) + '. ' + note.text) ?? [])].filter(Boolean).join('\n')).then(() => {
       setCopied(true); window.setTimeout(() => {
         setCopied(false);
       }, 1_200);
@@ -35,6 +36,7 @@ export function UserMessage ({ message, projectId }: { message: ChatMessageRecor
   return (
     <article id={`turn-${message.id}`} className='chat-message chat-message-user'>
       {text && <div className='user-message-bubble'>{text}</div>}
+      {message.annotations && <SentAnnotations batch={message.annotations} projectId={projectId} conversationId={message.conversationId} previewId={message.annotations.hasPreview ? message.clientRequestId : undefined} />}
       {attachments.length > 0 && (
         <div className='user-attachments'>
           {attachments.map((attachment, index) => {

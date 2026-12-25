@@ -1,8 +1,8 @@
 import type { spec } from '../../shared';
 import { ScreenshotRenderer } from './screenshot-renderer';
-import { isCardItem } from '../../core';
+import { isCardItem, type CardItem } from '../../core';
 import { deepClone } from '../../utils';
-import type { ImageExportResult, ScreenshotOptions, ScreenshotSceneOptions, ScreenshotRenderOptions, ScreenshotServiceOptions } from './types';
+import type { CardScreenshotOptions, ImageExportResult, ScreenshotOptions, ScreenshotSceneOptions, ScreenshotRenderOptions, ScreenshotServiceOptions } from './types';
 
 /** Generate independent screenshot snapshots from an element collection. */
 export class ScreenshotService {
@@ -23,6 +23,39 @@ export class ScreenshotService {
    */
   withBatch<T> (operation: () => T | Promise<T>): Promise<T> {
     return this.renderer.withBatch(operation);
+  }
+
+  /**
+   * Capture a PNG in card coordinates before scene rotation, cropping, or background compositing.
+   * @param id ID of the mounted card.
+   * @param options Pixel ratio, temporary style, capture mode, and failure handling.
+   * @returns A PNG data URL or undefined for an invalid or unavailable card.
+   */
+  async captureCard (
+    id: string,
+    options: CardScreenshotOptions = {},
+  ): Promise<string | undefined> {
+    this.assertActive();
+    const item = this.options.item.getArtisItem(id);
+
+    if (!isCardItem(item)) { return; }
+
+    return this.captureCardItem(item, options);
+  }
+
+  private async captureCardItem (item: CardItem, options: CardScreenshotOptions): Promise<string | undefined> {
+    const scene = this.options.getCurrentScene();
+    const { width, height } = item.property;
+    const image = await this.options.htmlCard.rasterize(item.id, {
+      width, height,
+      pixelRatio: options.cardPixelRatio ?? 2,
+      captureStyle: options.cardCaptureStyle,
+      captureMode: options.cardCaptureMode,
+    });
+
+    this.assertActiveScene(scene);
+    if (image != null && image !== '') { return image; }
+    if (options.onCardCaptureFailure === 'placeholder') { return cardPlaceholder(width, height); }
   }
 
   /**
@@ -52,12 +85,7 @@ export class ScreenshotService {
       if (!isCardItem(item)) {
         continue;
       }
-      const imageUrl = await this.options.htmlCard.rasterize(item.id, {
-        width: item.property.width,
-        height: item.property.height,
-        pixelRatio: options.cardPixelRatio ?? 2,
-        captureStyle: options.cardCaptureStyle,
-      });
+      const imageUrl = await this.captureCardItem(item, options);
 
       this.assertActiveScene(currentScene);
       if (imageUrl == null || imageUrl === '') {
@@ -205,4 +233,33 @@ export class ScreenshotService {
       throw new Error('[ScreenshotService] Active scene changed during capture.');
     }
   }
+}
+
+/** Keep the card geometry and stacking order with a font-independent missing-image symbol. */
+function cardPlaceholder (width: number, height: number): string | undefined {
+  const surface = document.createElement('canvas');
+  const scale = 512 / Math.max(width, height, 1);
+
+  surface.width = Math.max(1, Math.round(width * scale));
+  surface.height = Math.max(1, Math.round(height * scale));
+  const context = surface.getContext('2d');
+
+  if (!context) { return; }
+  context.fillStyle = '#e5e7eb';
+  context.fillRect(0, 0, surface.width, surface.height);
+  context.strokeStyle = '#687182';
+  context.lineWidth = 4;
+  context.strokeRect(0, 0, surface.width, surface.height);
+  context.translate(surface.width / 2, surface.height / 2);
+  const unit = Math.min(surface.width, surface.height) / 100;
+
+  context.scale(unit, unit);
+  context.lineWidth = 2;
+  context.strokeRect(-14, -10, 28, 20);
+  context.beginPath();
+  context.moveTo(-17, -15);
+  context.lineTo(17, 15);
+  context.stroke();
+
+  return surface.toDataURL('image/png');
 }

@@ -130,9 +130,52 @@ artis.command.executePlan([
 
 ## 资源、截图与 UMD
 
-本地图片、视频和 Effect 导入通过宿主提供的 `assetImportProvider` 完成。局部截图可使用 `artis.screenshot.generateByItemIds()`；HTML Card 会先按当前尺寸栅格化，再与其他元素组合。
+本地图片、视频和 Effect 导入通过宿主提供的 `assetImportProvider` 完成。局部截图可使用 `artis.screenshot.generateByItemIds()`。HTML Card 会先按当前尺寸栅格化，再与其他元素组合。
+
+### 卡片截图
+
+海报导出通常需要画布上的旋转和裁切效果。要标注网页上的按钮，则需要用户点击时卡片内部的可见区域。两种截图都可以从 `artis.screenshot` 获取。
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` 返回未应用场景变换的 PNG data URL。默认策略 `fail` 在卡片无法截图时让这一组返回 `undefined`，批量导出的其他组仍可继续。选择 `placeholder` 会在原位置绘制缺图符号。截图专用样式 `cardCaptureStyle` 只在捕获期间生效。
+
+SDK 创建的隔离 HTML 卡片需要允许脚本和 Blob 模块。使用 ESM 构建时请保留随包发布的 `dist/capture/` 资源，首次截图时会按需加载。采用自有 HTTP 预览的 Node 宿主可从 `@galacean/artis/capture` 导入 `captureAssets`，把 `bridge` 文件作为内联脚本附在 iframe 入口响应末尾，把 `renderer` 文件作为 JavaScript 模块提供给该入口的 `?__artis_capture=v1` 请求。两者沿用预览访问控制和 CSP。第三方页面未接入截图脚本时，宿主无法直接读取其隔离内容。
 
 UMD 部署须先加载 GE runtime，再按依赖顺序加载插件，最后加载 Artis。`editor-gizmo` 依赖 GUI、rich-text 和 multimedia 插件；各插件全局名称及完整脚本示例见[包级参考](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn)。生产环境请自托管 CDN 资源。
+
+### 在 Artis App 的阅读器中接入标注
+
+在可信阅读器的挂载函数里使用 `DocumentContext.annotation`。例如，一张卡片播放多页演示文稿时，用户可以用画布标注工具点选当前页，也可以点击阅读器自己的标注按钮。后一种方式通过 `request()` 打开可编辑的草稿。用户确认发送后才创建任务。
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+每张卡片可以注册一个 Surface。内部 ID 在这张卡片的同一版本中应保持稳定。`hitTest([x, y], signal)` 接收卡片可见区域内的相对坐标，左上角为 `[0, 0]`，右下角为 `[1, 1]`。它可以异步返回结果，350 毫秒后回退到普通画布标注。可选的 `rect` 按相同比例填写左、上、宽、高。只把用户愿意发送的少量信息放入 `metadata`。
+
+通过命中结果的 `controls` 可以声明颜色、范围、下拉框和开关控件。`applyControl(id, value, phase)` 处理临时预览、对比原样和恢复，分别对应 `preview`、`preview-original`、`reset`。不要将临时预览写入作品。最终消息保留被修改控件的原值和目标值。
 
 ## 接入清单
 

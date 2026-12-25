@@ -10,6 +10,8 @@ import { CanvasToolsOverlay } from './canvas-tools-overlay';
 import { SubToolMenu } from './canvas-sub-tool-menu';
 import { CanvasEscapeContext } from './canvas-escape-manager';
 import { fileImportKind, readCanvasDragPayload } from '../../shared/canvas-drag-drop';
+import { AnnotationLayer } from '../annotations/annotation-layer';
+import { useAnnotations } from '../annotations/session';
 
 type ArtisCanvasProps = {
   projectId: string;
@@ -120,6 +122,7 @@ export function ArtisCanvas ({
   const artisCanvasRef = useRef<HTMLDivElement>(null);
   const [escapeVersion, setEscapeVersion] = useState(0);
   const [lockBadgeVisible, setLockBadgeVisible] = useState(false);
+  const marks = useAnnotations();
   const disabled = status !== 'ready';
 
   const isBgTransparent = background.type === 'transparent';
@@ -138,6 +141,12 @@ export function ArtisCanvas ({
       if (event.key !== 'Escape' || !(target instanceof Node) || !artisCanvasRef.current?.contains(target)) {
         return;
       }
+      if (marks?.active) {
+        if (!event.isComposing) { marks.cancel(); }
+        event.stopPropagation();
+
+        return;
+      }
       bridge.cancelCurrentInteraction();
       setEscapeVersion(version => version + 1);
       // Prevent Escape on the canvas from reaching Artis's default state.move shortcut and competing with snapshot cancellation.
@@ -150,7 +159,7 @@ export function ArtisCanvas ({
     return () => {
       document.removeEventListener('keydown', onKeyDown, true);
     };
-  }, [bridge]);
+  }, [bridge, marks]);
 
   useEffect(() => {
     if (!locked) {
@@ -408,6 +417,7 @@ export function ArtisCanvas ({
             </div>
           </SubToolMenu>
         </div>
+        {!locked && !disabled && <AnnotationLayer />}
         <CanvasToolsOverlay projectId={projectId} conversationId={conversationId} onManagePlugins={onManagePlugins} bridge={bridge}
           locked={locked} onExport={onExport} onAddToChat={onAddToChat} />
         {bridge.cardInteractionItemId && !locked && <div className='canvas-card-interaction' role='status' aria-live='polite'>

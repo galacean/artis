@@ -45,6 +45,8 @@ describe('renderDocumentContent', () => {
 
     expect(iframe?.getAttribute('sandbox')).toBe('allow-scripts');
     expect(iframe?.getAttribute('sandbox')).not.toContain('allow-same-origin');
+    expect(iframe?.srcdoc).toContain('data-vvfx-card-capture');
+    expect(iframe?.srcdoc.length).toBeLessThan(20000);
   });
 
   test('blocks anchor navigation by default and allows explicit opt-in', () => {

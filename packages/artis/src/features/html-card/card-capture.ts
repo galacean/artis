@@ -1,3 +1,4 @@
+import { captureIframe } from './iframe-capture';
 import { snapdom } from '@zumer/snapdom';
 import type { CardHTML, CardHTMLContent } from '../../core';
 import type { CardCaptureTarget, CardRasterizeOptions } from './types';
@@ -19,10 +20,16 @@ export async function captureCardAsPng (
   root: HTMLElement,
   html: CardHTML | undefined,
   options: CardRasterizeOptions,
-): Promise<string> {
+): Promise<string | undefined> {
+  const frame = root.querySelector('iframe');
+
+  // An unreadable document must cooperate. Never retry its HTML outside the
+  // sandbox or substitute a different page for the user's live viewport.
+  if (frame && !frame.contentDocument) { return captureIframe(frame, options); }
+  if (!frame && options.captureMode === 'viewport' && html && html.content.kind !== 'dom') { return; }
   await withTimeout(waitForCardCaptureReady(root), CARD_RASTERIZE_READY_TIMEOUT);
   const capture = await createCardCaptureTarget(root, html, options);
-  const captureStyle = options.captureStyle
+  const captureStyle = options.captureStyle != null && options.captureStyle !== ''
     ? capture.target.ownerDocument.createElement('style')
     : undefined;
 
@@ -43,6 +50,8 @@ export async function captureCardAsPng (
       height: options.height,
       // Correct layout drift in the SnapDOM clone phase for iframe-based activities.
       reconcile: true,
+      ...(options.captureMode === 'viewport' && capture.target === capture.target.ownerDocument.documentElement
+        ? { clip: 'viewport' as const } : {}),
       ...options.snapdomOptions,
     });
 
@@ -170,54 +179,7 @@ async function createCardCaptureTarget (
     }
   }
 
-  const flattenedTarget = createFlattenedExistingIframeTarget(root);
-
-  return {
-    target: flattenedTarget,
-    /** Clean up the isolated copy created only for screenshot capture. */
-    cleanup: () => {
-      if (flattenedTarget !== root) {
-        flattenedTarget.remove();
-      }
-    },
-  };
-}
-
-/**
- * Clone the root node and replace the internal iframe with flat content.
- * @param root "Content root node"
- */
-function createFlattenedExistingIframeTarget (root: HTMLElement): HTMLElement {
-  const iframes = Array.from(root.querySelectorAll('iframe'));
-
-  if (iframes.length === 0) {
-    return root;
-  }
-
-  const clone = root.cloneNode(true) as HTMLElement;
-
-  Object.assign(clone.style, {
-    position: 'fixed',
-    left: '-100000px',
-    top: '0',
-    pointerEvents: 'none',
-    opacity: '1',
-    zIndex: '-1',
-  });
-
-  const clonedIframes = Array.from(clone.querySelectorAll('iframe'));
-
-  iframes.forEach((iframe, index) => {
-    const clonedIframe = clonedIframes[index];
-    const iframeContent = createFlattenedIframeContent(iframe);
-
-    if (clonedIframe != null && iframeContent) {
-      clonedIframe.replaceWith(iframeContent);
-    }
-  });
-  root.ownerDocument.body.appendChild(clone);
-
-  return clone;
+  return { target: root, cleanup: () => undefined };
 }
 
 /**
@@ -244,37 +206,9 @@ function createCardPreviewHTML (content?: CardHTMLContent): string | undefined {
 }
 
 /**
- * Create a flat alternative to the iframe document construct.
- * @param iframe The iframe element.
- */
-function createFlattenedIframeContent (iframe: HTMLIFrameElement): HTMLElement | undefined {
-  const doc = iframe.contentDocument;
-
-  if (!doc) {
-    return undefined;
-  }
-  const replacement = document.createElement('div');
-  const computedStyle = getComputedStyle(iframe);
-
-  Object.assign(replacement.style, {
-    width: computedStyle.width,
-    height: computedStyle.height,
-    display: computedStyle.display === 'none' ? 'block' : computedStyle.display,
-    overflow: 'hidden',
-    border: computedStyle.border,
-    boxSizing: computedStyle.boxSizing,
-    background: computedStyle.background,
-  });
-  Array.from(doc.head.children).forEach(child => replacement.appendChild(child.cloneNode(true)));
-  Array.from(doc.body.children).forEach(child => replacement.appendChild(child.cloneNode(true)));
-
-  return replacement;
-}
-
-/**
- * Wrap the Promise with a timeout to handle timeouts, and continue using the current loaded content after the timeout.
- * @param promise The original Promise.
- * @param timeout timeout milliseconds
+ * Continue with the loaded content when the timeout expires.
+ * @param promise Operation to wait for.
+ * @param timeout Timeout in milliseconds.
  */
 function withTimeout<T> (promise: Promise<T>, timeout: number): Promise<T | undefined> {
   return new Promise(resolve => {

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import { PROTOCOL_VERSION } from '@galacean/artis-agent-sdk/protocol';
 import { parseCreateConversationRequest, parseUpdateConversationRequest } from '@galacean/artis-app-protocol';
-import type { ConversationListResponse, ConversationResponse, MessageListResponse } from '@galacean/artis-app-protocol';
+import type { RunReceiptResponse, ConversationListResponse, ConversationResponse, MessageListResponse } from '@galacean/artis-app-protocol';
 import { HTTPError } from './errors.js';
 import { normalizeRouteError, parsePageInteger, requirePathParameter } from './route-utils.js';
 import type { ConversationStore } from '../storage/conversation-store.js';
@@ -68,6 +68,27 @@ export function createConversationRouter (conversations: ConversationStore, mess
     } catch (error) {
       next(error);
     }
+  });
+  router.get('/v1/projects/:projectId/conversations/:conversationId/run-requests/:requestId', async (request, response, next) => {
+    try {
+      const { projectId, conversationId, requestId } = request.params;
+
+      if (!messages.conversationExists(projectId, conversationId)) {
+        throw new HTTPError(404, 'CONVERSATION_NOT_FOUND', 'Conversation not found.');
+      }
+      const run = await runs.findRunByRequest(projectId, conversationId, requestId);
+
+      response.set('Cache-Control', 'no-store').json({ protocolVersion: PROTOCOL_VERSION, run } satisfies RunReceiptResponse);
+    } catch (error) {
+      next(normalizeRouteError(error));
+    }
+  });
+  router.get('/v1/projects/:projectId/conversations/:conversationId/annotation-previews/:requestId', (request, response) => {
+    const { projectId, conversationId, requestId } = request.params;
+    const image = messages.annotationPreview(projectId, conversationId, requestId);
+
+    if (!image) { throw new HTTPError(404, 'PREVIEW_MISSING', 'Annotation preview unavailable.'); }
+    response.set('Cache-Control', 'private, no-store').set('X-Content-Type-Options', 'nosniff').type('image/png').send(image);
   });
   router.get('/v1/projects/:projectId/conversations/:conversationId/messages', async (request, response, next) => {
     try {

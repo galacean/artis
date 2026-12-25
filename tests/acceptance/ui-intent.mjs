@@ -92,7 +92,7 @@ try {
   assert.equal(await page.getByRole('button', { name: /Task type/i }).count(), 0);
   assert.equal(await page.locator('.home-example').count(), 0);
   await page.reload({ waitUntil: 'domcontentloaded' });
-  if (new URL(page.url()).searchParams.get('settings') !== 'plugins') await page.goto(settings.href);
+  if (new URL(page.url()).searchParams.get('settings') !== 'plugins') await page.goto(settings.href, { waitUntil: 'domcontentloaded' });
   await dialog.getByRole('switch', { name: 'Media Generation' }).waitFor();
   await togglePlugin('Media Generation');
   await page.setViewportSize({ width: 390, height: 844 });
@@ -105,7 +105,7 @@ try {
   assert.equal(await page.getByRole('button', { name: /Task type/i }).count(), 0);
   assert.equal(await page.locator('.home-example').count(), 2);
   await page.setViewportSize({ width: 1450, height: 1000 });
-  await page.goto(settings.href);
+  await page.goto(settings.href, { waitUntil: 'domcontentloaded' });
   await togglePlugin('UI Design');
   await dialog.locator('[data-plugin-settings="ui-design"]').click();
   await dialog.getByRole('button', { name: /Default device/ }).click();
@@ -273,7 +273,34 @@ try {
   };
   await until(findFrame);
   const frame = await findFrame();
+  const checkViewport = async (view, name) => {
+    const element = await view.frameElement();
+    const image = await element.evaluate(async iframe => {
+      if (iframe.contentDocument || iframe.sandbox.contains('allow-same-origin')) throw new Error('Expected an isolated UI Design card');
+      const { port1, port2 } = new MessageChannel();
+      const result = new Promise(resolve => {
+        port1.onmessage = event => resolve(event.data);
+        setTimeout(() => resolve(null), 4000);
+      });
+      iframe.contentWindow.postMessage({ type: 'artis.capture.v1', viewport: true, pixelRatio: 1 }, '*', [port2]);
+      const bitmap = await result;
+      port1.close();
+      if (!(bitmap instanceof ImageBitmap)) throw new Error('No UI Design screenshot');
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const context = canvas.getContext('2d');
+      context.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      if (!pixels.some((v, i) => i % 4 === 0 && v < 150 && pixels[i + 3] === 255)) throw new Error('Missing content');
+      return canvas.toDataURL().split(',')[1];
+    });
+    await writeFile(path.join(path.dirname(output), name + '.png'), Buffer.from(image, 'base64'));
+    report.checks[name] = true;
+  };
   await frame.evaluate(() => { window.firstHeading = document.querySelector('h1'); });
+  await checkViewport(frame, 'draftViewport');
   await setDesignEnabled(false);
   await page.locator('.composer-agent-select').waitFor({ state: 'hidden' });
   assert.equal((await fetch(server.url + project + '/ui/context')).status, 404);
@@ -294,6 +321,7 @@ try {
   await page.reload({ waitUntil: 'domcontentloaded' });
   await until(findFrame);
   assert.equal((await cards())[0].id, draft.id);
+  await checkViewport(await findFrame(), 'publishedViewport');
   const file = server.url + project + '/views/' + published.id + '/revisions/1?file=index.html';
   assert.match(await (await fetch(file)).text(), /Join now/);
   await setDesignEnabled(true);
@@ -301,6 +329,81 @@ try {
   assert.equal((await cards()).length, 1);
   assert.equal((await cards())[0].id, draft.id);
   report.checks.disabledReloadPreservesPreviewAndDownload = true;
+  const publishedView = await findFrame();
+  const heading = publishedView.locator('h1').first();
+  const original = await heading.evaluate(el => getComputedStyle(el).fontSize);
+  await page.locator('.canvas-left-toolbar [aria-pressed]').first().click();
+  await page.locator('.annotation-layer').waitFor();
+  const titleBox = await (await publishedView.frameElement()).boundingBox();
+  const [u, v] = await heading.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return [(rect.x + 64) / innerWidth, (rect.y + rect.height / 2) / innerHeight];
+  });
+  await page.mouse.click(titleBox.x + u * titleBox.width, titleBox.y + v * titleBox.height);
+  const editor = page.locator('.annotation-editor');
+  await editor.locator('input[type="range"]:enabled').waitFor({ timeout: 5000 });
+  const appearance = () => heading.evaluate(el => {
+    const { color, fontWeight, textAlign } = getComputedStyle(el);
+    return { color, fontWeight, textAlign };
+  });
+  const before = await appearance();
+  await editor.locator('textarea').fill('Adjust only this title');
+  await editor.locator('input[type="color"]').fill('#186252');
+  await editor.getByRole('switch').click();
+  await editor.locator('.annotation-select').click();
+  await page.getByRole('option').nth(1).click();
+  await until(async () => {
+    const after = await appearance();
+    return after.color === 'rgb(24, 98, 82)' && after.fontWeight !== before.fontWeight && after.textAlign === 'center';
+  });
+  await editor.locator('input[type="range"]').press('ArrowRight');
+  const size = () => heading.evaluate(el => getComputedStyle(el).fontSize);
+  await until(async () => (await size()) !== original);
+  const compare = editor.getByRole('button', { name: 'Show original' });
+  await compare.focus();
+  await page.keyboard.down('Space');
+  await until(async () => (await size()) === original);
+  await page.keyboard.up('Space');
+  await until(async () => (await size()) !== original);
+  await page.screenshot({ path: path.join(path.dirname(output), 'controls.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; document.documentElement.dir = 'rtl'; });
+  await until(async () => {
+    const box = await editor.boundingBox();
+    return box && box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= 844;
+  });
+  assert.equal(await editor.locator('input[type="range"]').count(), 1);
+  await page.screenshot({ path: path.join(path.dirname(output), 'controls-narrow.png') });
+  await page.setViewportSize({ width: 1450, height: 1000 });
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; document.documentElement.dir = 'ltr'; });
+  await editor.locator('textarea').press('Enter');
+  await until(async () => (await size()) === original);
+  await page.locator('.annotation-row').first().waitFor();
+  const saved = await page.evaluate(() => Object.keys(sessionStorage)
+    .filter(key => key.startsWith('artis.annotations.')).flatMap(key => JSON.parse(sessionStorage[key])));
+  assert.equal(saved[0].subject.label, 'Newsletter');
+  assert.equal(saved[0].controls.length, 4);
+  assert.deepEqual(await appearance(), before);
+  assert.equal(saved[0].elementIds[0], publishedCard.id);
+  await page.keyboard.press('Escape');
+  const run = page.waitForRequest(req => req.method() === 'POST' && req.url().endsWith('/v1/runs'));
+  const feedback = await send('Only change the heading.');
+  const body = (await run).postDataJSON();
+  assert.equal(body.annotations.notes[0].subject.label, 'Newsletter');
+  const changes = Object.fromEntries(body.annotations.notes[0].controls.map(change => [change.id, change]));
+  assert.equal(changes['font-size'].previous, parseFloat(original));
+  assert.equal(changes['font-size'].value, parseFloat(original) + 1);
+  assert.equal(changes.color.value, '#186252');
+  assert.equal(changes['text-align'].value, 'center');
+  assert.equal(changes['font-weight'].value, false);
+  assert.equal(body.annotations.schematic, false);
+  assert(body.annotationPreview.startsWith('iVBORw0K'));
+  assert(!JSON.stringify(body.annotations).includes('applyControl'));
+  await feedback.sink.end('completed');
+  await page.locator('.annotation-list.sent .annotation-detail').first().waitFor();
+  await page.waitForFunction(() => document.querySelector('.annotation-thumbnail img')?.naturalWidth > 0);
+  await page.screenshot({ path: path.join(path.dirname(output), 'submitted.png') });
+  report.checks.annotationControls = true;
   if (core) {
     const corePage = await browser.newPage({ locale: 'en-US', viewport: { width: 1450, height: 1000 } });
     corePage.on('pageerror', error => errors.push(error.message));

@@ -1,3 +1,5 @@
+import { createReadStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 import { Router } from 'express';
 import { WorkspaceError } from '@galacean/artis-workspace';
 import { sendFile } from '@galacean/artis-workspace/node';
@@ -5,6 +7,7 @@ import { isDocumentPath as documentPath } from '@galacean/artis-app-protocol';
 import type { CreateDocumentPreviewRequest } from '@galacean/artis-app-protocol';
 import type { WorkspaceProjectHost } from '../workspaces/project-host.js';
 import { DocumentPreviews } from '../workspaces/document-preview.js';
+import { captureBridge, captureRenderer } from './document-capture.js';
 import { HTTPError } from './errors.js';
 
 export function createDocumentPreviewRouters(host: WorkspaceProjectHost): { files: Router; create: Router } {
@@ -28,21 +31,43 @@ export function createDocumentPreviewRouters(host: WorkspaceProjectHost): { file
       response.setHeader('Access-Control-Allow-Headers', 'Range, If-None-Match');
       response.setHeader('Referrer-Policy', 'no-referrer');
       response.setHeader('Cache-Control', 'private, max-age=0, must-revalidate');
-      response.setHeader('ETag', `"${file.hash}"`);
+      const html = filePath === grant.snapshot.entry && /\.html?$/i.test(filePath) && resource.mediaType.startsWith('text/html');
+
+      if (html) { response.vary('Sec-Fetch-Dest'); }
 
       if (request.method === 'OPTIONS') {
         response.status(204).end();
 
         return;
       }
+      const source = grant.scope;
+      const policy = `sandbox allow-scripts allow-popups allow-downloads; default-src 'none'; script-src 'unsafe-inline' ${source}; style-src 'unsafe-inline' ${source}; img-src data: blob: ${source}; font-src data: ${source}; media-src data: blob: ${source}; connect-src ${source}; worker-src blob: ${source}; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
+
+      // Only the iframe navigation gets the bridge. Read APIs, downloads and
+      // relative assets keep their original bytes, hashes and range semantics.
+      if (html && request.query.__artis_capture === 'v1') {
+        await sendFile(request, response, captureRenderer, 'text/javascript', false, { contentSecurityPolicy: policy });
+
+        return;
+      }
+      if (html && request.headers['sec-fetch-dest'] === 'iframe') {
+        response.setHeader('Content-Security-Policy', policy);
+        response.setHeader('X-Content-Type-Options', 'nosniff');
+        response.setHeader('Content-Type', resource.mediaType);
+        response.setHeader('Cache-Control', 'no-store');
+        if (request.method === 'GET') {
+          await pipeline(createReadStream(resource.path), response, { end: false });
+        }
+        response.end(captureBridge);
+
+        return;
+      }
+      response.setHeader('ETag', `"${file.hash}"`);
       if (request.headers['if-none-match'] === `"${file.hash}"`) {
         response.status(304).end();
 
         return;
       }
-      const source = grant.scope;
-      const policy = `sandbox allow-scripts allow-popups allow-downloads; default-src 'none'; script-src 'unsafe-inline' ${source}; style-src 'unsafe-inline' ${source}; img-src data: blob: ${source}; font-src data: ${source}; media-src data: blob: ${source}; connect-src ${source}; worker-src blob: ${source}; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
-
       await sendFile(request, response, resource.path, resource.mediaType, false, { contentSecurityPolicy: policy, cacheControl: 'private, max-age=0, must-revalidate' });
     })().catch(error => next(error instanceof WorkspaceError ? new HTTPError(error.status, error.code, error.message) : error));
   });

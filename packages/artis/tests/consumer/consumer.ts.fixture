@@ -198,6 +198,11 @@ artis.preferences.setPreferences(preferences.getPreferences());
 const registeredCount: number = artis.operations.registerCardTypes([{ type: 'review', label: 'Review', iconUrl: '' }]);
 const cardConfig: CardTypeConfig | undefined = artis.htmlCard.registry.get('review');
 
+const cardPng: Promise<string | undefined> = artis.screenshot.captureCard('review', { cardCaptureMode: 'viewport', cardPixelRatio: 3 });
+void cardPng;
+void artis.screenshot.generateByItemIds(['review'], { onCardCaptureFailure: 'placeholder' });
+// @ts-expect-error rasterization is internal to ScreenshotService
+void artis.htmlCard.rasterize('review', { width: 320, height: 240 });
 artis.operations.unregisterCardType('review');
 void [registeredCount, cardConfig];
 const runResult: Promise<void> = artis.run({ items: [] });
