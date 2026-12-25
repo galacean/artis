@@ -136,7 +136,9 @@ artis-connect --app-url http://localhost:3001 --data-dir .aa/connect-demo
 | CLI、后端入口、Skill 或随包分发的资源 | [验证构建产物](#源码和发布产物各自怎样验证)，确认安装后能启动和读取资源 |
 | 站点与 App 联合部署 | 按 [Pages 指南](../site/README-zh_CN.md#构建与预览)在目标子路径下检查导航和配对 |
 
-提交 PR 前运行 `pnpm ci:verify`，首次运行先安装 Chromium。这个命令已包含 `pnpm lint` 和 `pnpm test:scripts`。[CI](../.github/workflows/ci.yml) 另跑 `pnpm check:connect-package --all-packages`。PR 使用 `/preview/fork/` 子路径验收 Pages。发布时，[部署工作流](../.github/workflows/deploy-site.yml) 调用同一套 CI，按正式站点路径验收并发布通过检查的产物。
+提交 PR 前运行 `pnpm ci:verify`，首次运行先安装 Chromium。这个命令已包含 `pnpm lint` 和 `pnpm test:scripts`。[CI](../.github/workflows/ci.yml) 另跑 `pnpm check:connect-package --all-packages`。
+
+创建、重新打开或推送新提交到 PR 时，CI 会取消同一 PR 上仍在运行的旧检查，并使用 `/preview/fork/` 子路径验收 Pages。普通分支推送不会单独触发 CI。推送 Git 标签时会独立运行检查。推送到 `main` 时，[部署工作流](../.github/workflows/deploy-site.yml) 调用同一套 CI，按正式站点路径验收并发布通过检查的产物。
 
 ### Artis 浏览器 E2E
 
