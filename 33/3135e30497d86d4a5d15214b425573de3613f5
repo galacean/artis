@@ -1,0 +1,29 @@
+site/README.md
+  s_a4591f6dfb7fde::t_64d37e32cb94e8 33-35
+site/site.config.ts
+  s_a4591f6dfb7fde::t_64d37e32cb94e8 20
+site/README-zh_CN.md
+  s_a4591f6dfb7fde::t_64d37e32cb94e8 33-35
+site/tests/site-config.test.ts
+  s_a4591f6dfb7fde::t_14711f4bcfbdc0 14,56,76-84,86-87,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "333135e30497d86d4a5d15214b425573de3613f5",
+  "prompts": {},
+  "sessions": {
+    "s_a4591f6dfb7fde": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac3b-7c71-7d52-9890-3255f7b5a22e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_14711f4bcfbdc0": 6,
+    "t_64d37e32cb94e8": 6
+  }
+}
