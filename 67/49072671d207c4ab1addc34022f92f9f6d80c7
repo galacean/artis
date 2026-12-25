@@ -1,0 +1,90 @@
+site/content/manual/zh-TW/developer-artis.md
+  s_f7c46f6b950ee1::t_7c2197be41a7c6 135-154,157-178
+  s_f7c46f6b950ee1::t_8c592a55d14f9d 179
+site/content/manual/ko/agent-context.md
+  s_f7c46f6b950ee1::t_7915b9f0e387d0 33-44
+site/content/manual/pt/agent-context.md
+  s_f7c46f6b950ee1::t_c32996a6d7c265 33-44
+site/content/manual/ja/agent-context.md
+  s_f7c46f6b950ee1::t_7c2197be41a7c6 33-44
+site/content/manual/es/developer-artis.md
+  s_f7c46f6b950ee1::t_cb69324645286b 138-157,160-181
+  s_f7c46f6b950ee1::t_b72abd9fdf53ee 182
+site/content/manual/fr/developer-artis.md
+  s_f7c46f6b950ee1::t_cb69324645286b 138-157,160-181
+  s_f7c46f6b950ee1::t_54b56f44b002e9 182
+site/content/manual/de/developer-artis.md
+  s_f7c46f6b950ee1::t_7915b9f0e387d0 138-157,160-181
+  s_f7c46f6b950ee1::t_fdd36f38b0bfe8 182
+site/content/manual/tr/developer-artis.md
+  s_f7c46f6b950ee1::t_c32996a6d7c265 138-157,160-181
+  s_f7c46f6b950ee1::t_6af07abd3cea45 182
+site/content/manual/ar/agent-context.md
+  s_f7c46f6b950ee1::t_0dc302fc40ab03 33-44
+site/content/manual/en/agent-context.md
+  s_f7c46f6b950ee1::t_940cb47ab0acf5 37,43
+site/content/manual/en/developer-artis.md
+  s_f7c46f6b950ee1::t_940cb47ab0acf5 179,181
+site/content/manual/ru/developer-artis.md
+  s_f7c46f6b950ee1::t_10bb0ef8c46f68 138-157,160-181
+  s_f7c46f6b950ee1::t_7f5b5432269352 182
+site/content/manual/de/agent-context.md
+  s_f7c46f6b950ee1::t_7915b9f0e387d0 33-44
+site/content/manual/ko/developer-artis.md
+  s_f7c46f6b950ee1::t_7915b9f0e387d0 138-157,160-181
+  s_f7c46f6b950ee1::t_886362ab982b97 182
+site/content/manual/zh-TW/agent-context.md
+  s_f7c46f6b950ee1::t_7c2197be41a7c6 33-44
+site/content/manual/es/agent-context.md
+  s_f7c46f6b950ee1::t_cb69324645286b 33-44
+site/content/manual/ru/agent-context.md
+  s_f7c46f6b950ee1::t_10bb0ef8c46f68 33-44
+site/content/manual/pt/developer-artis.md
+  s_f7c46f6b950ee1::t_c32996a6d7c265 138-157,160-181
+  s_f7c46f6b950ee1::t_a42c70fc0d7487 182
+site/content/manual/uk/agent-context.md
+  s_f7c46f6b950ee1::t_10bb0ef8c46f68 33-44
+site/content/manual/ar/developer-artis.md
+  s_f7c46f6b950ee1::t_0dc302fc40ab03 138-157,160-181
+  s_f7c46f6b950ee1::t_37af2ff77745ea 182
+site/content/manual/ja/developer-artis.md
+  s_f7c46f6b950ee1::t_7c2197be41a7c6 138-157,160-181
+  s_f7c46f6b950ee1::t_afccdd32778255 182
+site/content/manual/fr/agent-context.md
+  s_f7c46f6b950ee1::t_cb69324645286b 33-44
+site/content/manual/tr/agent-context.md
+  s_f7c46f6b950ee1::t_c32996a6d7c265 33-44
+site/content/manual/uk/developer-artis.md
+  s_f7c46f6b950ee1::t_10bb0ef8c46f68 138-157,160-181
+  s_f7c46f6b950ee1::t_0d58e5b50779a3 182
+site/content/manual/th/agent-context.md
+  s_f7c46f6b950ee1::t_0dc302fc40ab03 33-44
+site/content/manual/th/developer-artis.md
+  s_f7c46f6b950ee1::t_0dc302fc40ab03 138-157,160-181
+  s_f7c46f6b950ee1::t_ea9ac3f7b1b17e 182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "6749072671d207c4ab1addc34022f92f9f6d80c7",
+  "prompts": {},
+  "sessions": {
+    "s_f7c46f6b950ee1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b89-9040-7a72-b96f-28ddede2b96b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0dc302fc40ab03": 2,
+    "t_10bb0ef8c46f68": 2,
+    "t_7915b9f0e387d0": 2,
+    "t_7c2197be41a7c6": 2,
+    "t_940cb47ab0acf5": 2,
+    "t_c32996a6d7c265": 2,
+    "t_cb69324645286b": 2
+  }
+}
