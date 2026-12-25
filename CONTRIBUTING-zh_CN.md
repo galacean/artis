@@ -17,7 +17,7 @@ pnpm install --frozen-lockfile
 - 每次改动聚焦一个目标。行为变化需有测试覆盖。
 - 修改公开 API、命令、环境要求或发布行为时，同步更新包 README 和站点文档。双语页面请同时维护两个版本，检查各自的链接。
 - 提交媒体、字体、图标等素材前，确认来源和公开使用权限。未经明确授权，请勿提交内部资料。
-- 提交信息遵循 Conventional Commits，仓库使用 commitlint 检查格式。
+- PR 标题和每条提交信息均遵循 Conventional Commits，例如 `fix(canvas): 缩放后保留选区`。CI 使用目标分支的 [commitlint 配置](./commitlint.config.mjs)。commitlint 对自动生成消息的默认豁免仅适用于提交。
 - 发起 Pull Request 前运行 `pnpm ci:verify`。按[改动范围](./docs/developing-zh_CN.md#校验)选择局部测试和 CI 单独执行的检查。
 
 ## Pull Request

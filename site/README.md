@@ -30,7 +30,9 @@ The [documentation configuration](docs.config.json) selects API versions. A firs
 
 Use the [GitHub Pages build](#github-pages) to deploy the full multilingual site, documentation data and Studio together.
 
-To host data separately, publish `site/dist/` to the site host and `site/data/` to the data host. Set `SITE_BASE_PATH` for the site path and `VITE_SITE_ORIGIN` for canonical URLs. Production builds default to the CDN prefix before `data/` in `docs.config.json` under `dataBaseUrls.production`. Set `VITE_SITE_DATA_BASE_URL` to override it. Development defaults to local data.
+By default, the site loads documentation data from `data/` under its base path. For example, a site at `/artis/` loads data from `/artis/data/`. Set `SITE_BASE_PATH` for the site path and `VITE_SITE_ORIGIN` for canonical URLs.
+
+To host data separately, publish `site/dist/` to the site host and `site/data/` to the data host. Set `dataBaseUrls.production` in `docs.config.json` to the URL prefix before `data/`. A nonblank `VITE_SITE_DATA_BASE_URL` overrides this setting. Blank values are ignored.
 
 ## GitHub Pages
 
