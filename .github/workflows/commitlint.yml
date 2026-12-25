@@ -1,0 +1,58 @@
+name: Commitlint
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commitlint-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  commitlint:
+    name: PR title and commit messages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Keep both sides of the PR in Git, but load tooling and rules from the target branch.
+      - name: Use the base revision for validation
+        run: git switch --detach "$BASE_SHA"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.10
+
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install root dependencies
+        id: install
+        run: pnpm --filter monorepo-root install --frozen-lockfile --ignore-scripts
+
+      - name: Check PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # Git-generated messages can be exempt from commitlint. A PR title always needs a type.
+          cat > .commitlint-pr-title.mjs <<'EOF'
+          import config from './commitlint.config.mjs';
+          export default { ...config, defaultIgnores: false };
+          EOF
+          printf '%s\n' "$PR_TITLE" | pnpm exec commitlint --config .commitlint-pr-title.mjs
+
+      - name: Check commit messages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA"
