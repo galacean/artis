@@ -1,0 +1,37 @@
+docs/developing-zh_CN.md
+  s_a4591f6dfb7fde::t_7d177b33c3e2fd 139-141
+.github/workflows/ci.yml
+  s_a4591f6dfb7fde::t_7d177b33c3e2fd 6,17-19
+  s_a4591f6dfb7fde::t_9af642516a2a8a 45-47
+  s_51706f3fe64a9a::t_59ff619134762a 20
+docs/developing.md
+  s_a4591f6dfb7fde::t_7d177b33c3e2fd 138-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "2cc774ebeac1537ed2879f2d98a341eb813b8256",
+  "prompts": {},
+  "sessions": {
+    "s_51706f3fe64a9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac27-fb98-7ed3-a0ee-d28e1a84ac13",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    },
+    "s_a4591f6dfb7fde": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac3b-7c71-7d52-9890-3255f7b5a22e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7d177b33c3e2fd": 8,
+    "t_9af642516a2a8a": 9
+  }
+}
