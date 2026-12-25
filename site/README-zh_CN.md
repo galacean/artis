@@ -30,7 +30,9 @@ pnpm dev:site
 
 完整多语言站点请使用 [GitHub Pages 联合构建](#github-pages)，同时发布网站、文档数据和 Studio。
 
-单独部署时，将 `site/dist/` 发布到网站，将 `site/data/` 发布到数据服务。使用 `SITE_BASE_PATH` 设置站点路径，`VITE_SITE_ORIGIN` 设置规范网址的来源。生产构建默认使用 `docs.config.json` 中的 `dataBaseUrls.production`。它是 `data/` 之前的 CDN 地址前缀。可通过 `VITE_SITE_DATA_BASE_URL` 覆盖。开发环境默认读取站内数据。
+网站默认从站点路径下的 `data/` 目录读取文档数据。例如，网站部署在 `/artis/` 时，数据路径为 `/artis/data/`。使用 `SITE_BASE_PATH` 设置站点路径，`VITE_SITE_ORIGIN` 设置规范网址的来源。
+
+如果单独部署数据，将 `site/dist/` 发布到网站，将 `site/data/` 发布到数据服务。在 `docs.config.json` 中将 `dataBaseUrls.production` 设为 `data/` 之前的地址前缀。`VITE_SITE_DATA_BASE_URL` 优先于该配置。两者留空或仅含空格时，网站使用默认路径。
 
 ## GitHub Pages
 
