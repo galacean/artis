@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 180" role="img" data-variant="dark" aria-labelledby="artis-mark-dark-title artis-mark-dark-description">
+  <title id="artis-mark-dark-title">Artis</title>
+  <desc id="artis-mark-dark-description">Artis symbol for dark backgrounds.</desc>
+
+  <g id="artis-symbol">
+    <path id="symbol-primary-stroke" fill="#FAFAFA" d="M92 8 185 170h-58L61 56Z"/>
+    <path id="symbol-bridge-stroke" fill="#FAFAFA" d="m53 72 29 50H24Z"/>
+    <path id="symbol-agent-stroke" fill="#56D5AA" d="M21 132h61l-21 38H0Z"/>
+  </g>
+</svg>

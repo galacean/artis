@@ -1,0 +1,22 @@
+/* Reading direction follows the app; physical canvas coordinates remain LTR. */
+html[lang='zh-TW'] { --locale-font: 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+html[lang='ja'] { --locale-font: 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+html[lang='ko'] { --locale-font: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+html[lang='ar'] { --locale-font: 'Geeza Pro', 'Noto Sans Arabic', Tahoma, sans-serif; }
+html[lang='th'] { --locale-font: 'Thonburi', 'Noto Sans Thai', Tahoma, sans-serif; }
+html:lang(ru), html:lang(uk) { --locale-font: 'Arial', sans-serif; }
+html:not([lang='zh-CN']) body { font-family: var(--locale-font, var(--font-family)); }
+html:lang(ar) body, html:lang(th) body { line-height: 1.6; }
+.locale-load-error { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 1000; padding: 12px; background: var(--panel); border-block-end: 1px solid var(--danger); text-align: center; }
+.locale-load-error button { color: var(--primary-strong); background: transparent; border: 0; text-decoration: underline; }
+.settings-row-title, .settings-group-description, .dialog-description { overflow-wrap: anywhere; }
+.settings-row { min-width: 0; }
+.settings-row-title { white-space: normal; }
+html[dir='rtl'] .brand-menu-popover { left: auto; right: 0; }
+html[dir='rtl'] .settings-sidebar { border-right: 0; border-left: 1px solid var(--border); }
+html[dir='rtl'] .canvas-context-submenu-panel { direction: rtl; }
+.artis-canvas-surface, pre, code, input[type='number'], input[type='url'], input[type='password'], .settings-path { unicode-bidi: isolate; }
+pre, code, .settings-path { direction: ltr; text-align: left; }
+.ui-context-menu, .ui-select-menu { text-align: start; }
+
+html[dir='rtl'] .canvas-menu-item-trailing > .ix-icon { transform: rotate(180deg); }

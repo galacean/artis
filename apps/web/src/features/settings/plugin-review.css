@@ -1,0 +1,14 @@
+.plugin-review-backdrop { z-index: 140; }
+.plugin-review { width: 530px; overflow-wrap: anywhere; }
+.plugin-review-heading { padding-inline-end: 34px; }
+.plugin-package-icon {
+  display: inline-grid; place-items: center; background: var(--primary-soft);
+  color: var(--primary-strong); flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--radius);
+}
+.plugin-review-content { min-height: 0; overflow: auto; display: grid; gap: 14px; color: var(--text); font-size: 13px; line-height: 1.55; }
+.plugin-review-content section { padding-block-start: 12px; border-block-start: 1px solid var(--border); }
+.plugin-review-content p { margin: 0; }
+.plugin-review-content strong { display: block; color: var(--text-strong); margin-block-end: 4px; }
+.plugin-review-content .skill-package-review { overflow-wrap: anywhere; font: inherit; white-space: pre-wrap; margin: 10px 0 0; padding: 12px; background: var(--subtle); border-radius: var(--radius-sm); }
+.plugin-review-buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.plugin-review-buttons button:first-child { margin-inline-end: auto; }

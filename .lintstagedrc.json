@@ -1,0 +1,7 @@
+{
+  "{apps,packages,web-packages,site}/**/*.{ts,tsx}": [
+    "eslint --cache --fix",
+    "sh -c 'pnpm check:ts'"
+  ],
+  "{apps/*,packages/*,site}/src/**/*.{js,mjs}": "eslint --fix"
+}

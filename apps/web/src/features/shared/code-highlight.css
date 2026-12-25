@@ -1,0 +1,11 @@
+/* highlight.js supplies markup; token colours remain product-controlled. */
+.hljs { display: block !important; margin: 0; padding: 0 !important; background: transparent !important; color: inherit !important; overflow: visible !important; }
+.hljs-comment, .hljs-quote { color: var(--code-comment); }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-link { color: var(--code-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute { color: var(--code-string); }
+.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-variable, .hljs-template-variable { color: var(--code-number); }
+.hljs-title, .hljs-title.class_, .hljs-title.function_ { color: var(--code-title); }
+.hljs-attr, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: var(--code-attr); }
+.hljs-built_in, .hljs-type { color: var(--code-built-in); }
+.hljs-meta, .hljs-meta .hljs-keyword { color: var(--code-meta); }
+.hljs-deletion { color: var(--danger); }

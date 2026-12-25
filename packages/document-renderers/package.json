@@ -1,0 +1,76 @@
+{
+  "name": "@galacean/artis-document-renderers",
+  "version": "0.0.1-alpha.0",
+  "description": "Optional built-in document renderer plugins; independent of the Artis Agent application.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/document-renderers"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
+    },
+    "./html-preview": {
+      "types": "./dist/html-preview.d.ts",
+      "import": "./dist/html-preview.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./client": {
+      "types": "./dist/client.d.ts"
+    }
+  },
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-assets.mjs",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@galacean/effects": "catalog:",
+    "@galacean/effects-plugin-model": "catalog:",
+    "@galacean/artis-app-client": "workspace:*",
+    "pdfjs-dist": "^6.5.438",
+    "react-markdown": "catalog:",
+    "remark-gfm": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:react-peer",
+    "react-dom": "catalog:react-peer",
+    "vite": "^8.0.0"
+  },
+  "devDependencies": {
+    "@vvfx/resource-detection": "0.12.2",
+    "exceljs": "^4.4.0",
+    "jszip": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite": "catalog:"
+  },
+  "license": "MIT",
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  }
+}

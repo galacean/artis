@@ -1,0 +1,18 @@
+.work-results-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; font-size: 12px; min-inline-size: 0; }
+.work-results-card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.work-results-card header span, .work-results-copy > span, .work-results-note, .work-results-notice { color: var(--text-muted); }
+.work-results-card ul { list-style: none; margin: 0; padding: 0; }
+.work-results-card > ul > li { padding-block: 10px; border-block-start: 1px solid var(--border); margin-block-start: 10px; }
+.work-results-row { display: flex; align-items: center; gap: 8px; }
+.work-results-row > svg { flex-shrink: 0; }
+.work-results-copy { flex: 1; display: grid; gap: 3px; min-inline-size: 0; overflow-wrap: anywhere; }
+.work-results-row > button { flex-shrink: 0; }
+.work-results-card details { margin-block-start: 8px; }
+.work-results-card summary { cursor: pointer; color: var(--text); }
+.work-results-card details li { padding-block-start: 8px; overflow-wrap: anywhere; }
+.work-results-card details p, .work-results-note { margin-block: 4px 0; }
+.work-results-card code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+
+.work-results-row:has(.work-package-button) { flex-wrap: wrap; }
+.work-results-row:has(.work-package-button) .work-results-copy { flex-basis: calc(100% - 32px); }
+.work-results-row .work-package-button { color: var(--primary-strong); margin-inline-start: auto; }

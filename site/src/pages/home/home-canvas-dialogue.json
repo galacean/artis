@@ -1,0 +1,139 @@
+{
+  "steps": [
+  {
+    "messageKey": "homeAgentChatUserTitleRequest",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "understanding",
+    "typing": true,
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatAgentTitleSuggestion",
+    "speaker": "agent",
+    "presentation": "suggestion",
+    "status": "suggesting",
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatUserTitleApproval",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "applying",
+    "waitAfterMs": 0,
+    "action": "title"
+  },
+  {
+    "messageKey": "homeAgentChatUserDescriptionRequest",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "understanding",
+    "typing": true,
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatAgentDescriptionSuggestion",
+    "speaker": "agent",
+    "presentation": "suggestion",
+    "status": "suggesting",
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatUserDescriptionApproval",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "applying",
+    "waitAfterMs": 0,
+    "action": "description"
+  },
+  {
+    "messageKey": "homeAgentChatUserArtworkRequest",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "understanding",
+    "typing": true,
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatAgentArtworkSuggestion",
+    "speaker": "agent",
+    "presentation": "suggestion",
+    "status": "suggesting",
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatUserArtworkApproval",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "applying",
+    "waitAfterMs": 0,
+    "action": "artwork"
+  },
+  {
+    "messageKey": "homeAgentChatUserArtworkTransformRequest",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "understanding",
+    "typing": true,
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatAgentArtworkTransformSuggestion",
+    "speaker": "agent",
+    "presentation": "suggestion",
+    "status": "suggesting",
+    "waitAfterMs": 900
+  },
+  {
+    "messageKey": "homeAgentChatUserArtworkTransformApproval",
+    "speaker": "user",
+    "presentation": "message",
+    "status": "applying",
+    "waitAfterMs": 0,
+    "action": "artwork-transform"
+  },
+  {
+    "messageKey": "homeAgentChatAgentApplied",
+    "speaker": "agent",
+    "presentation": "message",
+    "status": "applied",
+    "waitAfterMs": 0
+  }
+  ],
+  "actions": {
+    "title": {
+      "type": "text",
+      "itemId": "canvas-title",
+      "textKey": "homeAgentCanvasEditedHeadline",
+      "color": [26, 135, 99, 1],
+      "position": { "desktop": [0.72, 0.38], "compact": [0.56, 0.38] },
+      "width": { "desktop": 0.42, "compact": 0.78 },
+      "revealDelayMs": 260,
+      "durationMs": 720
+    },
+    "description": {
+      "type": "text",
+      "itemId": "canvas-note",
+      "textKey": "homeAgentCanvasEditedDescription",
+      "color": [77, 102, 91, 1],
+      "position": { "desktop": [0.72, 0.78], "compact": [0.56, 0.78] },
+      "width": { "desktop": 0.42, "compact": 0.78 },
+      "revealDelayMs": 260,
+      "durationMs": 720
+    },
+    "artwork": {
+      "type": "replace-image",
+      "itemId": "canvas-image",
+      "url": "https://mdn.alipayobjects.com/huamei_vsj6hl/afts/img/MJJ1S7TAKuIAAAAAgDAAAAgADhe8AQJr/original"
+    },
+    "artwork-transform": {
+      "type": "transform-image",
+      "itemId": "canvas-image",
+      "position": [0.18, 0.56],
+      "fitScale": [0.24, 0.42],
+      "rotationDegrees": 45,
+      "rotationDelayMs": 280,
+      "durationMs": 1000
+    }
+  }
+}

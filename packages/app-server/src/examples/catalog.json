@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "weekend-ride",
+      "initial": true,
+      "tags": [
+        "ui-design",
+        "slides",
+        "media"
+      ],
+      "plugins": [
+        "ui-design",
+        "slides"
+      ],
+      "title": {
+        "zh": "01　欢迎使用 Artis · 周末骑行日",
+        "zh-TW": "01　歡迎使用 Artis · 週末騎行日",
+        "en": "01　Welcome to Artis · Weekend Ride"
+      },
+      "description": {
+        "zh": "改一张骑行海报，体验报名页和三页行前指南。",
+        "zh-TW": "修改騎行海報，體驗報名頁和三頁行前指南。",
+        "en": "Edit a poster, try a sign-up form and flip through a three-slide briefing."
+      },
+      "cover": "https://mdn.alipayobjects.com/rms/uri/file/as/3403097b/artis/app-examples/weekend-ride-284917832d57cabe.webp",
+      "archive": "https://mdn.alipayobjects.com/rms/uri/file/as/1558dfe6/artis/app-examples/weekend-ride-c04933e2ef916060.zip",
+      "size": 567359,
+      "sha256": "c04933e2ef916060dfbd6539a3463d0c9e34bb08aabe12d3167688a3ad2789ca"
+    },
+    {
+      "id": "sea-cinema",
+      "initial": true,
+      "tags": [
+        "beginner",
+        "canvas",
+        "richtext"
+      ],
+      "title": {
+        "zh": "02　Artis 上手指南 · 海上放映会",
+        "zh-TW": "02　Artis 上手指南 · 海上放映會",
+        "en": "02　Canvas basics · Sea Cinema"
+      },
+      "description": {
+        "zh": "跟着四步图解，移动太阳、改片名、写宣传语、恢复初稿。",
+        "zh-TW": "跟著四步圖解，移動太陽、改片名、寫宣傳語、還原初稿。",
+        "en": "Move the sun, rename the film, write a tagline and restore the poster."
+      },
+      "cover": "https://mdn.alipayobjects.com/rms/uri/file/as/3403097b/artis/app-examples/sea-cinema-851ab04798e922a5.webp",
+      "archive": "https://mdn.alipayobjects.com/rms/uri/file/as/1558dfe6/artis/app-examples/sea-cinema-c62d510f2f289f27.zip",
+      "size": 230050,
+      "sha256": "c62d510f2f289f27bc6624d9fce2a81a73d673e1824c941c46178b2877d3434e",
+      "plugins": []
+    },
+    {
+      "id": "vinyl-sessions",
+      "initial": true,
+      "tags": [
+        "3d",
+        "audio",
+        "plugins"
+      ],
+      "title": {
+        "zh": "03　声音工作室 · 黑胶试听会",
+        "zh-TW": "03　聲音工作室 · 黑膠試聽會",
+        "en": "03　Sound Studio · Vinyl Sessions"
+      },
+      "description": {
+        "zh": "旋转唱机、听样曲，再用两份文本试试插件。",
+        "zh-TW": "旋轉唱機、聽樣曲，再用兩份文字檔試試外掛。",
+        "en": "Spin the turntable, play a track and try two plugins with sample text files."
+      },
+      "cover": "https://mdn.alipayobjects.com/rms/uri/file/as/3403097b/artis/app-examples/vinyl-sessions-c48698ea6636745b.webp",
+      "archive": "https://mdn.alipayobjects.com/rms/uri/file/as/cc66f0b0/artis/app-examples/vinyl-sessions-25404fb8a4666c48.zip",
+      "size": 611967,
+      "sha256": "25404fb8a4666c48d8273aa1fd9b9f9f19bb368b53eb4cfb847554d6641ff8f7",
+      "plugins": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "layouts": {
+    "desktop": {
+      "label": { "position": [0.395, 0.212], "width": 0.7, "fontSize": 15, "lineHeight": 22 },
+      "headline": { "position": [0.305, 0.485], "width": 0.52, "fontSize": 64, "lineHeight": 78 },
+      "body": { "position": [0.325, 0.875], "width": 0.56, "fontSize": 18, "lineHeight": 27 },
+      "image": { "position": [0.865, 0.8], "scale": 0.37 }
+    },
+    "compact": {
+      "label": { "position": [0.495, 0.1], "width": 0.9, "fontSize": 13, "lineHeight": 18 },
+      "headline": { "position": [0.405, 0.49], "width": 0.72, "fontSize": 30, "lineHeight": 36 },
+      "body": { "position": [0.495, 0.86], "width": 0.9, "fontSize": 13, "lineHeight": 19 },
+      "image": { "position": [0.82, 0.28], "scale": 0.18 }
+    }
+  },
+  "textStyles": {
+    "label": { "color": "accent", "fontFamily": "monospace", "letterSpacing": 1 },
+    "headline": { "color": "primary", "fontFamily": "Manrope", "fontWeight": "bold" },
+    "body": { "color": "body", "fontFamily": "Noto Sans SC", "letterSpacing": 0.25 }
+  },
+  "items": [
+    { "kind": "text", "id": "canvas-kicker", "name": "Canvas label", "style": "label", "messageKey": "homeCanvasKicker" },
+    { "kind": "image", "id": "canvas-image", "name": "Artis artwork" },
+    { "kind": "text", "id": "canvas-title", "name": "Canvas headline", "style": "headline", "messageKey": "homeHeroCanvasHeadline" },
+    { "kind": "text", "id": "canvas-note", "name": "Canvas description", "style": "body", "messageKey": "homeHeroCanvasDescription" }
+  ],
+  "themes": {
+    "light": {
+      "background": { "type": "dot-board", "backgroundColor": "transparent", "dotColor": "#D3DED8", "spacing": 28, "dotRadius": 1 },
+      "textColors": { "accent": [26, 135, 99, 1], "primary": [74, 82, 77, 1], "body": [0, 0, 0, 0.5] },
+      "effects": [
+        { "id": "light-effect-01", "name": "几何火焰", "previewSize": [750, 1024], "contentPosition": [0.6, 0.65], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*cxNMRKlwQiQAAAAAQeAAAAgAelB4AQ" },
+        { "id": "light-effect-02", "name": "UI 转场", "previewSize": [1440, 810], "contentPosition": [0.6, 0.5], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*ekflQ6pQ7OQAAAAARGAAAAgAelB4AQ" },
+        { "id": "light-effect-04", "name": "鱼眼效果 FFD", "previewSize": [750, 1324], "contentPosition": [0.6, 0.5], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*OPUxRIbj7b4AAAAAUnAAAAgAelB4AQ" },
+        { "id": "light-effect-05", "name": "药瓶", "previewSize": [750, 1624], "contentPosition": [0.6, 0.65], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*SYwLS40SqDgAAAAAR1AAAAgAelB4AQ" }
+      ]
+    },
+    "dark": {
+      "background": { "type": "dot-board", "backgroundColor": "transparent", "dotColor": "#4B5B53", "spacing": 28, "dotRadius": 1 },
+      "textColors": { "accent": [112, 224, 186, 1], "primary": [224, 228, 226, 1], "body": [255, 255, 255, 0.5] },
+      "effects": [
+        { "id": "dark-effect-01", "name": "科技光环", "previewSize": [1080, 1220], "contentPosition": [0.6, 0.5], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*HKm7R7LPlKoAAAAAQtAAAAgAelB4AQ" },
+        { "id": "dark-effect-02", "name": "抽卡", "previewSize": [1920, 1080], "contentPosition": [0.6, 0.5], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*3QFPRKFRtdAAAAAARuAAAAgAelB4AQ" },
+        { "id": "dark-effect-03", "name": "波动方块", "previewSize": [1920, 1224], "contentPosition": [0.6, 0.9], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*GmqyS5TZOq0AAAAARjAAAAgAelB4AQ" },
+        { "id": "dark-effect-04", "name": "2D 爆炸", "previewSize": [750, 1624], "contentPosition": [0.6, 0.65], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*pGljRqAZz7cAAAAASAAAAAgAelB4AQ" },
+        { "id": "dark-effect-05", "name": "扰动球", "previewSize": [750, 750], "contentPosition": [0.6, 0.5], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*vjvRQbwEHG4AAAAARQAAAAgAelB4AQ" },
+        { "id": "dark-effect-06", "name": "螺旋剑技", "previewSize": [750, 1624], "contentPosition": [0.5, 0.7], "effects": "https://mdn.alipayobjects.com/mars/afts/file/A*XNO1QIZMJ-0AAAAASiAAAAgAelB4AQ" }
+      ]
+    }
+  }
+}

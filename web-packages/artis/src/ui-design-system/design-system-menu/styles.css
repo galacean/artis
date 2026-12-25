@@ -1,0 +1,115 @@
+.web-ds-card-root {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 42px rgba(23, 32, 51, 0.16);
+}
+
+.web-ds-html-card-root {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.web-ds-card-root .artis-ds-ui-preview {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: #f7f9fd;
+}
+
+.web-ds-card-root .artis-ds-ui-preview-board {
+  min-height: 0;
+  height: 100%;
+}
+
+.web-ds-card-root .artis-ds-ui-preview-token-frame {
+  height: 100%;
+}
+
+.web-ds-side-panel {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  background: #ffffff;
+  border-left: 1px solid #edf0f5;
+}
+
+.web-ds-side-panel-dark {
+  background: #151a22;
+  border-left-color: #2f3847;
+}
+
+.web-ds-side-panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #edf0f5;
+  backdrop-filter: blur(10px);
+}
+
+.web-ds-side-panel-dark .web-ds-side-panel-header {
+  background: rgba(21, 26, 34, 0.94);
+  border-bottom-color: #2f3847;
+}
+
+.web-ds-side-panel-header span {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.web-ds-side-panel-dark .web-ds-side-panel-header span {
+  color: #a8b0bd;
+}
+
+.web-ds-side-panel-header strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #172033;
+  font-size: 16px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.web-ds-side-panel-dark .web-ds-side-panel-header strong {
+  color: #eef2f8;
+}
+
+.web-ds-side-palette {
+  padding: 18px;
+}
+
+.web-ds-side-loading {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.web-ds-side-loading span {
+  height: 52px;
+  display: block;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.82), transparent),
+    #eef3fb;
+  background-size: 180% 100%, auto;
+  border-radius: 8px;
+  animation: webDsShimmer 1.1s linear infinite;
+}
+
+@keyframes webDsShimmer {
+  0% {
+    background-position: 180% 0, 0 0;
+  }
+
+  100% {
+    background-position: -180% 0, 0 0;
+  }
+}

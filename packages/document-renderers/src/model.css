@@ -1,0 +1,51 @@
+.model-reader {
+  display: flex; flex-direction: column; inline-size: 100%; block-size: 100%; min-block-size: 0;
+  container: model-reader / inline-size;
+  color: var(--text, #243b31); background: var(--panel, #f6f8f6); font: 12px/1.4 system-ui, sans-serif;
+}
+.model-reader-viewport { flex: 1; min-block-size: 0; overflow: hidden; }
+.model-reader-viewport canvas { display: block; inline-size: 100%; block-size: 100%; touch-action: none; }
+.model-reader-toolbar {
+  display: flex; flex: none; align-items: center; gap: 4px; padding: 6px 10px;
+  background: var(--bg, #fff); border-block-start: 1px solid var(--border, #d7e0da);
+  white-space: nowrap;
+}
+.model-reader-toolbar button {
+  display: grid; place-items: center; flex: none; inline-size: 28px; block-size: 28px;
+  color: var(--text, #243b31); background: transparent; border: 0; padding: 0;
+  border-radius: var(--radius-sm, 4px); cursor: pointer;
+}
+.model-reader-toolbar button:hover { background: var(--subtle, #edf3ee); color: var(--text-strong, #162e24); }
+.model-reader-toolbar button:is([data-action=play], [data-action=pause]) {
+  background: var(--primary-action, #147454); color: var(--primary-action-text, #fff); border-radius: 50%;
+}
+.model-reader-toolbar button:is([data-action=play], [data-action=pause]):hover { background: var(--primary-action-hover, #0e6045); }
+.model-reader-toolbar button:focus-visible, .model-reader canvas:focus-visible { outline: var(--focus-ring, 2px solid #147454); }
+.model-reader canvas:focus-visible { outline-offset: -2px; }
+.model-reader-toolbar button:focus-visible { outline-offset: 2px; }
+
+/* Keep the standalone renderer independent of host icon fonts and components. */
+.model-reader-toolbar button::before { content: ""; inline-size: 16px; block-size: 16px; background: currentColor; }
+.model-reader-toolbar [data-action=play]::before { clip-path: path("M4 3 Q4 1.8 5.2 2.5 L13.2 7.3 Q14.3 8 13.2 8.7 L5.2 13.5 Q4 14.2 4 13 Z"); }
+.model-reader-toolbar [data-action=pause]::before { clip-path: path("M4 3H7V13H4Z M9 3H12V13H9Z"); }
+.model-reader-toolbar [data-action=next]::before { clip-path: path("M2 3 Q2 2 3 2.6 L10.4 7.3 Q11.4 8 10.4 8.7 L3 13.4 Q2 14 2 13 Z M12 3H14V13H12Z"); }
+.model-reader-toolbar [data-action=reset]::before { clip-path: path("M1 1H6V2.5H2.5V6H1Z M10 1H15V6H13.5V2.5H10Z M15 10V15H10V13.5H13.5V10Z M6 15H1V10H2.5V13.5H6Z M8 6a2 2 0 1 0 0 4a2 2 0 1 0 0 -4"); }
+
+.model-reader-track { display: flex; flex: 1; align-items: center; min-inline-size: 0; gap: 8px; margin-inline: 4px; }
+.model-reader-track [role=status] { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.model-reader-counter, .model-reader-hint { color: var(--text-muted, #617168); font-size: 11px; }
+.model-reader-counter { flex: none; font-variant-numeric: tabular-nums; }
+.model-reader-counter:empty { display: none; }
+.model-reader-hint {
+  min-inline-size: 0; overflow: hidden; text-overflow: ellipsis;
+  border-inline-end: 1px solid var(--border, #d7e0da); padding-inline-end: 12px; margin-inline-end: 4px;
+}
+
+/* The card can be much narrower than the browser window. */
+@container model-reader (width < 440px) {
+  .model-reader-hint { display: none; }
+}
+@container model-reader (width < 220px) {
+  .model-reader-counter { display: none; }
+  .model-reader-toolbar { padding-inline: 4px; gap: 0; }
+}

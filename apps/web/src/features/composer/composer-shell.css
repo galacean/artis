@@ -1,0 +1,48 @@
+.composer { padding: 8px 16px 14px; background: linear-gradient(to bottom, transparent, var(--bg) 12px); }
+.composer-shell { overflow: visible; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); box-shadow: 0 3px 12px color-mix(in srgb, var(--text-strong) 6%, transparent); transition: border-color 140ms ease, box-shadow 140ms ease; }
+.composer-shell:focus-within { border-color: var(--primary-strong); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 13%, transparent), 0 4px 16px color-mix(in srgb, var(--text-strong) 8%, transparent); }
+.composer textarea { display: block; width: 100%; min-height: 52px; max-height: 180px; padding: 12px 12px 4px; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; line-height: 1.5; }
+.composer textarea:focus { box-shadow: none; }
+.composer-row { display: flex; align-items: center; min-height: 44px; padding: 4px 7px 7px; gap: 4px; }
+.composer-row .composer-agent-select { width: 32px; min-width: 32px; max-width: 32px; }
+.composer-row .composer-agent-select .ui-toolbar-select-label { font-family: inherit; font-size: 11px; }
+.composer-row .ui-toolbar-select, .composer-row .ui-select--pill { height: 32px; }
+.composer .ui-toolbar-select-wrap > .ui-toolbar-select-menu { top: auto; bottom: calc(100% + 6px); }
+
+.composer-attach, .send-button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.composer-attach:hover { background: var(--subtle); color: var(--text-strong); }
+.composer-attach:disabled, .send-button:disabled { cursor: not-allowed; opacity: .42; }
+.composer-spacer { flex: 1; }
+.send-button { width: 34px; height: 34px; border-radius: 7px; background: var(--primary-action); color: var(--primary-action-text); transition: background 120ms ease; }
+.send-button:hover { background: var(--primary-action-hover); }
+.send-button.stop { background: var(--text-strong); color: var(--on-strong); }
+.composer-attachments { display: flex; gap: 6px; padding: 8px 9px 0; overflow-x: auto; }
+.composer-attachments > span { display: flex; align-items: center; gap: 5px; max-width: 190px; height: 28px; padding: 0 5px 0 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel); font-size: 11px; white-space: nowrap; }
+.composer-attachments > span > button { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; color: var(--text-muted); }
+.composer-attachment-thumb { max-width: 170px; height: 34px; padding: 2px 5px 2px 2px; gap: 4px; }
+.composer-attachment-thumb img { width: 30px; height: 30px; border-radius: 4px; object-fit: cover; flex: 0 0 auto; }
+.composer-attachment-name { overflow: hidden; min-width: 0; text-overflow: ellipsis; }
+.composer-attachments > span > button:hover { background: var(--danger-soft); color: var(--danger-text); }
+
+@media (max-width: 480px) {
+  .composer { padding-inline: 8px; }
+}
+
+.composer-row:has(.composer-plugin-controls) { flex-wrap: wrap; }
+.composer-plugin-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.composer-plugin-controls label { display: inline-flex; align-items: center; gap: 4px; color: var(--text-soft); font-size: 12px; }
+.composer-plugin-controls label span, .composer-plugin-controls .ui-toolbar-select-label { max-width: 9em; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.composer-plugin-controls input { accent-color: var(--primary); }
+.composer-plugin-controls input[type=number] { width: 64px; height: 28px; padding: 0 4px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--bg); font: inherit; }
+.composer-plugin-controls input[aria-invalid=true] { border-color: var(--danger, #b42318); }

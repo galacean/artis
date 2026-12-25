@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin:vercel",
+  "name": "Vercel",
+  "description": "A precise monochrome interface with sharp type, measured grids, and restrained blue links.",
+  "tags": ["light", "monochrome", "developer-tools"],
+  "supportedDevices": ["desktop", "mobile"],
+  "revision": 1,
+  "files": ["DESIGN.md"],
+  "source": "Artis product design system",
+  "attribution": "Original Artis token set informed by modern developer-platform interface patterns."
+}

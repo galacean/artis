@@ -1,0 +1,20 @@
+.plugin-package {
+  box-sizing: border-box; min-block-size: 100%; display: flex; flex-direction: column; gap: 14px;
+  padding: 22px; background: var(--panel); color: var(--text-strong); overflow-wrap: anywhere;
+  container-type: inline-size; font: 14px/1.5 system-ui, sans-serif;
+}
+.plugin-package header, .plugin-review-heading { display: flex; align-items: center; gap: 12px; min-inline-size: 0; }
+.plugin-package header strong { display: block; font-size: 19px; line-height: 1.25; }
+.plugin-package header small, .plugin-review-heading small { color: var(--text-muted); display: block; font-size: 12px; margin-block-start: 4px; }
+.plugin-package p { margin: 0; color: var(--text); }
+.plugin-package-tags, .plugin-package-status, .plugin-package footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plugin-package-tags span { padding: 4px 9px; font-size: 12px; border-radius: var(--radius-sm); background: var(--subtle); }
+.plugin-package-status { color: var(--text-muted); font-size: 12px; }
+.plugin-package[data-package-state='active'] .plugin-package-status { color: var(--primary-strong); }
+.plugin-package footer { margin-block-start: auto; padding-block-start: 14px; border-block-start: 1px solid var(--border); }
+.plugin-package .document-attachment-download { display: inline-flex; text-decoration: none; cursor: pointer; }
+.plugin-package-details { margin-inline-end: auto; padding: 6px 0; color: var(--text-muted); background: transparent; border: 0; cursor: pointer; font: inherit; }
+.plugin-package-details:hover { color: var(--primary-strong); }
+@container (max-width: 290px) {
+  .plugin-package footer > * { flex: 1 1 auto; justify-content: center; }
+}

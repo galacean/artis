@@ -1,0 +1,59 @@
+{
+  "name": "@galacean/artis-agent-sdk",
+  "description": "Versioned canvas protocol and SDK for controlled Artis canvas operations by AI agents.",
+  "version": "0.0.1-alpha.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./protocol": {
+      "types": "./dist/protocol/index.d.ts",
+      "import": "./dist/protocol/index.mjs",
+      "require": "./dist/protocol/index.cjs"
+    },
+    "./bridge": {
+      "types": "./dist/bridge/index.d.ts",
+      "import": "./dist/bridge/index.mjs",
+      "require": "./dist/bridge/index.cjs"
+    }
+  },
+  "scripts": {
+    "prebuild": "pnpm clean",
+    "build": "pnpm build:declaration && pnpm build:module",
+    "build:declaration": "tsc -p tsconfig.build.json",
+    "build:module": "rollup -c --bundleConfigAsCjs",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@cfworker/json-schema": "^4.1.1",
+    "valibot": "catalog:"
+  },
+  "contributors": [],
+  "author": "Ant Group CO., Ltd.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/agent-sdk"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

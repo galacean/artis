@@ -1,0 +1,28 @@
+{
+  "apiVersion": 1,
+  "id": "line-counter",
+  "name": "Line counter",
+  "description": "Count non-empty lines in a text file.",
+  "version": "1.0.0",
+  "contributes": {
+    "skills": [],
+    "renderers": [
+      {
+        "id": "count",
+        "name": "Line counter",
+        "mediaTypes": [
+          "text/plain"
+        ],
+        "extensions": [
+          ".txt"
+        ],
+        "script": "window.renderViewer = (root, file) => { const lines = new TextDecoder().decode(file.bytes).split(/\\r?\\n/).filter(line => line.trim()); root.textContent = file.name + ' · ' + lines.length + ' lines'; };",
+        "sample": {
+          "name": "sample.txt",
+          "mediaType": "text/plain",
+          "text": "one\ntwo"
+        }
+      }
+    ]
+  }
+}

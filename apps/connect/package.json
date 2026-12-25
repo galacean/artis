@@ -1,0 +1,43 @@
+{
+  "name": "@galacean/artis-connect",
+  "version": "0.0.1",
+  "description": "Connect the Artis web app to your local App Service and AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "apps/connect"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "bin": { "artis-connect": "./bin/artis-connect.mjs" },
+  "files": ["bin", "dist", "README.md", "README-zh_CN.md"],
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "tsc -p tsconfig.build.json --noEmit && vite build",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@galacean/artis-plugins": "workspace:*",
+    "@galacean/artis-app-server": "workspace:*",
+    "@galacean/artis-agent-sdk": "workspace:*",
+    "@galacean/artis-workspace": "workspace:*",
+    "express": "catalog:",
+    "@galacean/artis-app-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@galacean/artis-agent-daemon": "workspace:*",
+    "vite": "catalog:",
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

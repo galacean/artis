@@ -1,0 +1,37 @@
+{
+  "name": "@galacean/artis-agent-daemon",
+  "private": true,
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/server.d.ts", "import": "./dist/server.js" },
+    "./connect": { "types": "./dist/connect/server.d.ts", "import": "./dist/connect/server.js" }
+  },
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env.local --tsconfig tsconfig.build.json src/main.ts",
+    "dev:once": "tsx --tsconfig tsconfig.build.json src/main.ts",
+    "doctor": "tsx --tsconfig tsconfig.build.json scripts/doctor.ts",
+    "clear-runs": "tsx --tsconfig tsconfig.build.json scripts/clear-runs.ts",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "prebuild": "pnpm clean",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@galacean/artis-plugins": "workspace:*",
+    "@galacean/artis-workspace": "workspace:*",
+    "@galacean/artis-app-protocol": "workspace:*",
+    "@galacean/artis-agent-sdk": "workspace:*",
+    "express": "catalog:",
+    "@galacean/artis-app-server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/express": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "ajv": "catalog:"
+  }
+}

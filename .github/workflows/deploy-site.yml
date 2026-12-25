@@ -1,0 +1,51 @@
+name: Deploy Artis website and App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pages: read
+    outputs:
+      url: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        id: pages
+
+  verify:
+    needs: configure
+    # Keep source checks running even if this repository has no Pages site yet.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    concurrency:
+      group: pages-build-${{ github.ref }}
+      cancel-in-progress: true
+    uses: ./.github/workflows/ci.yml
+    with:
+      pages_url: ${{ needs.configure.outputs.url }}
+
+  deploy:
+    needs: [configure, verify]
+    if: needs.configure.outputs.url != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: site-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

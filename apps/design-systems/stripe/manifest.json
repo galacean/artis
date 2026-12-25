@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin:stripe",
+  "name": "Stripe",
+  "description": "A polished finance and commerce system with vivid indigo, pale lilac surfaces, and careful data hierarchy.",
+  "tags": ["light", "finance", "commerce", "data"],
+  "supportedDevices": ["desktop", "mobile"],
+  "revision": 1,
+  "files": ["DESIGN.md"],
+  "source": "Artis product design system",
+  "attribution": "Original Artis token set informed by polished financial software and commerce dashboards."
+}

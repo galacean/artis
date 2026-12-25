@@ -1,0 +1,415 @@
+{
+  "artifactVersion": 1,
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "infos": 1
+  },
+  "designMd": "---\nversion: \"alpha\"\nname: \"美团外卖 - 黄黑品牌移动端\"\ndescription: \"Meituan Waimai mobile app homepage for food delivery ordering. The design uses the iconic Meituan yellow (#FFD100) as the primary brand color paired with black for high contrast. Designed for quick browsing, searching, and ordering from nearby restaurants with efficient information density.\"\ncolors:\n  background: \"#FFF8F0\"\n  on-background: \"#1E1B13\"\n  surface: \"#FFF8F0\"\n  surface-dim: \"#E1D9CC\"\n  surface-bright: \"#FFF8F0\"\n  surface-container-lowest: \"#FFFFFF\"\n  surface-container-low: \"#FBF3E5\"\n  surface-container: \"#F5EDDF\"\n  surface-container-high: \"#EFE7DA\"\n  surface-container-highest: \"#E9E2D4\"\n  on-surface: \"#1E1B13\"\n  surface-variant: \"#EBE2CF\"\n  on-surface-variant: \"#4C4639\"\n  inverse-surface: \"#343027\"\n  inverse-on-surface: \"#F8F0E2\"\n  outline: \"#7D7767\"\n  outline-variant: \"#CEC6B4\"\n  shadow: \"#000000\"\n  scrim: \"#000000\"\n  surface-tint: \"#715C0D\"\n  primary: \"#FFD100\"\n  on-primary: \"#FFFFFF\"\n  primary-container: \"#FEE186\"\n  on-primary-container: \"#564500\"\n  inverse-primary: \"#E0C56D\"\n  secondary: \"#685E40\"\n  on-secondary: \"#FFFFFF\"\n  secondary-container: \"#F0E2BB\"\n  on-secondary-container: \"#4F462A\"\n  tertiary: \"#45664C\"\n  on-tertiary: \"#FFFFFF\"\n  tertiary-container: \"#C7ECCB\"\n  on-tertiary-container: \"#2E4E35\"\n  error: \"#BA1A1A\"\n  on-error: \"#FFFFFF\"\n  error-container: \"#FFDAD6\"\n  on-error-container: \"#93000A\"\n  primary-fixed: \"#FEE186\"\n  primary-fixed-dim: \"#E0C56D\"\n  on-primary-fixed: \"#231B00\"\n  on-primary-fixed-variant: \"#564500\"\n  secondary-fixed: \"#F0E2BB\"\n  secondary-fixed-dim: \"#D3C6A1\"\n  on-secondary-fixed: \"#221B04\"\n  on-secondary-fixed-variant: \"#4F462A\"\n  tertiary-fixed: \"#C7ECCB\"\n  tertiary-fixed-dim: \"#ABCFB0\"\n  on-tertiary-fixed: \"#02210D\"\n  on-tertiary-fixed-variant: \"#2E4E35\"\n  success: \"#426900\"\n  on-success: \"#FFFFFF\"\n  success-container: \"#C2F280\"\n  on-success-container: \"#112000\"\n  warning: \"#7E5700\"\n  on-warning: \"#FFFFFF\"\n  warning-container: \"#FFDEAB\"\n  on-warning-container: \"#281900\"\n  accent: \"#222222\"\ntypography:\n  heading:\n    fontFamily: \"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\"\n    fontSize: \"32px\"\n    fontWeight: 700\n    lineHeight: 1.2\n    letterSpacing: \"0px\"\n  body:\n    fontFamily: \"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\"\n    fontSize: \"16px\"\n    fontWeight: 400\n    lineHeight: 1.6\n    letterSpacing: \"0px\"\n  label:\n    fontFamily: \"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\"\n    fontSize: \"14px\"\n    fontWeight: 600\n    lineHeight: 1.2\n    letterSpacing: \"0px\"\nrounded:\n  sm: \"8px\"\n  md: \"12px\"\n  lg: \"20px\"\n  full: \"9999px\"\nspacing:\n  xs: \"2px\"\n  sm: \"6px\"\n  md: \"12px\"\n  lg: \"18px\"\n  xl: \"24px\"\ncomponents:\n  button-primary:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-hover:\n    backgroundColor: \"{colors.primary-container}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-active:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-disabled:\n    backgroundColor: \"{colors.surface-container-highest}\"\n    textColor: \"{colors.on-surface-variant}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-focus:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  input:\n    backgroundColor: \"{colors.surface}\"\n    textColor: \"{colors.on-surface}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  nav-item:\n    backgroundColor: \"{colors.surface}\"\n    textColor: \"{colors.on-surface-variant}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  tab-active:\n    backgroundColor: \"{colors.secondary-container}\"\n    textColor: \"{colors.on-secondary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  badge-success:\n    backgroundColor: \"{colors.success-container}\"\n    textColor: \"{colors.on-success-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  badge-warning:\n    backgroundColor: \"{colors.warning-container}\"\n    textColor: \"{colors.on-warning-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  card-elevated:\n    backgroundColor: \"{colors.surface-container-low}\"\n    textColor: \"{colors.on-surface}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.lg}\"\n  surface-muted-panel:\n    backgroundColor: \"{colors.surface-container-low}\"\n    textColor: \"{colors.on-surface-variant}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  table-row-selected:\n    backgroundColor: \"{colors.primary-container}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  modal-scrim:\n    backgroundColor: \"{colors.scrim}\"\n    textColor: \"{colors.inverse-on-surface}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  shadow-swatch:\n    backgroundColor: \"{colors.shadow}\"\n    textColor: \"{colors.surface}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n---\n\n# 美团外卖 - 黄黑品牌移动端\n\n## Overview\nFrame 美团外卖 - 黄黑品牌移动端 around this premise: a bold mobile-app surface. Serve product users and make the experience promise explicit: Meituan Waimai mobile app homepage for food delivery ordering. The design uses the iconic Meituan yellow (#FFD100) as the primary brand color paired with black for high contrast. Designed for quick browsing, searching, and ordering from nearby restaurants with efficient information density. Keep Location & Search, Category Grid, Promotional Banners, Restaurant List, Food Cards, Bottom Tab Navigation in the first planning pass, with mobile delivery and compact density.\n\nExploration notes:\n- Reserve the strongest contrast for the primary decision point and keep secondary controls quieter.\n- Keep motion functional: confirm state changes, reveal hierarchy, and avoid decorative movement.\n\n## Colors\nApply `{colors.primary}` (#FFD100) to the most important action, active state, or brand emphasis. Keep `{colors.surface}` (#FFF8F0) for cards and backgrounds, `{colors.on-surface}` (#1E1B13) for primary text, and `{colors.outline}` (#7D7767) for dividers, inputs, and separators. Limit strong emphasis to one or two competing actions per viewport.\n\n## Typography\nApply `heading` to page or section intent, `body` to readable explanation, and `label` to buttons, metadata, labels, and compact UI. Keep token letter spacing intact and wrap long labels before resizing controls.\n\n## Layout & Spacing\nUse `spacing.md` or the closest available spacing token (12px) as the rhythm anchor. Keep gaps consistent, collapse columns by task order on narrow screens, and respect fixed assets: no fixed assets were provided.\n\n## Elevation & Depth\nBuild depth from tokenized surfaces, borders, and restrained shadows. Reserve elevation for cards, menus, popovers, modals, and floating controls; avoid decorative depth that competes with primary content.\n\n## Shapes\nUse the radius scale consistently. Smaller controls should use compact radii, buttons and inputs should use the default radius (12px), and larger panels can step up only when tone and hierarchy justify it. Reserve fully rounded shapes for pills, badges, and circular controls.\n\n## Components\nDefine component styling from YAML component tokens. Preserve priority tokenized components: button-primary, input, nav-item, card-elevated, surface-muted-panel, modal-scrim, shadow-swatch and 8 more. Matched component presets: bottom-nav, list-row, sheet, touch-button, status-pill, location-search, category-grid, promotional-banners, restaurant-list, food-cards, bottom-tab-navigation.\n\nPage-type component rules:\n- Navigation, forms, cards, buttons, and feedback components should expose clear hover, focus, disabled, loading, and error states.\n- Reusable components should keep token references stable so new screens can match the generated design language.\n\n## Do's and Don'ts\n- Do create new UI with token references such as `{colors.primary}`, `{typography.body}`, and `{spacing.md}`.\n- Do keep color, spacing, typography, and rounded-corner choices aligned with the YAML tokens.\n- Do preserve WCAG AA contrast and visible keyboard focus for every interactive control.\n- Do make every module serve the target user, primary task, and key action path.\n- Do keep one clear primary entry point per viewport, then use type, spacing, alignment, and structure to establish secondary and tertiary hierarchy.\n- Do use realistic semantic content for navigation, headings, metrics, buttons, states, rows, products, benefits, locations, or business objects.\n- Do cover loading, empty, error, populated, and boundary states, including long text, missing avatars, empty fields, large data sets, and narrow screens.\n- Do give forms visible labels, helper text, validation messages, disabled and submitting states, and preserve user input after failed submission.\n- Do keep motion functional for state confirmation, spatial relationship, or progress feedback, with reduced-motion behavior for transform animations.\n- Don't use lorem ipsum, feature-one labels, placeholder text, or other empty filler; write specific in-context content that makes the intended experience understandable.\n- Don't use default purple-blue gradients, Tailwind indigo/violet defaults, decorative glow blobs, meaningless wave backgrounds, emoji icon grids, or generic illustrated people as filler.\n- Don't present multiple equal-weight primary CTAs; recommended, current, and destructive actions need non-color-only distinctions.\n- Don't expose design-system notes, implementation notes, prompt instructions, or internal workflow text in end-user UI.\n- Don't treat Inter as a display face when a screen needs expressive hero or title typography; use the tokenized display or headline face when available.\n- Do use token references for colors, typography, spacing, and shapes.\n- Do preserve visible focus, disabled, loading, empty, error, and success states.\n- Don't introduce raw one-off colors when a token exists.",
+  "sections": [
+    "Overview",
+    "Colors",
+    "Typography",
+    "Layout & Spacing",
+    "Elevation & Depth",
+    "Shapes",
+    "Components",
+    "Do's and Don'ts"
+  ],
+  "documentSections": [
+    {
+      "heading": "",
+      "content": "---\nversion: \"alpha\"\nname: \"美团外卖 - 黄黑品牌移动端\"\ndescription: \"Meituan Waimai mobile app homepage for food delivery ordering. The design uses the iconic Meituan yellow (#FFD100) as the primary brand color paired with black for high contrast. Designed for quick browsing, searching, and ordering from nearby restaurants with efficient information density.\"\ncolors:\n  background: \"#FFF8F0\"\n  on-background: \"#1E1B13\"\n  surface: \"#FFF8F0\"\n  surface-dim: \"#E1D9CC\"\n  surface-bright: \"#FFF8F0\"\n  surface-container-lowest: \"#FFFFFF\"\n  surface-container-low: \"#FBF3E5\"\n  surface-container: \"#F5EDDF\"\n  surface-container-high: \"#EFE7DA\"\n  surface-container-highest: \"#E9E2D4\"\n  on-surface: \"#1E1B13\"\n  surface-variant: \"#EBE2CF\"\n  on-surface-variant: \"#4C4639\"\n  inverse-surface: \"#343027\"\n  inverse-on-surface: \"#F8F0E2\"\n  outline: \"#7D7767\"\n  outline-variant: \"#CEC6B4\"\n  shadow: \"#000000\"\n  scrim: \"#000000\"\n  surface-tint: \"#715C0D\"\n  primary: \"#FFD100\"\n  on-primary: \"#FFFFFF\"\n  primary-container: \"#FEE186\"\n  on-primary-container: \"#564500\"\n  inverse-primary: \"#E0C56D\"\n  secondary: \"#685E40\"\n  on-secondary: \"#FFFFFF\"\n  secondary-container: \"#F0E2BB\"\n  on-secondary-container: \"#4F462A\"\n  tertiary: \"#45664C\"\n  on-tertiary: \"#FFFFFF\"\n  tertiary-container: \"#C7ECCB\"\n  on-tertiary-container: \"#2E4E35\"\n  error: \"#BA1A1A\"\n  on-error: \"#FFFFFF\"\n  error-container: \"#FFDAD6\"\n  on-error-container: \"#93000A\"\n  primary-fixed: \"#FEE186\"\n  primary-fixed-dim: \"#E0C56D\"\n  on-primary-fixed: \"#231B00\"\n  on-primary-fixed-variant: \"#564500\"\n  secondary-fixed: \"#F0E2BB\"\n  secondary-fixed-dim: \"#D3C6A1\"\n  on-secondary-fixed: \"#221B04\"\n  on-secondary-fixed-variant: \"#4F462A\"\n  tertiary-fixed: \"#C7ECCB\"\n  tertiary-fixed-dim: \"#ABCFB0\"\n  on-tertiary-fixed: \"#02210D\"\n  on-tertiary-fixed-variant: \"#2E4E35\"\n  success: \"#426900\"\n  on-success: \"#FFFFFF\"\n  success-container: \"#C2F280\"\n  on-success-container: \"#112000\"\n  warning: \"#7E5700\"\n  on-warning: \"#FFFFFF\"\n  warning-container: \"#FFDEAB\"\n  on-warning-container: \"#281900\"\n  accent: \"#222222\"\ntypography:\n  heading:\n    fontFamily: \"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\"\n    fontSize: \"32px\"\n    fontWeight: 700\n    lineHeight: 1.2\n    letterSpacing: \"0px\"\n  body:\n    fontFamily: \"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\"\n    fontSize: \"16px\"\n    fontWeight: 400\n    lineHeight: 1.6\n    letterSpacing: \"0px\"\n  label:\n    fontFamily: \"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\"\n    fontSize: \"14px\"\n    fontWeight: 600\n    lineHeight: 1.2\n    letterSpacing: \"0px\"\nrounded:\n  sm: \"8px\"\n  md: \"12px\"\n  lg: \"20px\"\n  full: \"9999px\"\nspacing:\n  xs: \"2px\"\n  sm: \"6px\"\n  md: \"12px\"\n  lg: \"18px\"\n  xl: \"24px\"\ncomponents:\n  button-primary:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-hover:\n    backgroundColor: \"{colors.primary-container}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-active:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-disabled:\n    backgroundColor: \"{colors.surface-container-highest}\"\n    textColor: \"{colors.on-surface-variant}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  button-primary-focus:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  input:\n    backgroundColor: \"{colors.surface}\"\n    textColor: \"{colors.on-surface}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  nav-item:\n    backgroundColor: \"{colors.surface}\"\n    textColor: \"{colors.on-surface-variant}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  tab-active:\n    backgroundColor: \"{colors.secondary-container}\"\n    textColor: \"{colors.on-secondary-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  badge-success:\n    backgroundColor: \"{colors.success-container}\"\n    textColor: \"{colors.on-success-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  badge-warning:\n    backgroundColor: \"{colors.warning-container}\"\n    textColor: \"{colors.on-warning-container}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  card-elevated:\n    backgroundColor: \"{colors.surface-container-low}\"\n    textColor: \"{colors.on-surface}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.lg}\"\n  surface-muted-panel:\n    backgroundColor: \"{colors.surface-container-low}\"\n    textColor: \"{colors.on-surface-variant}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  table-row-selected:\n    backgroundColor: \"{colors.primary-container}\"\n    textColor: \"{colors.on-primary-container}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n  modal-scrim:\n    backgroundColor: \"{colors.scrim}\"\n    textColor: \"{colors.inverse-on-surface}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.md}\"\n  shadow-swatch:\n    backgroundColor: \"{colors.shadow}\"\n    textColor: \"{colors.surface}\"\n    typography: \"{typography.label}\"\n    rounded: \"{rounded.md}\"\n    padding: \"{spacing.sm}\"\n---\n\n# 美团外卖 - 黄黑品牌移动端\n"
+    },
+    {
+      "heading": "Overview",
+      "content": "## Overview\nFrame 美团外卖 - 黄黑品牌移动端 around this premise: a bold mobile-app surface. Serve product users and make the experience promise explicit: Meituan Waimai mobile app homepage for food delivery ordering. The design uses the iconic Meituan yellow (#FFD100) as the primary brand color paired with black for high contrast. Designed for quick browsing, searching, and ordering from nearby restaurants with efficient information density. Keep Location & Search, Category Grid, Promotional Banners, Restaurant List, Food Cards, Bottom Tab Navigation in the first planning pass, with mobile delivery and compact density.\n\nExploration notes:\n- Reserve the strongest contrast for the primary decision point and keep secondary controls quieter.\n- Keep motion functional: confirm state changes, reveal hierarchy, and avoid decorative movement.\n"
+    },
+    {
+      "heading": "Colors",
+      "content": "## Colors\nApply `{colors.primary}` (#FFD100) to the most important action, active state, or brand emphasis. Keep `{colors.surface}` (#FFF8F0) for cards and backgrounds, `{colors.on-surface}` (#1E1B13) for primary text, and `{colors.outline}` (#7D7767) for dividers, inputs, and separators. Limit strong emphasis to one or two competing actions per viewport.\n"
+    },
+    {
+      "heading": "Typography",
+      "content": "## Typography\nApply `heading` to page or section intent, `body` to readable explanation, and `label` to buttons, metadata, labels, and compact UI. Keep token letter spacing intact and wrap long labels before resizing controls.\n"
+    },
+    {
+      "heading": "Layout & Spacing",
+      "content": "## Layout & Spacing\nUse `spacing.md` or the closest available spacing token (12px) as the rhythm anchor. Keep gaps consistent, collapse columns by task order on narrow screens, and respect fixed assets: no fixed assets were provided.\n"
+    },
+    {
+      "heading": "Elevation & Depth",
+      "content": "## Elevation & Depth\nBuild depth from tokenized surfaces, borders, and restrained shadows. Reserve elevation for cards, menus, popovers, modals, and floating controls; avoid decorative depth that competes with primary content.\n"
+    },
+    {
+      "heading": "Shapes",
+      "content": "## Shapes\nUse the radius scale consistently. Smaller controls should use compact radii, buttons and inputs should use the default radius (12px), and larger panels can step up only when tone and hierarchy justify it. Reserve fully rounded shapes for pills, badges, and circular controls.\n"
+    },
+    {
+      "heading": "Components",
+      "content": "## Components\nDefine component styling from YAML component tokens. Preserve priority tokenized components: button-primary, input, nav-item, card-elevated, surface-muted-panel, modal-scrim, shadow-swatch and 8 more. Matched component presets: bottom-nav, list-row, sheet, touch-button, status-pill, location-search, category-grid, promotional-banners, restaurant-list, food-cards, bottom-tab-navigation.\n\nPage-type component rules:\n- Navigation, forms, cards, buttons, and feedback components should expose clear hover, focus, disabled, loading, and error states.\n- Reusable components should keep token references stable so new screens can match the generated design language.\n"
+    },
+    {
+      "heading": "Do's and Don'ts",
+      "content": "## Do's and Don'ts\n- Do create new UI with token references such as `{colors.primary}`, `{typography.body}`, and `{spacing.md}`.\n- Do keep color, spacing, typography, and rounded-corner choices aligned with the YAML tokens.\n- Do preserve WCAG AA contrast and visible keyboard focus for every interactive control.\n- Do make every module serve the target user, primary task, and key action path.\n- Do keep one clear primary entry point per viewport, then use type, spacing, alignment, and structure to establish secondary and tertiary hierarchy.\n- Do use realistic semantic content for navigation, headings, metrics, buttons, states, rows, products, benefits, locations, or business objects.\n- Do cover loading, empty, error, populated, and boundary states, including long text, missing avatars, empty fields, large data sets, and narrow screens.\n- Do give forms visible labels, helper text, validation messages, disabled and submitting states, and preserve user input after failed submission.\n- Do keep motion functional for state confirmation, spatial relationship, or progress feedback, with reduced-motion behavior for transform animations.\n- Don't use lorem ipsum, feature-one labels, placeholder text, or other empty filler; write specific in-context content that makes the intended experience understandable.\n- Don't use default purple-blue gradients, Tailwind indigo/violet defaults, decorative glow blobs, meaningless wave backgrounds, emoji icon grids, or generic illustrated people as filler.\n- Don't present multiple equal-weight primary CTAs; recommended, current, and destructive actions need non-color-only distinctions.\n- Don't expose design-system notes, implementation notes, prompt instructions, or internal workflow text in end-user UI.\n- Don't treat Inter as a display face when a screen needs expressive hero or title typography; use the tokenized display or headline face when available.\n- Do use token references for colors, typography, spacing, and shapes.\n- Do preserve visible focus, disabled, loading, empty, error, and success states.\n- Don't introduce raw one-off colors when a token exists."
+    }
+  ],
+  "tokens": {
+    "name": "美团外卖 - 黄黑品牌移动端",
+    "colors": {
+      "background": "#fff8f0",
+      "on-background": "#1e1b13",
+      "surface": "#fff8f0",
+      "surface-dim": "#e1d9cc",
+      "surface-bright": "#fff8f0",
+      "surface-container-lowest": "#ffffff",
+      "surface-container-low": "#fbf3e5",
+      "surface-container": "#f5eddf",
+      "surface-container-high": "#efe7da",
+      "surface-container-highest": "#e9e2d4",
+      "on-surface": "#1e1b13",
+      "surface-variant": "#ebe2cf",
+      "on-surface-variant": "#4c4639",
+      "inverse-surface": "#343027",
+      "inverse-on-surface": "#f8f0e2",
+      "outline": "#7d7767",
+      "outline-variant": "#cec6b4",
+      "shadow": "#000000",
+      "scrim": "#000000",
+      "surface-tint": "#715c0d",
+      "primary": "#ffd100",
+      "on-primary": "#ffffff",
+      "primary-container": "#fee186",
+      "on-primary-container": "#564500",
+      "inverse-primary": "#e0c56d",
+      "secondary": "#685e40",
+      "on-secondary": "#ffffff",
+      "secondary-container": "#f0e2bb",
+      "on-secondary-container": "#4f462a",
+      "tertiary": "#45664c",
+      "on-tertiary": "#ffffff",
+      "tertiary-container": "#c7eccb",
+      "on-tertiary-container": "#2e4e35",
+      "error": "#ba1a1a",
+      "on-error": "#ffffff",
+      "error-container": "#ffdad6",
+      "on-error-container": "#93000a",
+      "primary-fixed": "#fee186",
+      "primary-fixed-dim": "#e0c56d",
+      "on-primary-fixed": "#231b00",
+      "on-primary-fixed-variant": "#564500",
+      "secondary-fixed": "#f0e2bb",
+      "secondary-fixed-dim": "#d3c6a1",
+      "on-secondary-fixed": "#221b04",
+      "on-secondary-fixed-variant": "#4f462a",
+      "tertiary-fixed": "#c7eccb",
+      "tertiary-fixed-dim": "#abcfb0",
+      "on-tertiary-fixed": "#02210d",
+      "on-tertiary-fixed-variant": "#2e4e35",
+      "success": "#426900",
+      "on-success": "#ffffff",
+      "success-container": "#c2f280",
+      "on-success-container": "#112000",
+      "warning": "#7e5700",
+      "on-warning": "#ffffff",
+      "warning-container": "#ffdeab",
+      "on-warning-container": "#281900",
+      "accent": "#222222"
+    },
+    "typography": {
+      "heading": {
+        "fontFamily": "system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "letterSpacing": "0px"
+      },
+      "body": {
+        "fontFamily": "system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "letterSpacing": "0px"
+      },
+      "label": {
+        "fontFamily": "system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "letterSpacing": "0px"
+      }
+    },
+    "rounded": {
+      "sm": "8px",
+      "md": "12px",
+      "lg": "20px",
+      "full": "9999px"
+    },
+    "spacing": {
+      "xs": "2px",
+      "sm": "6px",
+      "md": "12px",
+      "lg": "18px",
+      "xl": "24px"
+    },
+    "components": {
+      "button-primary": {
+        "backgroundColor": "#ffd100",
+        "textColor": "#564500",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "button-primary-hover": {
+        "backgroundColor": "#fee186",
+        "textColor": "#564500",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "button-primary-active": {
+        "backgroundColor": "#ffd100",
+        "textColor": "#564500",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "button-primary-disabled": {
+        "backgroundColor": "#e9e2d4",
+        "textColor": "#4c4639",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "button-primary-focus": {
+        "backgroundColor": "#ffd100",
+        "textColor": "#564500",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "input": {
+        "backgroundColor": "#fff8f0",
+        "textColor": "#1e1b13",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "nav-item": {
+        "backgroundColor": "#fff8f0",
+        "textColor": "#4c4639",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "6px"
+      },
+      "tab-active": {
+        "backgroundColor": "#f0e2bb",
+        "textColor": "#4f462a",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "6px"
+      },
+      "badge-success": {
+        "backgroundColor": "#c2f280",
+        "textColor": "#112000",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "6px"
+      },
+      "badge-warning": {
+        "backgroundColor": "#ffdeab",
+        "textColor": "#281900",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "6px"
+      },
+      "card-elevated": {
+        "backgroundColor": "#fbf3e5",
+        "textColor": "#1e1b13",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "18px"
+      },
+      "surface-muted-panel": {
+        "backgroundColor": "#fbf3e5",
+        "textColor": "#4c4639",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "table-row-selected": {
+        "backgroundColor": "#fee186",
+        "textColor": "#564500",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "6px"
+      },
+      "modal-scrim": {
+        "backgroundColor": "#000000",
+        "textColor": "#f8f0e2",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "12px"
+      },
+      "shadow-swatch": {
+        "backgroundColor": "#000000",
+        "textColor": "#fff8f0",
+        "typography": "{\"fontFamily\":\"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"letterSpacing\":\"0px\"}",
+        "rounded": "12px",
+        "padding": "6px"
+      }
+    }
+  },
+  "tailwindConfig": {
+    "theme": {
+      "extend": {
+        "colors": {
+          "background": "#fff8f0",
+          "on-background": "#1e1b13",
+          "surface": "#fff8f0",
+          "surface-dim": "#e1d9cc",
+          "surface-bright": "#fff8f0",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#fbf3e5",
+          "surface-container": "#f5eddf",
+          "surface-container-high": "#efe7da",
+          "surface-container-highest": "#e9e2d4",
+          "on-surface": "#1e1b13",
+          "surface-variant": "#ebe2cf",
+          "on-surface-variant": "#4c4639",
+          "inverse-surface": "#343027",
+          "inverse-on-surface": "#f8f0e2",
+          "outline": "#7d7767",
+          "outline-variant": "#cec6b4",
+          "shadow": "#000000",
+          "scrim": "#000000",
+          "surface-tint": "#715c0d",
+          "primary": "#ffd100",
+          "on-primary": "#ffffff",
+          "primary-container": "#fee186",
+          "on-primary-container": "#564500",
+          "inverse-primary": "#e0c56d",
+          "secondary": "#685e40",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#f0e2bb",
+          "on-secondary-container": "#4f462a",
+          "tertiary": "#45664c",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#c7eccb",
+          "on-tertiary-container": "#2e4e35",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "primary-fixed": "#fee186",
+          "primary-fixed-dim": "#e0c56d",
+          "on-primary-fixed": "#231b00",
+          "on-primary-fixed-variant": "#564500",
+          "secondary-fixed": "#f0e2bb",
+          "secondary-fixed-dim": "#d3c6a1",
+          "on-secondary-fixed": "#221b04",
+          "on-secondary-fixed-variant": "#4f462a",
+          "tertiary-fixed": "#c7eccb",
+          "tertiary-fixed-dim": "#abcfb0",
+          "on-tertiary-fixed": "#02210d",
+          "on-tertiary-fixed-variant": "#2e4e35",
+          "success": "#426900",
+          "on-success": "#ffffff",
+          "success-container": "#c2f280",
+          "on-success-container": "#112000",
+          "warning": "#7e5700",
+          "on-warning": "#ffffff",
+          "warning-container": "#ffdeab",
+          "on-warning-container": "#281900",
+          "accent": "#222222"
+        },
+        "fontFamily": {
+          "heading": [
+            "system-ui",
+            "-apple-system",
+            "PingFang SC",
+            "Microsoft YaHei",
+            "sans-serif"
+          ],
+          "body": [
+            "system-ui",
+            "-apple-system",
+            "PingFang SC",
+            "Microsoft YaHei",
+            "sans-serif"
+          ],
+          "label": [
+            "system-ui",
+            "-apple-system",
+            "PingFang SC",
+            "Microsoft YaHei",
+            "sans-serif"
+          ]
+        },
+        "fontSize": {
+          "heading": [
+            "32px",
+            {
+              "letterSpacing": "0px",
+              "fontWeight": "700"
+            }
+          ],
+          "body": [
+            "16px",
+            {
+              "letterSpacing": "0px",
+              "fontWeight": "400"
+            }
+          ],
+          "label": [
+            "14px",
+            {
+              "letterSpacing": "0px",
+              "fontWeight": "600"
+            }
+          ]
+        },
+        "borderRadius": {
+          "sm": "8px",
+          "md": "12px",
+          "lg": "20px",
+          "full": "9999px"
+        },
+        "spacing": {
+          "xs": "2px",
+          "sm": "6px",
+          "md": "12px",
+          "lg": "18px",
+          "xl": "24px"
+        }
+      }
+    }
+  },
+  "check": {
+    "shouldImprove": false,
+    "summary": {
+      "errors": 0,
+      "warnings": 1,
+      "infos": 1
+    },
+    "checks": {
+      "hasFrontmatter": true,
+      "tokenGroupCount": 85,
+      "hasMarkdownBody": true,
+      "sectionCount": 8,
+      "proseCharacters": 4782
+    },
+    "findings": [
+      {
+        "severity": "warning",
+        "code": "lint-finding",
+        "path": "colors.accent",
+        "message": "'accent' is defined but never referenced by any component.",
+        "action": "fix-lint-finding"
+      },
+      {
+        "severity": "info",
+        "code": "lint-finding",
+        "path": "",
+        "message": "Design system defines 58 colors, 3 typography scales, 4 rounding levels, 5 spacing tokens, 15 components."
+      }
+    ]
+  }
+}

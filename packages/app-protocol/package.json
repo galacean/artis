@@ -1,0 +1,51 @@
+{
+  "name": "@galacean/artis-app-protocol",
+  "description": "Artis application HTTP, event, canvas and resource contracts.",
+  "version": "0.0.1",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/app-protocol"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build:runtime": "pnpm clean && pnpm build:declaration && pnpm build:module",
+    "build:declaration": "tsc -p tsconfig.build.json",
+    "build:module": "rollup -c --bundleConfigAsCjs",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "test": "vitest run",
+    "build": "pnpm build:runtime",
+    "prepublishOnly": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@valibot/to-json-schema": "catalog:",
+    "@galacean/artis-agent-sdk": "workspace:*",
+    "valibot": "catalog:",
+    "yjs": "catalog:"
+  },
+  "contributors": [],
+  "author": "Ant Group CO., Ltd.",
+  "license": "MIT",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ]
+}

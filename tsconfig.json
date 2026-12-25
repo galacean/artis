@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "exclude": [
+    "tmp",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/dist-core/**",
+    "**/.artifacts/**",
+    "**/coverage/**",
+    "**/test-results/**"
+  ]
+}

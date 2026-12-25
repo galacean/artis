@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" data-variant="dark" aria-labelledby="artis-app-icon-dark-title artis-app-icon-dark-description">
+  <title id="artis-app-icon-dark-title">Artis</title>
+  <desc id="artis-app-icon-dark-description">Artis app icon for dark surfaces.</desc>
+
+  <g id="icon-container">
+    <rect x="8" y="8" width="240" height="240" rx="48" fill="#1F2422"/>
+  </g>
+
+  <g id="artis-symbol" transform="translate(54 54) scale(.8)">
+    <path id="symbol-primary-stroke" fill="#FAFAFA" d="M92 8 185 170h-58L61 56Z"/>
+    <path id="symbol-bridge-stroke" fill="#FAFAFA" d="m53 72 29 50H24Z"/>
+    <path id="symbol-agent-stroke" fill="#56D5AA" d="M21 132h61l-21 38H0Z"/>
+  </g>
+</svg>

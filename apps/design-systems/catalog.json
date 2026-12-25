@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "systems": [
+    { "id": "builtin:artis-standard", "directory": "artis-standard", "revision": 1 },
+    { "id": "builtin:linear", "directory": "linear", "revision": 1 },
+    { "id": "builtin:vercel", "directory": "vercel", "revision": 1 },
+    { "id": "builtin:stripe", "directory": "stripe", "revision": 1 },
+    { "id": "builtin:notion", "directory": "notion", "revision": 1 },
+    { "id": "builtin:apple", "directory": "apple", "revision": 1 },
+    { "id": "builtin:claude", "directory": "claude", "revision": 1 }
+  ]
+}

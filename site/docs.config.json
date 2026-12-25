@@ -1,0 +1,203 @@
+{
+  "siteName": "Artis",
+  "routePaths": {
+    "home": "/:locale/",
+    "manual": "/:locale/manual/",
+    "api": "/:locale/api/"
+  },
+  "sourceLocale": "zh-CN",
+  "defaultLocale": "zh-CN",
+  "locales": ["zh-CN", "en", "zh-TW", "ja", "ko", "de", "pt", "es", "fr", "tr", "ar", "ru", "uk", "th"],
+  "pages": [{
+    "slug": null,
+    "seo": {
+      "description": {
+        "en": "Artis brings an interactive canvas and agent collaboration to AI-native creative apps, keeping every generation editable and creators in control.",
+        "zh-CN": "Artis 为 AI 原生创作应用提供交互画布与 Agent 协作，让每一次生成都成为新的起点，作品仍可编辑，创作始终由人掌舵。",
+        "zh-TW": "Artis 為 AI 原生創作應用提供互動畫布與 Agent 協作，讓每一次生成都成為新的起點，作品仍可編輯，創作始終由人掌舵。",
+        "ja": "Artisは、インタラクティブなキャンバスとエージェントのコラボレーションをAIネイティブのクリエイティブアプリに提供し、世代ごとに編集可能でクリエイターをコントロールします。",
+        "ko": "Artis는 AI-native 크리에이티브 앱과 상호 작용하는 캔버스 및 에이전트 협업을 통해 모든 세대 편집 및 제작자를 제어합니다.",
+        "de": "Artis bringt eine interaktive Canvas- und Agenten-Kollaboration in KI-native kreative Apps, die jede Generation editierbar und die Schöpfer unter Kontrolle hält.",
+        "pt": "Artis traz uma colaboração interativa de tela e agente para aplicativos criativos AI-nativos, mantendo cada geração editável e criadores no controle.",
+        "es": "Artis lleva un lienzo interactivo y la colaboración con agentes a las aplicaciones creativas basadas en IA. Cada generación sigue siendo editable y los creadores mantienen el control.",
+        "fr": "Artis apporte une toile interactive et une collaboration d'agent aux applications créatives de l'IA-native, gardant chaque génération éditable et les créateurs en contrôle.",
+        "tr": "Artis, AI-native yaratıcı uygulamalara interaktif bir tuval ve ajan işbirliği getiriyor, her nesil değiştirilebilir ve yaratıcıları kontrol altında tutuyor.",
+        "ar": "يوفر Artis لوحة تفاعلية وتعاونًا مع الوكيل لتطبيقات الإبداع المعتمدة على الذكاء الاصطناعي، مع إبقاء كل نتيجة قابلة للتحرير والتحكم بيد المبدعين.",
+        "ru": "Artis приносит интерактивный холст и сотрудничество с агентами в творческие приложения AI-native, сохраняя под контролем каждое поколение редактируемых и создателей.",
+        "uk": "Artis поєднує в собі інтерактивну канву та агентську співпрацю з творчими додатками AI, зберігаючи кожен покоління редагованих і творців в управлінні.",
+        "th": "Artis นําผ้าใบโต้ตอบและตัวแทน ความร่วมมือกับ AI-native Apps เก็บทุกรุ่นแก้ไขและสร้างในการควบคุม"
+      }
+    }
+  }],
+  "api": {
+    "dataDirectory": "site/data/api",
+    "repository": "https://github.com/galacean/artis.git",
+    "versions": ["1.0.0"],
+    "generation": { "scope": "latest" },
+    "sourceLinkTemplate": "https://github.com/galacean/artis/blob/{commit}/{path}#L{line}",
+    "typedocOptions": {
+      "includeVersion": true,
+      "ignoredHighlightLanguages": ["mermaid"],
+      "excludeNotDocumented": false,
+      "excludeReferences": false,
+      "excludeExternals": false
+    },
+    "packages": [
+      {
+        "key": "artis",
+        "name": "@galacean/artis",
+        "directory": "packages/artis",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [{ "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" }],
+        "readme": {
+          "sourceLocale": "en",
+          "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" }
+        }
+      },
+      {
+        "key": "agent-sdk",
+        "name": "@galacean/artis-agent-sdk",
+        "directory": "packages/agent-sdk",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [
+          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
+          { "key": "protocol", "source": "src/protocol/index.ts", "types": "dist/protocol/index.d.ts" },
+          { "key": "bridge", "source": "src/bridge/index.ts", "types": "dist/bridge/index.d.ts" }
+        ],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "export-media",
+        "name": "@galacean/export-media",
+        "directory": "packages/export-media",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [{ "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" }],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "design-system",
+        "name": "@galacean/design-system",
+        "directory": "packages/design-system",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [
+          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
+          { "key": "element-editor", "source": "src/element-editor.ts", "types": "dist/element-editor.d.ts" },
+          { "key": "generator", "source": "src/generator/index.ts", "types": "dist/generator/index.d.ts" },
+          { "key": "fonts", "source": "src/fonts/index.ts", "types": "dist/fonts/index.d.ts" },
+          { "key": "html-stream-document", "source": "src/html-stream-document.ts", "types": "dist/html-stream-document.d.ts" },
+          { "key": "html-quality", "source": "src/html-quality.ts", "types": "dist/html-quality.d.ts" },
+          { "key": "html-element-patch", "source": "src/html-element-patch.ts", "types": "dist/html-element-patch.d.ts" },
+          { "key": "html-style-authoring", "source": "src/html-style-authoring.ts", "types": "dist/html-style-authoring.d.ts" }
+        ],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "design-system-ui",
+        "name": "@galacean/design-system-ui",
+        "directory": "packages/design-system-ui",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [{ "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" }],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "ppt-editor",
+        "name": "@galacean/ppt-editor",
+        "directory": "packages/ppt-editor",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [{ "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" }],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "document-renderers",
+        "name": "@galacean/artis-document-renderers",
+        "directory": "packages/document-renderers",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [
+          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
+          { "key": "vite", "source": "src/vite.ts", "types": "dist/vite.d.ts" },
+          { "key": "html-preview", "source": "src/html-preview.ts", "types": "dist/html-preview.d.ts" }
+        ],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "app-protocol",
+        "name": "@galacean/artis-app-protocol",
+        "directory": "packages/app-protocol",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [{ "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" }],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "app-client",
+        "name": "@galacean/artis-app-client",
+        "directory": "packages/app-client",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [
+          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
+          { "key": "renderer", "source": "src/renderer/index.ts", "types": "dist/renderer/index.d.ts" }
+        ],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "app-server",
+        "name": "@galacean/artis-app-server",
+        "directory": "packages/app-server",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [
+          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
+          { "key": "runtime", "source": "src/runtime.ts", "types": "dist/runtime.d.ts" },
+          { "key": "tools", "source": "src/tools.ts", "types": "dist/tools.d.ts" },
+          { "key": "workspace", "source": "src/workspace.ts", "types": "dist/workspace.d.ts" },
+          { "key": "plugin", "source": "src/plugin.ts", "types": "dist/plugin.d.ts" },
+          { "key": "testing", "source": "src/testing.ts", "types": "dist/testing.d.ts" }
+        ],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "plugins",
+        "name": "@galacean/artis-plugins",
+        "directory": "packages/plugins",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [
+          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
+          { "key": "server", "source": "src/server.ts", "types": "dist/server.d.ts" },
+          { "key": "web", "source": "src/web.ts", "types": "dist/web.d.ts" },
+          { "key": "ui-design/web", "source": "src/ui-design/web.ts", "types": "dist/ui-design/web.d.ts" },
+          { "key": "ui-design/components", "source": "src/ui-design/components.ts", "types": "dist/ui-design/components.d.ts" },
+          { "key": "ui-design/protocol", "source": "src/ui-design/protocol.ts", "types": "dist/ui-design/protocol.d.ts" }
+        ],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      },
+      {
+        "key": "workspace",
+        "name": "@galacean/artis-workspace",
+        "directory": "packages/workspace",
+        "tsconfig": "tsconfig.build.json",
+        "entries": [
+          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
+          { "key": "node", "source": "src/node/index.ts", "types": "dist/node/index.d.ts" },
+          { "key": "client", "source": "src/client.ts", "types": "dist/client.d.ts" },
+          { "key": "rules", "source": "src/node/declarations.ts", "types": "dist/node/declarations.d.ts" }
+        ],
+        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
+      }
+    ]
+  },
+  "manual": {
+    "dataDirectory": "site/data/manual",
+    "collections": [
+      {
+        "key": "local-guides",
+        "source": {
+          "type": "local",
+          "directory": "site/content/manual",
+          "locale": "zh-CN"
+        }
+      }
+    ]
+  },
+  "translationDirectory": "tmp/docs-tools",
+  "dataBaseUrls": {
+    "production": ""
+  }
+}

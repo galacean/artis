@@ -1,0 +1,245 @@
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { startConnect, stopConnect, redact } from '../../scripts/dev/acceptance-connect.mjs';
+import { launchBrowser } from './browser.mjs';
+import { appURL, option } from './options.mjs';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const web = appURL();
+const output = option('out') ?? '/tmp/artis-plugin-accept';
+const directory = await mkdtemp(path.join(tmpdir(), 'artis-plugin-'));
+const processes = new Set();
+const sample = JSON.parse(await readFile(path.join(root, 'skills/create-artis-plugin/references/combined.json'), 'utf8'));
+const start = () => startConnect(root, web, directory, processes);
+const checks = {};
+let browser;
+let page;
+async function connect(ready, project) {
+  const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1380, height: 900 } });
+  page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  const destination = new URL(ready.launchURL);
+  if (project) destination.searchParams.set('project', project);
+  await page.goto(destination.href);
+  await page.locator(project ? '.app-shell canvas' : '.app-shell, .home-page, button').first().waitFor();
+}
+try {
+  await mkdir(output, { recursive: true });
+  const first = await start();
+  browser = await launchBrowser();
+  await connect(first.ready);
+  await page.getByRole('button', { name: /New project|新建项目/i }).first().waitFor();
+  const settings = new URL('?settings=plugins', web).href;
+  await page.goto(settings);
+  const dialog = page.locator('.settings-panel');
+  const review = page.locator('.plugin-review');
+  await dialog.getByRole('button', {name:'安装插件',exact:true}).click();
+  const install = pkg => dialog.locator('input[type=file]').setInputFiles({
+    name: 'checklist.artis-plugin.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(pkg)),
+  });
+  const invalid = structuredClone(sample);
+  invalid.contributes.renderers[0].script = 'window.renderViewer = () => import("https://cdn.invalid/dep.js");';
+  await install(invalid);
+  await dialog.getByRole('alert').waitFor();
+  checks.rejectUnbundled = true;
+  const empty = structuredClone(sample);
+  empty.contributes.renderers[0].script = 'window.renderViewer = () => {};';
+  await install(empty);
+  await review.getByRole('button', { name: '仅安装', exact: true }).click();
+  await review.getByRole('alert').filter({hasText:'No visible output'}).waitFor();
+  await review.getByRole('button',{ name:'取消',exact:true }).click();
+  assert.equal(await dialog.getByRole('switch',{name:'待办清单',exact:true}).count(), 0);
+  checks.rejectBlankOutput = true;
+  await dialog.getByRole('button',{name:'安装插件',exact:true}).click();
+  await install(sample);
+  await review.locator('.skill-package-review').waitFor();
+  await review.screenshot({path:path.join(output,'review.png')});
+  await review.getByText('清单预览', {exact:true}).waitFor();
+  await review.getByRole('button',{name:'仅安装',exact:true}).click();
+  const toggle = target => target.getByRole('switch', { name: '待办清单', exact: true });
+  await toggle(page).waitFor();
+  assert.equal(await toggle(page).getAttribute('aria-checked'), 'false');
+  await toggle(page).click();
+  await dialog.locator('[aria-label="待办清单"][aria-checked=true]').waitFor();
+  await dialog.screenshot({path:path.join(output,'plugins.png')});
+  await dialog.locator('[data-testid="settings-nav-open-with"]').click();
+  await dialog.locator('.open-with-row').first().waitFor();
+  const search = dialog.locator('.settings-open-with input[type=search]');
+  await search.fill('pdf');
+  await dialog.locator('.open-with-row[data-format="application/pdf"]').waitFor();
+  await search.fill('');
+  await dialog.locator('.open-with-row[data-format="model/gltf-binary"]').waitFor();
+  checks.singleReaderFormatsAreSearchable = true;
+  await dialog.screenshot({path:path.join(output,'open-with.png')});
+  checks.installDisabledThenEnable = true;
+  await page.goto(web);
+  const created = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/v1/projects'));
+  await page.getByRole('button', { name: /New project|新建项目/i }).first().click();
+  const { project } = await (await created).json();
+  await page.locator('.app-shell canvas').first().waitFor();
+  const session = await page.evaluate(async () => ({ baseURL: window.artisService.baseURL, token: await window.artisService.getAccessToken() }));
+  async function api(route, body) {
+    const response = await fetch(session.baseURL + route, { method: body === undefined ? 'GET' : 'POST', headers: { authorization: `Bearer ${session.token}`, origin: new URL(web).origin, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const result = await response.json();
+    assert(response.ok, JSON.stringify(result));
+    return result;
+  }
+  const { conversations } = await api(`/v1/projects/${project.id}/conversations`);
+  const route = `/v1/projects/${project.id}/code-workspaces/${conversations[0].id}`;
+  await api(route, {});
+  await api(route + '/runtime/__artis/files', [
+    {path:'output/tasks.json', expectedHash:null, content:'["Buy milk"]'},
+    {path:'works/tasks.tsx', expectedHash:null, content:'export default <Document id="tasks" type="user-checklist.list" src="output/tasks.json" />;'},
+  ]);
+  await api(route + '/check', {});
+  await api(route + '/accept', {submissionId:'example'});
+  const reader = () => page.frameLocator('iframe[title="清单预览"]').getByText('Buy milk');
+  await reader().waitFor();
+  checks.typedRenderer = true;
+  // Check a live card, the backing scopes and the separate project checkpoint.
+  const openConfig = async (id, target = page) => {
+    await target.locator('button.header-settings-button').click();
+    await target.locator('[data-testid="settings-nav-plugins"]').click();
+    await target.locator('[data-plugin-settings="' + id + '"]').click();
+    await target.locator('[data-plugin-config="'+id+'"] .settings-row').first().waitFor();
+  };
+  const saveConfig = async (target = page) => {
+    await target.locator('.plugin-config button[type=submit]').click();
+    await target.locator('.plugin-config').waitFor({state:'hidden'});
+    await target.keyboard.press('Escape');
+    await target.locator('.settings-panel').waitFor({state:'hidden'});
+  };
+  const configURL = '/v1/plugin-settings?projectId=' + project.id;
+  const values = async () => (await api(configURL))['user-checklist'];
+  const item = () => page.frameLocator('iframe[title="清单预览"]');
+  await openConfig('user-checklist');
+  await page.locator('.plugin-config [role=switch]').click();
+  await page.locator('.plugin-config input[type=number]').fill('6');
+  await page.locator('.plugin-config input[type=text]').fill('Journal');
+  await page.locator('.settings-panel').screenshot({ path:path.join(output,'config.png') });
+  await saveConfig();
+  await item().locator('ul').waitFor();
+  await item().getByText('Journal',{exact:true}).waitFor();
+  await item().getByRole('list', { name: '待办事项' }).waitFor();
+  const saved = await values();
+  assert.deepEqual(saved.service.values,{heading:'Journal'});
+  assert.deepEqual(saved.project.values,{limit:6});
+  checks.liveReaderAndScopes = true;
+  const secondWindow = await page.context().newPage();
+  secondWindow.setDefaultTimeout(12000);
+  await secondWindow.goto(page.url());
+  await openConfig('user-checklist', secondWindow);
+  await openConfig('user-checklist');
+  await page.locator('.plugin-config [role=switch]').click();
+  await saveConfig();
+  await item().locator('ol').waitFor();
+  await secondWindow.locator('.plugin-config input[type=number]').fill('7');
+  await saveConfig(secondWindow);
+  assert.equal((await values()).project.values.limit,7);
+  await page.reload();
+  await item().locator('ol').waitFor();
+  checks.personalSurvivesStaleProjectSave = true;
+
+  // A locale change in one window updates the other window's active form and reader in place.
+  await openConfig('user-checklist');
+  await page.locator('.plugin-config input[type=number]').fill('6');
+  await secondWindow.locator('button.header-settings-button').click();
+  await secondWindow.locator('[data-testid="settings-nav-general"]').click();
+  const changeLanguage = async (label, language) => {
+    await secondWindow.getByLabel(label,{exact:true}).click();
+    await secondWindow.getByRole('option',{name:language,exact:true}).click();
+  };
+  await changeLanguage('显示语言','English');
+  await page.getByRole('switch',{name:'Number items'}).waitFor();
+  assert.equal(await page.getByRole('spinbutton',{name:'Task limit'}).inputValue(),'6');
+  await page.frameLocator('iframe[title="Checklist preview"]').getByRole('list',{name:'Tasks'}).waitFor();
+  await page.locator('.settings-panel').screenshot({path:path.join(output,'config-en.png')});
+  await page.locator('.plugin-config [role=switch]').click();
+  await saveConfig();
+  await openConfig('ui-design');
+  await page.getByText('Default device',{exact:true}).waitFor();
+  await page.locator('.settings-panel').screenshot({path:path.join(output,'ui-config-en.png')});
+  await changeLanguage('Display language','简体中文');
+  await page.getByText('默认设备',{exact:true}).waitFor();
+  await page.keyboard.press('Escape');
+  await secondWindow.close();
+  await item().locator('ul').waitFor();
+  checks.pluginTranslationsAndUnsavedValues = true;
+
+  const snapshots = '/v1/projects/'+project.id+'/code-checkpoints';
+  const before = await api(snapshots, {name:'Settings before'});
+  await openConfig('user-checklist');
+  await page.locator('.plugin-config input[type=number]').fill('18');
+  await page.locator('.plugin-config input[type=text]').fill('Service heading');
+  await saveConfig();
+  const result = await api(snapshots+'/'+before.id+'/restore', {});
+  assert.equal(result.status,'restored');
+  const restored = await values();
+  assert.deepEqual(restored.service.values,{heading:'Service heading'});
+  assert.deepEqual(restored.project.values,{limit:6});
+  await item().locator('ul').waitFor();
+  checks.restoreOnlyProjectSettings = true;
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await openConfig('ui-design');
+  await page.locator('.settings-panel').screenshot({ path:path.join(output,'ui-config.png') });
+  await page.locator('.plugin-config .settings-row').nth(1).locator('button').first().click();
+  await page.getByRole('option',{name:'移动设备',exact:true}).click();
+  await saveConfig();
+  assert.equal((await api('/v1/projects/'+project.id+'/ui/context')).config.defaults.device, 'mobile');
+  await openConfig('ui-design');
+  await page.locator('.plugin-config .settings-row').nth(1).locator('button.settings-icon-button').click();
+  await saveConfig();
+  assert.deepEqual((await api(configURL))['ui-design'].project.values, {});
+  checks.designDefaults = true;
+  await openConfig('user-checklist');
+  await page.locator('.plugin-config-footer button').first().click();
+  await saveConfig();
+  await item().locator('ol').waitFor();
+  assert.deepEqual((await values()).project.values,{});
+  assert.deepEqual((await values()).service.values,{});
+  checks.reset = true;
+  await openConfig('user-checklist');
+  await page.locator('.plugin-config [role=switch]').click();
+  await page.locator('.plugin-config input[type=text]').fill('Persistent');
+  await saveConfig();
+  await item().locator('ul').waitFor();
+
+  await page.context().close();
+  await stopConnect(first.child, processes);
+  const second = await start();
+  await connect(second.ready, project.id);
+  await reader().waitFor();
+  await item().locator('ol').waitFor();
+  await item().getByText('Persistent',{exact:true}).waitFor();
+  checks.restartAndFreshBrowser = true;
+  const manager = await page.context().newPage();
+  manager.setDefaultTimeout(12000);
+  await manager.goto(settings);
+  const switchTo = async enabled => {
+    await toggle(manager).click();
+    await manager.locator(`[aria-label="待办清单"][aria-checked=${enabled}]`).waitFor();
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  };
+  await switchTo(false);
+  await page.locator('.document-attachment-download').first().waitFor();
+  await switchTo(true);
+  await reader().waitFor();
+  checks.disableAndRestore = true;
+  await switchTo(false);
+  await manager.getByRole('button', {name:'卸载', exact:true}).click();
+  await toggle(manager).waitFor({state:'hidden'});
+  await page.locator('.document-attachment-download').first().waitFor();
+  checks.uninstallKeepsFile = true;
+  console.log(JSON.stringify({passed:true, checks}));
+} catch (error) {
+  console.error(checks, redact(error.stack ?? error));
+  await page?.screenshot({path:path.join(output,'failure.png')}).catch(()=>{});
+  process.exitCode = 1;
+} finally {
+  await browser?.close();
+  for(const child of processes) await stopConnect(child, processes);
+  await rm(directory, {recursive:true, force:true});
+}

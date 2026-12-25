@@ -1,0 +1,65 @@
+{
+  "name": "@galacean/artis-workspace",
+  "description": "File workspace, work declarations and delivery tools for Artis projects.",
+  "version": "0.0.1",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/workspace"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "files": [
+    "README-zh_CN.md",
+    "bin",
+    "dist"
+  ],
+  "bin": {
+    "artis-workspace": "./bin/artis-workspace"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.ts",
+      "import": "./dist/node/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./rules": {
+      "types": "./dist/node/declarations.d.ts",
+      "import": "./dist/node/declarations.js"
+    }
+  },
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "tsc -p tsconfig.build.json && vite build --config vite.documents.config.ts",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@galacean/artis-app-protocol": "workspace:*",
+    "acorn": "8.16.0",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}

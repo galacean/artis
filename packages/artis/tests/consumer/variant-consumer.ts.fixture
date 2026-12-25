@@ -1,0 +1,200 @@
+import {
+  Artis,
+  SceneArtis,
+  BaseArtis,
+  ArtisStore,
+  BaseStore,
+  BaseState,
+  Operations,
+  SceneOperations,
+  ViewService,
+} from '@galacean/artis';
+import type {
+  ArtisOptions,
+  ArtisRunInput,
+  ArtisRecreationInitializer,
+  BaseArtisEvents,
+  ArtisItem,
+  SceneEditorStore,
+  InteractionService,
+  InteractionConfig,
+  GeometryGizmoHost,
+  GizmoCommandBinder,
+  EditorGizmo,
+  Vector2,
+  CommandMutationSink,
+  Player,
+  CameraInteractionParam,
+  ViewInteractionParam,
+} from '@galacean/artis';
+
+type ReviewInput = ArtisRunInput & { documentId: string }
+type ReviewEvents = BaseArtisEvents & { 'review.loaded': [documentId: string] }
+
+class ReviewStore extends BaseStore {
+  override items: ArtisItem[] = [];
+  override unbind(): void { this.items = []; }
+}
+
+class ReviewArtis extends BaseArtis<ReviewInput, ReviewEvents> {
+  private documentId = '';
+
+  protected override createStore() { return new ReviewStore(); }
+  protected override createViewService(size: Vector2) { return new ViewService(size); }
+  protected override get geometryEditingEnabled() { return true; }
+  protected override createInteractionConfig(): InteractionConfig {
+    return {
+      ...super.createInteractionConfig(),
+      cameraProvider: { getCameraInfo: () => undefined },
+    };
+  }
+
+  protected override registerGizmoBindings (binder: GizmoCommandBinder): void {
+    super.registerGizmoBindings(binder);
+    binder.register('review', context => ({
+      actionstart: () => {
+        context.emit('item.dragstart', 'review');
+        // @ts-expect-error the drag event requires a string payload
+        context.emit('item.dragstart', 42);
+      },
+    }));
+  }
+
+  async exercise(host: GeometryGizmoHost) {
+    const editor2D: EditorGizmo.Editor2D = this.editor2D;
+
+    // @ts-expect-error BaseArtis exposes only the 2D viewport
+    void this.editor;
+    // @ts-expect-error 3D access belongs to the host variant
+    void this.editor3D;
+    this.setGeometryGizmoHost(host);
+    this.setGeometryGizmoHost();
+    this.interaction.refreshViewport();
+    this.interaction.refreshCamera();
+    const camera: CameraInteractionParam = this.interaction.cameraParam;
+    const viewport: ViewInteractionParam = this.interaction.viewportParam;
+    const sink: CommandMutationSink | undefined = this.command.captureMutationSink();
+
+    this.command.recordMutation({ type: 'scene.refresh' });
+    await this.command.waitForIdle();
+    this.assets.updateBindings([]);
+    this.rebuildRuntimeBindings(this.store.items);
+    void [editor2D, camera, viewport, sink];
+    await this.disposeAsync();
+  }
+  protected override createInstance(container: HTMLElement, options: ArtisOptions): ReviewArtis {
+    return new ReviewArtis(container, options);
+  }
+  protected override createStates() {
+    return [...super.createStates(), new BaseState('consumer.review', 'Review')];
+  }
+  protected override async loadSceneData(input?: ReviewInput, generation?: number): Promise<void> {
+    this.documentId = input?.documentId ?? '';
+    await super.loadSceneData(input, generation);
+  }
+  protected override onReady(): void {
+    super.onReady();
+    this.emit('review.loaded', this.documentId);
+    const rebuilding: boolean = this.rebuilding;
+
+    void rebuilding;
+    // @ts-expect-error the readonly store reference cannot be replaced inside a subclass
+    this.store = new ArtisStore();
+    // @ts-expect-error only the SDK may update the recreation lock
+    this.rebuilding = false;
+  }
+  protected override async captureRecreationInitializer(): Promise<ArtisRecreationInitializer> {
+    const input: ReviewInput = {
+      documentId: this.documentId,
+      items: this.item.getItemSchemas(),
+      ruler: this.store.ruler,
+    };
+
+    return next => next.run(input);
+  }
+  override recreate(): Promise<ReviewArtis> {
+    return super.recreate() as Promise<ReviewArtis>;
+  }
+}
+
+declare const container: HTMLElement;
+const review = new ReviewArtis(container, { setupExtensions: editor => { void editor.assets; } });
+const editor: EditorGizmo.Editor2D = review.editor2D;
+const interaction: InteractionService = review.interaction;
+
+void [editor, interaction];
+// @ts-expect-error only variants can rebuild runtime bindings
+review.rebuildRuntimeBindings([]);
+// @ts-expect-error individual mapping operations are internal
+review.item.bindRuntimeItem(review.store.items[0]);
+// @ts-expect-error the SDK owns the registry
+review.item.clearElementRegistry();
+// @ts-expect-error the SDK owns the resource lifecycle
+review.assets.dispose();
+const player: Player = review.player;
+
+void player;
+// @ts-expect-error only subclasses can configure the geometry host
+review.setGeometryGizmoHost();
+const run: Promise<void> = review.run({ documentId: 'review-1', items: [] });
+const recreated: Promise<ReviewArtis> = review.recreate();
+
+review.on('review.loaded', id => {
+  const value: string = id;
+
+  void value;
+});
+// @ts-expect-error a custom variant retains its own input contract
+void review.run({ items: [] });
+// @ts-expect-error a custom event retains its payload type
+review.emit('review.loaded', 42);
+// @ts-expect-error lifecycle factories are protected, not instance APIs
+review.createInstance(container, {});
+// @ts-expect-error loading resources belong to the SDK lifecycle
+void review.loadingTips;
+const reviewStore: BaseStore = review.store;
+const base: BaseArtis = review;
+const baseStore: BaseStore = base.store;
+const operations = new Operations(base);
+const coreServices = {
+  view: base.view,
+  item: base.item,
+  command: base.command,
+  history: base.history,
+  preferences: base.preferences,
+  states: base.states,
+};
+
+// @ts-expect-error core service references are readonly
+base.view = coreServices.view;
+// The store reference is readonly; the store's own API still permits data updates.
+review.store.items = [];
+// @ts-expect-error the store reference cannot be replaced through a custom variant
+review.store = reviewStore;
+void [baseStore, operations.rulerData];
+
+// Official classes are kept public constructors, compositions, and extensions, not relying on continued inheritance.
+const artis = new Artis(container, { states: [new BaseState('consumer.artis', 'Review')] });
+const scene = new SceneArtis(container, { states: [new BaseState('consumer.scene', 'Review')] });
+const sceneOperations = new SceneOperations(scene);
+const artisStore: ArtisStore = artis.store;
+const sceneStore: SceneEditorStore = scene.store;
+const sceneTime: number = scene.store.time;
+
+void [artisStore.toArtisData(), sceneStore.exportAll(), sceneTime, sceneOperations.exportScene()];
+for (const editor of [artis, scene]) {
+  editor.states.register(new BaseState('consumer.extra', 'Extra'));
+  editor.states.activate('consumer.extra');
+  const activeStateId: string = editor.states.activeState.id;
+
+  void activeStateId;
+  void editor.item.getItemSchemas();
+}
+const activeSceneId: string | undefined = scene.activeScene?.id;
+
+void activeSceneId;
+// @ts-expect-error Artis does not accept SceneArtis input
+void artis.run({ sources: [] });
+// @ts-expect-error SceneArtis does not accept Artis input
+void scene.run({ items: [] });
+void [run, recreated];

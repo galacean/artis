@@ -1,0 +1,60 @@
+{
+  "name": "@galacean/design-system-ui",
+  "description": "React UI components for DESIGN.md preview and theme editing.",
+  "version": "0.2.29-beta.html-dom-20261026",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./html-stream-runtime.js": "./dist/html-stream-runtime.js"
+  },
+  "scripts": {
+    "prebuild": "pnpm clean",
+    "build": "pnpm build:declaration && pnpm build:module && pnpm copy:styles",
+    "build:module": "rollup -c --bundleConfigAsCjs && node scripts/write-html-stream-runtime.mjs",
+    "build:declaration": "tsc -p tsconfig.build.json",
+    "copy:styles": "mkdir -p dist && cp src/styles.css dist/styles.css",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "contributors": [],
+  "author": "Ant Group CO., Ltd.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/design-system-ui"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@galacean/design-system": "workspace:*",
+    "@ant-design/icons": "catalog:",
+    "antd": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:react-peer",
+    "react-dom": "catalog:react-peer"
+  },
+  "devDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

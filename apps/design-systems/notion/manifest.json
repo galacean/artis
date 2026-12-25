@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin:notion",
+  "name": "Notion",
+  "description": "A warm, flexible writing workspace with paper-like surfaces, quiet dividers, and typographic structure.",
+  "tags": ["light", "editorial", "workspace", "writing"],
+  "supportedDevices": ["desktop", "mobile"],
+  "revision": 1,
+  "files": ["DESIGN.md"],
+  "source": "Artis product design system",
+  "attribution": "Original Artis token set informed by flexible document and note-taking workspace patterns."
+}

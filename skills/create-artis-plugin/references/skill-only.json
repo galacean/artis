@@ -1,0 +1,213 @@
+{
+  "apiVersion": 1,
+  "id": "meeting-actions",
+  "name": "Meeting actions",
+  "description": "Extract a list of actions from meeting notes.",
+  "version": "1.1.0",
+  "contributes": {
+    "skills": [
+      {
+        "id": "extract",
+        "description": "Extract a list of actions from meeting notes.",
+        "instructions": "Extract actions and due dates from meeting notes. Follow explicit requests first, then use pluginPreferences[\"user-meeting-actions\"] for this turn. Use format (table or list), limit (maximum number of actions) and owners (include the owner column or names). Without a selection, default to a table, five items and owners included. Mark missing values as unconfirmed. Never invent a commitment."
+      }
+    ],
+    "renderers": [],
+    "composerMode": {
+      "skill": "extract",
+      "label": "Meeting actions",
+      "icon": "bulb",
+      "placeholder": "Paste your meeting notes",
+      "controls": [
+        {
+          "configKey": "format"
+        },
+        {
+          "key": "limit",
+          "type": "number",
+          "title": "Max items",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "titleKey": "limit"
+        },
+        {
+          "key": "owners",
+          "title": "Include owners",
+          "type": "boolean",
+          "default": true,
+          "titleKey": "owners"
+        }
+      ],
+      "labelKey": "name",
+      "placeholderKey": "placeholder"
+    }
+  },
+  "config": {
+    "format": {
+      "type": "select",
+      "title": "Output format",
+      "default": "table",
+      "options": [
+        {
+          "value": "table",
+          "label": "Table",
+          "labelKey": "table"
+        },
+        {
+          "value": "list",
+          "label": "List",
+          "labelKey": "list"
+        }
+      ],
+      "scope": "project",
+      "agent": true,
+      "titleKey": "format"
+    }
+  },
+  "nameKey": "name",
+  "descriptionKey": "description",
+  "locales": {
+    "en": {
+      "name": "Meeting actions",
+      "description": "Extract a list of actions from meeting notes.",
+      "placeholder": "Paste your meeting notes",
+      "format": "Output format",
+      "table": "Table",
+      "list": "List",
+      "limit": "Max items",
+      "owners": "Include owners"
+    },
+    "zh-CN": {
+      "name": "会议待办",
+      "description": "从会议记录中提取待办事项。",
+      "placeholder": "粘贴会议记录",
+      "format": "输出格式",
+      "table": "表格",
+      "list": "列表",
+      "limit": "最多条数",
+      "owners": "显示负责人"
+    },
+    "zh-TW": {
+      "name": "會議待辦",
+      "description": "從會議紀錄中整理待辦事項。",
+      "placeholder": "貼上會議紀錄",
+      "format": "輸出格式",
+      "table": "表格",
+      "list": "清單",
+      "limit": "最多筆數",
+      "owners": "顯示負責人"
+    },
+    "ja": {
+      "name": "会議のタスク",
+      "description": "議事録からタスクを抽出します。",
+      "placeholder": "議事録を貼り付けてください",
+      "format": "出力形式",
+      "table": "表",
+      "list": "リスト",
+      "limit": "最大件数",
+      "owners": "担当者を表示"
+    },
+    "ko": {
+      "name": "회의 할 일",
+      "description": "회의록에서 할 일을 추출합니다.",
+      "placeholder": "회의록을 붙여넣으세요",
+      "format": "출력 형식",
+      "table": "표",
+      "list": "목록",
+      "limit": "최대 항목 수",
+      "owners": "담당자 표시"
+    },
+    "fr": {
+      "name": "Actions de réunion",
+      "description": "Extraire les actions à mener du compte rendu.",
+      "placeholder": "Collez votre compte rendu",
+      "format": "Format de sortie",
+      "table": "Tableau",
+      "list": "Liste",
+      "limit": "Nombre maximal",
+      "owners": "Afficher les responsables"
+    },
+    "de": {
+      "name": "Besprechungsaufgaben",
+      "description": "Aufgaben aus einem Sitzungsprotokoll übernehmen.",
+      "placeholder": "Protokoll einfügen",
+      "format": "Ausgabeformat",
+      "table": "Tabelle",
+      "list": "Liste",
+      "limit": "Max. Aufgaben",
+      "owners": "Zuständige anzeigen"
+    },
+    "es": {
+      "name": "Tareas de la reunión",
+      "description": "Extrae las tareas de las notas de la reunión.",
+      "placeholder": "Pega las notas de la reunión",
+      "format": "Formato de salida",
+      "table": "Tabla",
+      "list": "Lista",
+      "limit": "Máx. de tareas",
+      "owners": "Mostrar responsables"
+    },
+    "pt": {
+      "name": "Tarefas da reunião",
+      "description": "Extrai tarefas das anotações da reunião.",
+      "placeholder": "Cole as anotações da reunião",
+      "format": "Formato de saída",
+      "table": "Tabela",
+      "list": "Lista",
+      "limit": "Máx. de tarefas",
+      "owners": "Mostrar responsáveis"
+    },
+    "ru": {
+      "name": "Задачи встречи",
+      "description": "Выделяет задачи из протокола встречи.",
+      "placeholder": "Вставьте протокол встречи",
+      "format": "Формат вывода",
+      "table": "Таблица",
+      "list": "Список",
+      "limit": "Макс. задач",
+      "owners": "Показать ответственных"
+    },
+    "uk": {
+      "name": "Завдання зустрічі",
+      "description": "Виділяє завдання з протоколу зустрічі.",
+      "placeholder": "Вставте протокол зустрічі",
+      "format": "Формат виводу",
+      "table": "Таблиця",
+      "list": "Список",
+      "limit": "Макс. завдань",
+      "owners": "Показати відповідальних"
+    },
+    "tr": {
+      "name": "Toplantı görevleri",
+      "description": "Toplantı notlarından görevleri çıkarır.",
+      "placeholder": "Toplantı notlarını yapıştırın",
+      "format": "Çıktı biçimi",
+      "table": "Tablo",
+      "list": "Liste",
+      "limit": "En fazla görev",
+      "owners": "Sorumluları göster"
+    },
+    "ar": {
+      "name": "مهام الاجتماع",
+      "description": "استخرج المهام من محضر الاجتماع.",
+      "placeholder": "ألصق محضر الاجتماع",
+      "format": "تنسيق الإخراج",
+      "table": "جدول",
+      "list": "قائمة",
+      "limit": "أقصى عدد للمهام",
+      "owners": "عرض المسؤولين"
+    },
+    "th": {
+      "name": "งานจากการประชุม",
+      "description": "สรุปงานที่ต้องทำจากบันทึกการประชุม",
+      "placeholder": "วางบันทึกการประชุม",
+      "format": "รูปแบบผลลัพธ์",
+      "table": "ตาราง",
+      "list": "รายการ",
+      "limit": "จำนวนงานสูงสุด",
+      "owners": "แสดงผู้รับผิดชอบ"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "@galacean/artis-agent-web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "pnpm clean",
+    "build": "vite build",
+    "build:core": "vite build --mode core",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@galacean/artis-plugins": "workspace:*",
+    "@galacean/artis-workspace": "workspace:*",
+    "@galacean/artis-document-renderers": "workspace:*",
+    "@galacean/artis": "workspace:*",
+    "@galacean/artis-app-client": "workspace:*",
+    "@galacean/artis-app-protocol": "workspace:*",
+    "@galacean/artis-agent-sdk": "workspace:*",
+    "@galacean/design-system-ui": "workspace:*",
+    "@galacean/export-media": "workspace:*",
+    "@galacean/ge-ir": "1.0.0",
+    "@galacean/lottie-ir": "1.0.0",
+    "ag-psd": "^31.0.2",
+    "highlight.js": "catalog:",
+    "i18next": "^27.2.9",
+    "jszip": "catalog:",
+    "pptxgenjs": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "^18.0.3",
+    "react-markdown": "catalog:",
+    "remark-gfm": "catalog:",
+    "yjs": "catalog:"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "catalog:",
+    "jsdom": "catalog:",
+    "rolldown": "1.0.0",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="72" viewBox="0 0 96 72" fill="none">
+  <g id="home-agent-chat-placeholder" fill="currentColor" stroke="currentColor">
+    <path d="M13 14.5A8.5 8.5 0 0 1 21.5 6h44a8.5 8.5 0 0 1 8.5 8.5v26a8.5 8.5 0 0 1-8.5 8.5H39l-13 9v-9h-4.5a8.5 8.5 0 0 1-8.5-8.5v-26Z" fill-opacity=".12" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M30 26h27M30 34h17" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M56.5 43.5A8.5 8.5 0 0 1 65 35h15.5a8.5 8.5 0 0 1 8.5 8.5v12a8.5 8.5 0 0 1-8.5 8.5H76v6l-9-6h-2a8.5 8.5 0 0 1-8.5-8.5v-12Z" fill-opacity=".04" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="68" cy="49" r="1.5" stroke="none"/>
+    <circle cx="74" cy="49" r="1.5" stroke="none"/>
+    <circle cx="80" cy="49" r="1.5" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+# Canvas Bağlamı ve Konuşma
+
+Ajan, yanıt veya öneri üretmek için ana bilgisayar tarafından sağlanan proje, konuşma ve canvas bağlamını kullanır. Hedefinizi açıkça belirtin ve göreve odaklanmak için ilgili dosyaları veya canvas öğesi referanslarını ekleyin.
+
+## Hedefinizi Tanımlayın
+
+Neyi değiştirmek istediğinizi, beklediğiniz sonucu ve nelerin değişmeden kalması gerektiğini açıklayın. Daha büyük hedefleri inceleyebileceğiniz daha küçük adımlara bölün.
+
+Dört noktayı belirterek bir isteği incelemeyi kolaylaştırın:
+
+1. **Hedef**: neyi başarmak istediğiniz.
+2. **Hedef öğe**: değiştirilecek canvas öğesi veya alanı.
+3. **Kısıtlamalar**: hangi metin, görsel, konum veya stilin olduğu gibi kalması gerektiği.
+4. **Beklenen sonuç**: görmek istediğiniz düzen, stil veya varlık değişikliği.
+
+```text
+目标：
+对象：
+约束：
+期望结果：
+```
+
+Örneğin: "Başlığı ana görselin üzerine taşıyın ve boyutunu artırın. Görseli ve arka planı değiştirmeden bırakın." Bu, "daha iyi görünmesini sağlayın" ifadesinden daha kolay değerlendirilir.
+
+## Bağlam Sağlayın
+
+Agent Studio görsel eklerini ve mevcut canvas öğelerine yapılan referansları destekler. Entegre ana bilgisayarlar, entegrasyonları için yapılandırılmış bağlam girdilerini sunar. Yalnızca ilgili materyalleri ekleyin; bir öğe referansı bir nesneyi tanımlar ancak ek işlem izinleri vermez.
+
+Agent Studio'da bir canvas öğesi seçin ve referansı besteleyicinin yanına yerleştirmek için sohbete ekleme eylemini kullanın. Desteklenen görsel dosyalarını eklemek için ekleme denetimini, sürükle-bırak veya yapıştırma yöntemini de kullanabilirsiniz. Göndermeden önce ilgisiz referansları veya ekleri kaldırın.
+
+Bir öğe referansı neyi tartıştığınızı tanımlar; onu değiştirme izni vermez. Ekler, mevcut canvas dışındaki materyalleri sağlar. Yalnızca ilgili dosyaları ekleyin ve göndermeden önce referans çiplerini inceleyin.
+
+## Konuşma Bir Canvas Değişikliği Değildir
+
+Bir ajan soruları yanıtlayabilir, bir yaklaşımı tartışabilir veya işlemler önerebilir. Sıradan bir yanıt canvas'ı değiştirmez. Doğrulanmış öneriler, ana bilgisayar ilkesine göre otomatik olarak yürütülür veya onay bekler. Agent Studio, onay gerektirmeyen geçerli önerileri otomatik olarak yürütür.
+
+![Seçili kayıt prototipi ve Sohbete ekle denetimi](https://mdn.alipayobjects.com/huamei_e8ydlc/afts/img/HDVKQ7sNHYAAAAAAQTAAAAgADuimAQFr/original)
+
+> Seçili kayıt prototipi ve Sohbete ekle denetimi
+
+![Kırmızıyla vurgulanan tuval referansı ve kaldırma denetimi](https://mdn.alipayobjects.com/huamei_e8ydlc/afts/img/TefzQpmeLEwAAAAAQFAAAAgADuimAQFr/original)
+
+> Kırmızıyla vurgulanan tuval referansı ve kaldırma denetimi
+
+Bu İngilizce örnekte kayıt prototipi seçilidir. Aynı işlem seçilen metin veya görsel öğesine de referans verebilir.
+
+Gönderdikten sonra çalıştırma durumunu izleyin. Etkin bir çalıştırmayı durdurabilirsiniz. Bir ileti gönderilemiyorsa yerel hizmet bağlantısını ve seçili yürütme modunun kullanılabilir olup olmadığını kontrol edin. Tamamlanan yanıtlar konuşma geçmişinde kalır. Konuşmalar arasında geçiş yapmak, mevcut canvas referanslarını temizler; böylece yanlışlıkla başka bir göreve taşınmazlar.
+
+Göndermek için Enter'a, satır sonu eklemek için Shift+Enter'a basın. Bir çalıştırma etkinken besteleyici devre dışıdır ve gönderme denetimi **Durdur** olur. Durdurduktan sonra yinelenen çalışmayı önlemek için yeniden göndermeden önce son yanıtı ve canvas'ı inceleyin.
+
+Ana bilgisayar entegrasyonu, ajanın hangi bağlamı ve araçları kullanabileceğini tanımlar. Agent Studio girdileri burada açıklanmıştır; entegre ana bilgisayarlar kendi arayüzlerinde gösterilen girdileri izler. Ardından, öneri iş akışı için [Önerileri İnceleyin ve Uygulayın](../agent-proposals/) bölümüne bakın.

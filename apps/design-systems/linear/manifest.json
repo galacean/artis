@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin:linear",
+  "name": "Linear",
+  "description": "A dense, keyboard-oriented workspace with graphite surfaces and violet focus accents.",
+  "tags": ["dark", "workspace", "dense", "keyboard"],
+  "supportedDevices": ["desktop", "mobile"],
+  "revision": 1,
+  "files": ["DESIGN.md"],
+  "source": "Artis product design system",
+  "attribution": "Original Artis token set informed by contemporary issue-tracking workspace patterns."
+}

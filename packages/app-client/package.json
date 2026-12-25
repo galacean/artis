@@ -1,0 +1,47 @@
+{
+  "name": "@galacean/artis-app-client",
+  "version": "0.0.1",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/app-client"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "license": "MIT",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "exports": {
+    "./renderer": {
+      "types": "./dist/renderer/index.d.ts",
+      "import": "./dist/renderer/index.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@galacean/artis-app-protocol": "workspace:*",
+    "@galacean/artis-agent-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "jsdom": "catalog:",
+    "vitest": "catalog:"
+  }
+}

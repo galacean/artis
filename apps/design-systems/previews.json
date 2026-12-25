@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "systems": [
+    {
+      "id": "builtin:artis-standard",
+      "revision": 1,
+      "contentHash": "a5bc779c0d26459165a9fc8fa5c522b3499869bcdd73a31e3279ef71c2b8c87b",
+      "preview": {
+        "colors": {
+          "background": "#f6f8ff",
+          "foreground": "#19182a",
+          "primary": "#345dff",
+          "onPrimary": "#ffffff",
+          "secondary": "#6b5ce7",
+          "tertiary": "#087e5b",
+          "surface": "#ffffff",
+          "onSurface": "#19182a",
+          "outline": "#8791a8",
+          "outlineVariant": "#d5ddf2"
+        },
+        "fonts": {
+          "headline": "Inter, system-ui, sans-serif",
+          "body": "Inter, system-ui, sans-serif",
+          "label": "Inter, system-ui, sans-serif",
+          "systemFallback": true
+        },
+        "radius": "10px"
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "contrast": [
+          {
+            "foreground": "foreground",
+            "background": "background",
+            "ratio": 16.42,
+            "pass": true
+          },
+          {
+            "foreground": "onPrimary",
+            "background": "primary",
+            "ratio": 5.05,
+            "pass": true
+          },
+          {
+            "foreground": "onSecondary",
+            "background": "secondary",
+            "ratio": 4.87,
+            "pass": true
+          },
+          {
+            "foreground": "onTertiary",
+            "background": "tertiary",
+            "ratio": 5.07,
+            "pass": true
+          },
+          {
+            "foreground": "onError",
+            "background": "error",
+            "ratio": 6.57,
+            "pass": true
+          },
+          {
+            "foreground": "onSurface",
+            "background": "surface",
+            "ratio": 17.42,
+            "pass": true
+          },
+          {
+            "foreground": "onSurfaceVariant",
+            "background": "surfaceContainer",
+            "ratio": 5.95,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "builtin:linear",
+      "revision": 1,
+      "contentHash": "c3e0690542b64412183944dbfe629975ded48297c58aef4609b66fa8849877b7",
+      "preview": {
+        "colors": {
+          "background": "#0f1115",
+          "foreground": "#f4f5f7",
+          "primary": "#b3a4ff",
+          "onPrimary": "#17151f",
+          "secondary": "#a9b4c2",
+          "tertiary": "#63d6ae",
+          "surface": "#171a21",
+          "onSurface": "#f4f5f7",
+          "outline": "#686f7b",
+          "outlineVariant": "#343943"
+        },
+        "fonts": {
+          "headline": "Inter, system-ui, sans-serif",
+          "body": "Inter, system-ui, sans-serif",
+          "label": "Inter, system-ui, sans-serif",
+          "systemFallback": true
+        },
+        "radius": "8px"
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "contrast": [
+          {
+            "foreground": "foreground",
+            "background": "background",
+            "ratio": 17.32,
+            "pass": true
+          },
+          {
+            "foreground": "onPrimary",
+            "background": "primary",
+            "ratio": 8.31,
+            "pass": true
+          },
+          {
+            "foreground": "onSecondary",
+            "background": "secondary",
+            "ratio": 8.22,
+            "pass": true
+          },
+          {
+            "foreground": "onTertiary",
+            "background": "tertiary",
+            "ratio": 9.19,
+            "pass": true
+          },
+          {
+            "foreground": "onError",
+            "background": "error",
+            "ratio": 7.77,
+            "pass": true
+          },
+          {
+            "foreground": "onSurface",
+            "background": "surface",
+            "ratio": 15.96,
+            "pass": true
+          },
+          {
+            "foreground": "onSurfaceVariant",
+            "background": "surfaceContainer",
+            "ratio": 8.18,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "builtin:vercel",
+      "revision": 1,
+      "contentHash": "d46f7c74d0323afbf2816e561cffe0755a5787bd86ec7bb8d11185e4c35375fc",
+      "preview": {
+        "colors": {
+          "background": "#ffffff",
+          "foreground": "#171717",
+          "primary": "#111111",
+          "onPrimary": "#ffffff",
+          "secondary": "#0070f3",
+          "tertiary": "#067a46",
+          "surface": "#ffffff",
+          "onSurface": "#171717",
+          "outline": "#737373",
+          "outlineVariant": "#e5e5e5"
+        },
+        "fonts": {
+          "headline": "Inter, system-ui, sans-serif",
+          "body": "Inter, system-ui, sans-serif",
+          "label": "Inter, system-ui, sans-serif",
+          "systemFallback": true
+        },
+        "radius": "8px"
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "contrast": [
+          {
+            "foreground": "foreground",
+            "background": "background",
+            "ratio": 17.93,
+            "pass": true
+          },
+          {
+            "foreground": "onPrimary",
+            "background": "primary",
+            "ratio": 18.88,
+            "pass": true
+          },
+          {
+            "foreground": "onSecondary",
+            "background": "secondary",
+            "ratio": 4.55,
+            "pass": true
+          },
+          {
+            "foreground": "onTertiary",
+            "background": "tertiary",
+            "ratio": 5.41,
+            "pass": true
+          },
+          {
+            "foreground": "onError",
+            "background": "error",
+            "ratio": 5.24,
+            "pass": true
+          },
+          {
+            "foreground": "onSurface",
+            "background": "surface",
+            "ratio": 17.93,
+            "pass": true
+          },
+          {
+            "foreground": "onSurfaceVariant",
+            "background": "surfaceContainer",
+            "ratio": 7.17,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "builtin:stripe",
+      "revision": 1,
+      "contentHash": "fd899de6ec9b9294a38c47b299c1fc2e02de4a7b7c22e3c742d639f10217b72c",
+      "preview": {
+        "colors": {
+          "background": "#f6f9fc",
+          "foreground": "#1a1f36",
+          "primary": "#635bff",
+          "onPrimary": "#ffffff",
+          "secondary": "#365e8d",
+          "tertiary": "#0b755e",
+          "surface": "#ffffff",
+          "onSurface": "#1a1f36",
+          "outline": "#7e879a",
+          "outlineVariant": "#d9e0ea"
+        },
+        "fonts": {
+          "headline": "Inter, system-ui, sans-serif",
+          "body": "Inter, system-ui, sans-serif",
+          "label": "Inter, system-ui, sans-serif",
+          "systemFallback": true
+        },
+        "radius": "10px"
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "contrast": [
+          {
+            "foreground": "foreground",
+            "background": "background",
+            "ratio": 15.37,
+            "pass": true
+          },
+          {
+            "foreground": "onPrimary",
+            "background": "primary",
+            "ratio": 4.7,
+            "pass": true
+          },
+          {
+            "foreground": "onSecondary",
+            "background": "secondary",
+            "ratio": 6.68,
+            "pass": true
+          },
+          {
+            "foreground": "onTertiary",
+            "background": "tertiary",
+            "ratio": 5.64,
+            "pass": true
+          },
+          {
+            "foreground": "onError",
+            "background": "error",
+            "ratio": 6.57,
+            "pass": true
+          },
+          {
+            "foreground": "onSurface",
+            "background": "surface",
+            "ratio": 16.24,
+            "pass": true
+          },
+          {
+            "foreground": "onSurfaceVariant",
+            "background": "surfaceContainer",
+            "ratio": 6.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "builtin:notion",
+      "revision": 1,
+      "contentHash": "4a5857895843eeb221c08991a294e5be950fb0fb6c350273a203f096583037a3",
+      "preview": {
+        "colors": {
+          "background": "#fbfaf8",
+          "foreground": "#25241f",
+          "primary": "#37352f",
+          "onPrimary": "#ffffff",
+          "secondary": "#6b5d4d",
+          "tertiary": "#167a5a",
+          "surface": "#ffffff",
+          "onSurface": "#25241f",
+          "outline": "#77736b",
+          "outlineVariant": "#e5e2dc"
+        },
+        "fonts": {
+          "headline": "Inter, system-ui, sans-serif",
+          "body": "Inter, system-ui, sans-serif",
+          "label": "Inter, system-ui, sans-serif",
+          "systemFallback": true
+        },
+        "radius": "8px"
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "contrast": [
+          {
+            "foreground": "foreground",
+            "background": "background",
+            "ratio": 14.9,
+            "pass": true
+          },
+          {
+            "foreground": "onPrimary",
+            "background": "primary",
+            "ratio": 12.26,
+            "pass": true
+          },
+          {
+            "foreground": "onSecondary",
+            "background": "secondary",
+            "ratio": 6.37,
+            "pass": true
+          },
+          {
+            "foreground": "onTertiary",
+            "background": "tertiary",
+            "ratio": 5.3,
+            "pass": true
+          },
+          {
+            "foreground": "onError",
+            "background": "error",
+            "ratio": 5.44,
+            "pass": true
+          },
+          {
+            "foreground": "onSurface",
+            "background": "surface",
+            "ratio": 15.55,
+            "pass": true
+          },
+          {
+            "foreground": "onSurfaceVariant",
+            "background": "surfaceContainer",
+            "ratio": 6.43,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "builtin:apple",
+      "revision": 1,
+      "contentHash": "0ebc8497703c36cfce7b55460c65de69f1c7bc961d708a18fe53de4f49ca8bd7",
+      "preview": {
+        "colors": {
+          "background": "#f5f5f7",
+          "foreground": "#1d1d1f",
+          "primary": "#0066cc",
+          "onPrimary": "#ffffff",
+          "secondary": "#365e8d",
+          "tertiary": "#26734d",
+          "surface": "#ffffff",
+          "onSurface": "#1d1d1f",
+          "outline": "#77777d",
+          "outlineVariant": "#d2d2d7"
+        },
+        "fonts": {
+          "headline": "SF Pro Display, Inter, system-ui, sans-serif",
+          "body": "SF Pro Text, Inter, system-ui, sans-serif",
+          "label": "SF Pro Text, Inter, system-ui, sans-serif",
+          "systemFallback": true
+        },
+        "radius": "12px"
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "contrast": [
+          {
+            "foreground": "foreground",
+            "background": "background",
+            "ratio": 15.46,
+            "pass": true
+          },
+          {
+            "foreground": "onPrimary",
+            "background": "primary",
+            "ratio": 5.57,
+            "pass": true
+          },
+          {
+            "foreground": "onSecondary",
+            "background": "secondary",
+            "ratio": 6.68,
+            "pass": true
+          },
+          {
+            "foreground": "onTertiary",
+            "background": "tertiary",
+            "ratio": 5.77,
+            "pass": true
+          },
+          {
+            "foreground": "onError",
+            "background": "error",
+            "ratio": 6.57,
+            "pass": true
+          },
+          {
+            "foreground": "onSurface",
+            "background": "surface",
+            "ratio": 16.83,
+            "pass": true
+          },
+          {
+            "foreground": "onSurfaceVariant",
+            "background": "surfaceContainer",
+            "ratio": 6.32,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "builtin:claude",
+      "revision": 1,
+      "contentHash": "3ae6ffe54858ac52ad9d2d511da1d8c4f1df51c0d5a4c6ab33084c62571100e7",
+      "preview": {
+        "colors": {
+          "background": "#f8f5f0",
+          "foreground": "#28231f",
+          "primary": "#a4472d",
+          "onPrimary": "#ffffff",
+          "secondary": "#66584e",
+          "tertiary": "#426b54",
+          "surface": "#fffcf7",
+          "onSurface": "#28231f",
+          "outline": "#7a7168",
+          "outlineVariant": "#ded7cd"
+        },
+        "fonts": {
+          "headline": "Charter, Georgia, serif",
+          "body": "Inter, system-ui, sans-serif",
+          "label": "Inter, system-ui, sans-serif",
+          "systemFallback": true
+        },
+        "radius": "10px"
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "contrast": [
+          {
+            "foreground": "foreground",
+            "background": "background",
+            "ratio": 14.3,
+            "pass": true
+          },
+          {
+            "foreground": "onPrimary",
+            "background": "primary",
+            "ratio": 5.97,
+            "pass": true
+          },
+          {
+            "foreground": "onSecondary",
+            "background": "secondary",
+            "ratio": 6.84,
+            "pass": true
+          },
+          {
+            "foreground": "onTertiary",
+            "background": "tertiary",
+            "ratio": 6.06,
+            "pass": true
+          },
+          {
+            "foreground": "onError",
+            "background": "error",
+            "ratio": 6.57,
+            "pass": true
+          },
+          {
+            "foreground": "onSurface",
+            "background": "surface",
+            "ratio": 15.19,
+            "pass": true
+          },
+          {
+            "foreground": "onSurfaceVariant",
+            "background": "surfaceContainer",
+            "ratio": 6.07,
+            "pass": true
+          }
+        ]
+      }
+    }
+  ]
+}

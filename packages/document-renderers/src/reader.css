@@ -1,0 +1,20 @@
+.document-viewer * { box-sizing: border-box; }
+.document-viewer { margin: 0; font: 14px/1.6 ui-sans-serif, system-ui, sans-serif; color: #243b31; background: #f6f8f6; }
+.document-viewer button, .document-viewer select { border: 1px solid #d7e0da; background: white; color: inherit; border-radius: 5px; padding: 5px 9px; cursor: pointer; }
+.document-viewer button:disabled { opacity: .4; cursor: default; }
+.document-viewer a { color: #16684b; }
+.reader-header, .reader-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 16px; background: white; border-bottom: 1px solid #dfe6e1; position: sticky; top: 0; z-index: 1; }
+.reader-header { justify-content: space-between; }
+.reader-toolbar { position: relative; }
+.pdf-page { overflow: auto; padding: 16px; }
+.pdf-page canvas { display: block; margin: auto; background: white; box-shadow: 0 2px 10px #163b321a; }
+.reader-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sheet-scroll { overflow: auto; max-height: calc(100vh - 135px); background: white; }
+.document-viewer table { border-collapse: collapse; min-width: 100%; }
+.document-viewer th, .document-viewer td { border: 1px solid #dfe6e1; padding: 6px 10px; min-width: 80px; max-width: 420px; overflow-wrap: anywhere; }
+.document-viewer th { background: #edf3ee; font-weight: 500; }
+.reader-caption { font-size: 12px; margin: 8px 16px; color: #738077; }
+.markdown-reader { margin: 0 auto; max-width: 900px; background: white; padding: 24px; overflow-wrap: anywhere; }
+.markdown-reader img { max-width: 100%; height: auto; }
+.markdown-reader pre { overflow: auto; padding: 14px; background: #f0f4f1; }
+.markdown-reader blockquote { border-left: 3px solid #6e9a80; margin-left: 0; padding-left: 16px; color: #617168; }

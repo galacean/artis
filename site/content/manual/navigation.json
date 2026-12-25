@@ -1,0 +1,1484 @@
+[
+  {
+    "slug": "getting-started",
+    "title": {
+      "zh-CN": "Artis 与本手册",
+      "en": "Artis and This Manual",
+      "zh-TW": "Artis 與本手冊",
+      "ja": "Artis と本マニュアル",
+      "ko": "Artis 및 본 매뉴얼",
+      "de": "Artis und dieses Handbuch",
+      "pt": "Artis e Este Manual",
+      "es": "Artis y este manual",
+      "fr": "Artis et ce manuel",
+      "tr": "Artis ve Bu Kılavuz",
+      "ar": "Artis وهذا الدليل",
+      "ru": "Artis и это руководство",
+      "uk": "Artis і цей посібник",
+      "th": "Artis และคู่มือนี้"
+    },
+    "group": {
+      "zh-CN": "开始使用",
+      "en": "Getting Started",
+      "zh-TW": "入門",
+      "ja": "はじめに",
+      "ko": "시작하기",
+      "de": "Erste Schritte",
+      "pt": "Primeiros Passos",
+      "es": "Primeros pasos",
+      "fr": "Premiers pas",
+      "tr": "Başlangıç",
+      "ar": "البدء",
+      "ru": "Начало работы",
+      "uk": "Початок роботи",
+      "th": "เริ่มต้นใช้งาน"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "product-environments",
+    "title": {
+      "zh-CN": "适用环境与阅读路径",
+      "en": "Environments and Reading Paths",
+      "zh-TW": "適用環境與閱讀路徑",
+      "ja": "環境と読む順序",
+      "ko": "환경 및 읽기 경로",
+      "de": "Umgebungen und Lesepfade",
+      "pt": "Ambientes e Percurso de Leitura",
+      "es": "Entornos y rutas de lectura",
+      "fr": "Environnements et parcours de lecture",
+      "tr": "Ortamlar ve Okuma Yolları",
+      "ar": "البيئات ومسارات القراءة",
+      "ru": "Среды и пути чтения",
+      "uk": "Середовища та шляхи читання",
+      "th": "สภาพแวดล้อมและเส้นทางการอ่าน"
+    },
+    "group": {
+      "zh-CN": "开始使用",
+      "en": "Getting Started",
+      "zh-TW": "入門",
+      "ja": "はじめに",
+      "ko": "시작하기",
+      "de": "Erste Schritte",
+      "pt": "Primeiros Passos",
+      "es": "Primeros pasos",
+      "fr": "Premiers pas",
+      "tr": "Başlangıç",
+      "ar": "البدء",
+      "ru": "Начало работы",
+      "uk": "Початок роботи",
+      "th": "เริ่มต้นใช้งาน"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "canvas",
+    "title": {
+      "zh-CN": "画布概念与模式",
+      "en": "Canvas Concepts and Modes",
+      "zh-TW": "畫布概念與模式",
+      "ja": "キャンバスの概念とモード",
+      "ko": "캔버스 개념 및 모드",
+      "de": "Canvas-Konzepte und -Modi",
+      "pt": "Conceitos e Modos do Canvas",
+      "es": "Conceptos y modos del lienzo",
+      "fr": "Concepts et modes du canevas",
+      "tr": "Canvas Kavramları ve Modları",
+      "ar": "مفاهيم اللوحة وأوضاعها",
+      "ru": "Концепции и режимы холста",
+      "uk": "Поняття та режими полотна",
+      "th": "แนวคิดและโหมดของแคนวาส"
+    },
+    "group": {
+      "zh-CN": "Artis 画布能力",
+      "en": "Artis Canvas Capabilities",
+      "zh-TW": "Artis 畫布功能",
+      "ja": "Artis Canvas の機能",
+      "ko": "Artis Canvas 기능",
+      "de": "Artis Canvas-Funktionen",
+      "pt": "Recursos do Artis Canvas",
+      "es": "Capacidades del lienzo de Artis",
+      "fr": "Capacités du canevas Artis",
+      "tr": "Artis Canvas Yetenekleri",
+      "ar": "قدرات Artis Canvas",
+      "ru": "Возможности Artis Canvas",
+      "uk": "Можливості Artis Canvas",
+      "th": "ความสามารถของ Artis Canvas"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "canvas-editing",
+    "title": {
+      "zh-CN": "编辑与编排画面",
+      "en": "Edit and Arrange a Composition",
+      "zh-TW": "編輯與編排畫面",
+      "ja": "コンポジションの編集と配置",
+      "ko": "구성 편집 및 정리",
+      "de": "Komposition bearbeiten und anordnen",
+      "pt": "Editar e Organizar uma Composição",
+      "es": "Editar y organizar una composición",
+      "fr": "Modifier et organiser une composition",
+      "tr": "Kompozisyon Düzenleme ve Yerleştirme",
+      "ar": "تحرير التكوين وترتيبه",
+      "ru": "Редактирование и упорядочивание композиции",
+      "uk": "Редагування та впорядкування композиції",
+      "th": "แก้ไขและจัดเรียงองค์ประกอบ"
+    },
+    "group": {
+      "zh-CN": "Artis 画布能力",
+      "en": "Artis Canvas Capabilities",
+      "zh-TW": "Artis 畫布功能",
+      "ja": "Artis Canvas の機能",
+      "ko": "Artis Canvas 기능",
+      "de": "Artis Canvas-Funktionen",
+      "pt": "Recursos do Artis Canvas",
+      "es": "Capacidades del lienzo de Artis",
+      "fr": "Capacités du canevas Artis",
+      "tr": "Artis Canvas Yetenekleri",
+      "ar": "قدرات Artis Canvas",
+      "ru": "Возможности Artis Canvas",
+      "uk": "Можливості Artis Canvas",
+      "th": "ความสามารถของ Artis Canvas"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "canvas-viewport",
+    "title": {
+      "zh-CN": "视口、历史与快捷操作",
+      "en": "Viewport, History, and Shortcuts",
+      "zh-TW": "視口、歷史與快捷操作",
+      "ja": "ビューポート、履歴、ショートカット",
+      "ko": "뷰포트, 기록 및 단축키",
+      "de": "Ansichtsfenster, Verlauf und Tastenkürzel",
+      "pt": "Viewport, Histórico e Atalhos",
+      "es": "Ventana gráfica, historial y atajos",
+      "fr": "Fenêtre d'affichage, historique et raccourcis",
+      "tr": "Görünüm Alanı, Geçmiş ve Kısayollar",
+      "ar": "منفذ العرض والسجل والاختصارات",
+      "ru": "Область просмотра, история и сочетания клавиш",
+      "uk": "Вікно перегляду, історія та комбінації клавіш",
+      "th": "มุมมอง ประวัติ และทางลัด"
+    },
+    "group": {
+      "zh-CN": "Artis 画布能力",
+      "en": "Artis Canvas Capabilities",
+      "zh-TW": "Artis 畫布功能",
+      "ja": "Artis Canvas の機能",
+      "ko": "Artis Canvas 기능",
+      "de": "Artis Canvas-Funktionen",
+      "pt": "Recursos do Artis Canvas",
+      "es": "Capacidades del lienzo de Artis",
+      "fr": "Capacités du canevas Artis",
+      "tr": "Artis Canvas Yetenekleri",
+      "ar": "قدرات Artis Canvas",
+      "ru": "Возможности Artis Canvas",
+      "uk": "Можливості Artis Canvas",
+      "th": "ความสามารถของ Artis Canvas"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "canvas-scenes",
+    "title": {
+      "zh-CN": "场景与预览",
+      "en": "Scenes and Preview",
+      "zh-TW": "場景與預覽",
+      "ja": "シーンとプレビュー",
+      "ko": "장면 및 미리보기",
+      "de": "Szenen und Vorschau",
+      "pt": "Cenas e Pré-visualização",
+      "es": "Escenas y vista previa",
+      "fr": "Scènes et aperçu",
+      "tr": "Sahneler ve Önizleme",
+      "ar": "المشاهد والمعاينة",
+      "ru": "Сцены и предварительный просмотр",
+      "uk": "Сцени та попередній перегляд",
+      "th": "ฉากและการแสดงตัวอย่าง"
+    },
+    "group": {
+      "zh-CN": "Artis 画布能力",
+      "en": "Artis Canvas Capabilities",
+      "zh-TW": "Artis 畫布功能",
+      "ja": "Artis Canvas の機能",
+      "ko": "Artis Canvas 기능",
+      "de": "Artis Canvas-Funktionen",
+      "pt": "Recursos do Artis Canvas",
+      "es": "Capacidades del lienzo de Artis",
+      "fr": "Capacités du canevas Artis",
+      "tr": "Artis Canvas Yetenekleri",
+      "ar": "قدرات Artis Canvas",
+      "ru": "Возможности Artis Canvas",
+      "uk": "Можливості Artis Canvas",
+      "th": "ความสามารถของ Artis Canvas"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "agent-collaboration",
+    "title": {
+      "zh-CN": "融合能力概览",
+      "en": "Collaboration Overview",
+      "zh-TW": "協作概覽",
+      "ja": "コラボレーション概要",
+      "ko": "협업 개요",
+      "de": "Zusammenarbeit: Überblick",
+      "pt": "Visão Geral da Colaboração",
+      "es": "Descripción general de la colaboración",
+      "fr": "Aperçu de la collaboration",
+      "tr": "İş Birliğine Genel Bakış",
+      "ar": "نظرة عامة على التعاون",
+      "ru": "Обзор совместной работы",
+      "uk": "Огляд співпраці",
+      "th": "ภาพรวมการทำงานร่วมกัน"
+    },
+    "group": {
+      "zh-CN": "Artis 与 Agent 融合",
+      "en": "Artis and Agent Collaboration",
+      "zh-TW": "Artis 與 Agent 協作",
+      "ja": "Artis と Agent のコラボレーション",
+      "ko": "Artis 및 에이전트 협업",
+      "de": "Artis und Agent-Zusammenarbeit",
+      "pt": "Artis e Colaboração com Agentes",
+      "es": "Colaboración entre Artis y Agent",
+      "fr": "Artis et collaboration avec l'agent",
+      "tr": "Artis ve Agent İş Birliği",
+      "ar": "Artis والتعاون مع الوكيل",
+      "ru": "Artis и совместная работа с агентом",
+      "uk": "Artis і співпраця з агентом",
+      "th": "Artis และการทำงานร่วมกับ Agent"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "agent-context",
+    "title": {
+      "zh-CN": "画布上下文与对话",
+      "en": "Canvas Context and Conversation",
+      "zh-TW": "畫布上下文與對話",
+      "ja": "キャンバスコンテキストと会話",
+      "ko": "캔버스 컨텍스트 및 대화",
+      "de": "Canvas-Kontext und Konversation",
+      "pt": "Contexto do Canvas e Conversa",
+      "es": "Contexto del lienzo y conversación",
+      "fr": "Contexte du canevas et conversation",
+      "tr": "Canvas Bağlamı ve Konuşma",
+      "ar": "سياق اللوحة والمحادثة",
+      "ru": "Контекст холста и диалог",
+      "uk": "Контекст полотна та розмова",
+      "th": "บริบทของแคนวาสและการสนทนา"
+    },
+    "group": {
+      "zh-CN": "Artis 与 Agent 融合",
+      "en": "Artis and Agent Collaboration",
+      "zh-TW": "Artis 與 Agent 協作",
+      "ja": "Artis と Agent のコラボレーション",
+      "ko": "Artis 및 에이전트 협업",
+      "de": "Artis und Agent-Zusammenarbeit",
+      "pt": "Artis e Colaboração com Agentes",
+      "es": "Colaboración entre Artis y Agent",
+      "fr": "Artis et collaboration avec l'agent",
+      "tr": "Artis ve Agent İş Birliği",
+      "ar": "Artis والتعاون مع الوكيل",
+      "ru": "Artis и совместная работа с агентом",
+      "uk": "Artis і співпраця з агентом",
+      "th": "Artis และการทำงานร่วมกับ Agent"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "agent-proposals",
+    "title": {
+      "zh-CN": "建议审阅与应用",
+      "en": "Review and Apply Suggestions",
+      "zh-TW": "審閱與套用建議",
+      "ja": "提案の確認と適用",
+      "ko": "제안 검토 및 적용",
+      "de": "Vorschläge prüfen und anwenden",
+      "pt": "Revisar e Aplicar Sugestões",
+      "es": "Revisar y aplicar sugerencias",
+      "fr": "Examiner et appliquer les suggestions",
+      "tr": "Önerileri İnceleme ve Uygulama",
+      "ar": "مراجعة الاقتراحات وتطبيقها",
+      "ru": "Проверка и применение предложений",
+      "uk": "Перегляд і застосування пропозицій",
+      "th": "ตรวจสอบและใช้ข้อเสนอแนะ"
+    },
+    "group": {
+      "zh-CN": "Artis 与 Agent 融合",
+      "en": "Artis and Agent Collaboration",
+      "zh-TW": "Artis 與 Agent 協作",
+      "ja": "Artis と Agent のコラボレーション",
+      "ko": "Artis 및 에이전트 협업",
+      "de": "Artis und Agent-Zusammenarbeit",
+      "pt": "Artis e Colaboração com Agentes",
+      "es": "Colaboración entre Artis y Agent",
+      "fr": "Artis et collaboration avec l'agent",
+      "tr": "Artis ve Agent İş Birliği",
+      "ar": "Artis والتعاون مع الوكيل",
+      "ru": "Artis и совместная работа с агентом",
+      "uk": "Artis і співпраця з агентом",
+      "th": "Artis และการทำงานร่วมกับ Agent"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "agent-safety",
+    "title": {
+      "zh-CN": "版本变化与确认边界",
+      "en": "Canvas Changes and Confirmation",
+      "zh-TW": "畫布變更與確認",
+      "ja": "キャンバスの変更と確認",
+      "ko": "캔버스 변경 및 확인",
+      "de": "Canvas-Änderungen und Bestätigung",
+      "pt": "Alterações no Canvas e Confirmação",
+      "es": "Cambios en el lienzo y confirmación",
+      "fr": "Modifications du canevas et confirmation",
+      "tr": "Canvas Değişiklikleri ve Onay",
+      "ar": "تغييرات اللوحة والتأكيد",
+      "ru": "Изменения холста и подтверждение",
+      "uk": "Зміни полотна та підтвердження",
+      "th": "การเปลี่ยนแปลงแคนวาสและการยืนยัน"
+    },
+    "group": {
+      "zh-CN": "Artis 与 Agent 融合",
+      "en": "Artis and Agent Collaboration",
+      "zh-TW": "Artis 與 Agent 協作",
+      "ja": "Artis と Agent のコラボレーション",
+      "ko": "Artis 및 에이전트 협업",
+      "de": "Artis und Agent-Zusammenarbeit",
+      "pt": "Artis e Colaboração com Agentes",
+      "es": "Colaboración entre Artis y Agent",
+      "fr": "Artis et collaboration avec l'agent",
+      "tr": "Artis ve Agent İş Birliği",
+      "ar": "Artis والتعاون مع الوكيل",
+      "ru": "Artis и совместная работа с агентом",
+      "uk": "Artis і співпраця з агентом",
+      "th": "Artis และการทำงานร่วมกับ Agent"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "ai-native-apps",
+    "title": {
+      "zh-CN": "Agent Studio 工作流",
+      "en": "Agent Studio Workflow",
+      "zh-TW": "Agent Studio 工作流",
+      "ja": "Agent Studio ワークフロー",
+      "ko": "Agent Studio 워크플로",
+      "de": "Agent Studio: Kreativer Arbeitsablauf",
+      "pt": "Fluxo de Trabalho do Agent Studio",
+      "es": "Flujo de trabajo de Agent Studio",
+      "fr": "Workflow d'Agent Studio",
+      "tr": "Agent Studio İş Akışı",
+      "ar": "سير عمل Agent Studio",
+      "ru": "Рабочий процесс Agent Studio",
+      "uk": "Робочий процес Agent Studio",
+      "th": "เวิร์กโฟลว์ Agent Studio"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-quickstart",
+    "title": {
+      "zh-CN": "实战：从创意到可交付作品",
+      "en": "Tutorial: From an Idea to a Deliverable",
+      "zh-TW": "教學：從構想到可交付成果",
+      "ja": "チュートリアル: アイデアから成果物まで",
+      "ko": "튜토리얼: 아이디어에서 결과물까지",
+      "de": "Tutorial: Von der Idee zum Ergebnis",
+      "pt": "Tutorial: De uma Ideia a um Entregável",
+      "es": "Tutorial: De una idea a un entregable",
+      "fr": "Tutoriel : d'une idée à un livrable",
+      "tr": "Eğitim: Fikirden Teslim Edilebilir Ürüne",
+      "ar": "درس: من فكرة إلى مُخرَج",
+      "ru": "Руководство: от идеи до готового результата",
+      "uk": "Посібник: від ідеї до готового результату",
+      "th": "บทแนะนำ: จากไอเดียสู่ผลงานที่ส่งมอบได้"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-file-works",
+    "title": {
+      "zh-CN": "文件作品实战：活动网页",
+      "en": "File tutorial: Build an event page",
+      "zh-TW": "檔案作品實作：活動網頁",
+      "ja": "イベントの申込ページを作成",
+      "ko": "행사 신청 페이지 만들기",
+      "de": "Eine Anmeldeseite erstellen",
+      "fr": "Créer une page d’inscription",
+      "pt": "Criar uma página de inscrição",
+      "es": "Crear una página de inscripción",
+      "tr": "Etkinlik kayıt sayfası oluşturma",
+      "ar": "إنشاء صفحة تسجيل لفعالية",
+      "ru": "Создание страницы регистрации",
+      "uk": "Створення сторінки реєстрації",
+      "th": "สร้างหน้าลงทะเบียนกิจกรรม"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-workspace",
+    "title": {
+      "zh-CN": "工作台、服务与项目",
+      "en": "Workspace, Services, and Projects",
+      "zh-TW": "工作區、服務與專案",
+      "ja": "ワークスペース、サービス、プロジェクト",
+      "ko": "워크스페이스, 서비스 및 프로젝트",
+      "de": "Arbeitsbereich, Dienste und Projekte",
+      "pt": "Espaço de Trabalho, Serviços e Projetos",
+      "es": "Espacio de trabajo, servicios y proyectos",
+      "fr": "Espace de travail, services et projets",
+      "tr": "Çalışma Alanı, Hizmetler ve Projeler",
+      "ar": "مساحة العمل والخدمات والمشاريع",
+      "ru": "Рабочее пространство, сервисы и проекты",
+      "uk": "Робочий простір, сервіси та проєкти",
+      "th": "พื้นที่ทำงาน บริการ และโปรเจกต์"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "artis-connect",
+    "title": {
+      "zh-CN": "Artis Connect · 连接指南",
+      "zh-TW": "Artis Connect · 連線指南",
+      "en": "Artis Connect · Connection guide",
+      "ja": "Artis Connect · 接続ガイド",
+      "ko": "Artis Connect · 연결 가이드",
+      "de": "Artis Connect · Verbindungsanleitung",
+      "pt": "Artis Connect · Guia de conexão",
+      "es": "Artis Connect · Guía de conexión",
+      "fr": "Artis Connect · Guide de connexion",
+      "tr": "Artis Connect · Bağlantı kılavuzu",
+      "ar": "Artis Connect · دليل الاتصال",
+      "ru": "Artis Connect · Подключение",
+      "uk": "Artis Connect · Як підключитися",
+      "th": "Artis Connect · คู่มือการเชื่อมต่อ"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-collaboration",
+    "title": {
+      "zh-CN": "多窗口画布协作",
+      "en": "Canvas Collaboration Across Windows",
+      "zh-TW": "跨視窗畫布協作",
+      "ja": "ウィンドウ間のキャンバスコラボレーション",
+      "ko": "창 간 캔버스 협업",
+      "de": "Canvas-Zusammenarbeit über Fenster",
+      "pt": "Colaboração em Canvas entre Janelas",
+      "es": "Colaboración en el lienzo entre ventanas",
+      "fr": "Collaboration sur le canevas entre fenêtres",
+      "tr": "Pencereler Arası Canvas İş Birliği",
+      "ar": "التعاون على اللوحة عبر النوافذ",
+      "ru": "Совместная работа с холстом в нескольких окнах",
+      "uk": "Спільна робота з полотном між вікнами",
+      "th": "การทำงานร่วมกันบนแคนวาสข้ามหน้าต่าง"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-chat",
+    "title": {
+      "zh-CN": "Agent 对话与上下文",
+      "en": "Agent Conversations and Context",
+      "zh-TW": "Agent 對話與上下文",
+      "ja": "エージェントとの会話とコンテキスト",
+      "ko": "에이전트 대화 및 컨텍스트",
+      "de": "Agent-Konversationen und Kontext",
+      "pt": "Conversas do Agente e Contexto",
+      "es": "Conversaciones del agente y contexto",
+      "fr": "Conversations d'agent et contexte",
+      "tr": "Agent Konuşmaları ve Bağlam",
+      "ar": "محادثات الوكيل والسياق",
+      "ru": "Беседы с агентом и контекст",
+      "uk": "Розмови з агентом і контекст",
+      "th": "การสนทนากับเอเจนต์และบริบท"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-creative",
+    "title": {
+      "zh-CN": "创作咨询与确认",
+      "en": "Creative Consultation and Confirmation",
+      "zh-TW": "創作諮詢與確認",
+      "ja": "クリエイティブな相談と確認",
+      "ko": "창의적 상담 및 확인",
+      "de": "Kreative Beratung und Bestätigung",
+      "pt": "Consulta e Confirmação Criativas",
+      "es": "Consulta creativa y confirmación",
+      "fr": "Consultation créative et confirmation",
+      "tr": "Yaratıcı Danışma ve Onay",
+      "ar": "الاستشارة الإبداعية والتأكيد",
+      "ru": "Творческая консультация и подтверждение",
+      "uk": "Творча консультація та підтвердження",
+      "th": "การปรึกษาเชิงสร้างสรรค์และการยืนยัน"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-ui-design",
+    "title": {
+      "zh-CN": "UI 原型、视觉稿与设计规范",
+      "en": "UI Prototypes, Visuals, and Design Systems",
+      "zh-TW": "UI 原型、視覺稿與設計系統",
+      "ja": "UI プロトタイプ、ビジュアル、デザインシステム",
+      "ko": "UI 프로토타입, 비주얼 및 디자인 시스템",
+      "de": "UI-Prototypen, visuelle Entwürfe und Designsysteme",
+      "pt": "Protótipos de UI, Visuais e Sistemas de Design",
+      "es": "Prototipos de UI, elementos visuales y sistemas de diseño",
+      "fr": "Prototypes d'interface, visuels et systèmes de design",
+      "tr": "UI Prototipleri, Görseller ve Tasarım Sistemleri",
+      "ar": "نماذج UI والمرئيات وأنظمة التصميم",
+      "ru": "UI-прототипы, визуальные материалы и дизайн-системы",
+      "uk": "UI-прототипи, візуальні матеріали та дизайн-системи",
+      "th": "ต้นแบบ UI งานภาพ และระบบการออกแบบ"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-media",
+    "title": {
+      "zh-CN": "媒体生成与素材复用",
+      "en": "Media Generation and Reuse",
+      "zh-TW": "媒體生成與重複使用",
+      "ja": "メディアの生成と再利用",
+      "ko": "미디어 생성 및 재사용",
+      "de": "Mediengenerierung und -wiederverwendung",
+      "pt": "Geração e Reutilização de Mídia",
+      "es": "Generación y reutilización de medios",
+      "fr": "Génération et réutilisation de médias",
+      "tr": "Medya Üretimi ve Yeniden Kullanımı",
+      "ar": "إنشاء الوسائط وإعادة استخدامها",
+      "ru": "Генерация и повторное использование медиа",
+      "uk": "Генерація та повторне використання медіа",
+      "th": "การสร้างและการนำสื่อกลับมาใช้ใหม่"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-plugins",
+    "title": {
+      "zh-CN": "插件、幻灯片与自定义 Skill",
+      "en": "Plugins, slides and custom Skills",
+      "zh-TW": "外掛、簡報與自訂 Skill",
+      "ja": "プラグイン、スライドと独自の Skill",
+      "ko": "플러그인, 슬라이드와 맞춤 Skill",
+      "de": "Plugins, Folien und eigene Skills",
+      "pt": "Plugins, slides e Skills",
+      "es": "Complementos, diapositivas y Skills",
+      "fr": "Extensions, diapositives et Skills",
+      "tr": "Eklentiler, slaytlar ve Skills",
+      "ar": "الإضافات والشرائح والمهارات",
+      "ru": "Плагины, слайды и Skills",
+      "uk": "Плагіни, слайди та Skills",
+      "th": "ปลั๊กอิน สไลด์ และ Skill"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "studio-delivery",
+    "title": {
+      "zh-CN": "保存、恢复与导出",
+      "en": "Save, Recover, and Export",
+      "zh-TW": "儲存、復原與匯出",
+      "ja": "保存、復元、エクスポート",
+      "ko": "저장, 복구 및 내보내기",
+      "de": "Speichern, Wiederherstellen und Exportieren",
+      "pt": "Salvar, Recuperar e Exportar",
+      "es": "Guardar, recuperar y exportar",
+      "fr": "Enregistrer, récupérer et exporter",
+      "tr": "Kaydetme, Kurtarma ve Dışa Aktarma",
+      "ar": "الحفظ والاسترداد والتصدير",
+      "ru": "Сохранение, восстановление и экспорт",
+      "uk": "Збереження, відновлення та експорт",
+      "th": "บันทึก กู้คืน และส่งออก"
+    },
+    "group": {
+      "zh-CN": "Artis AI Native 应用",
+      "en": "Artis AI-Native Apps",
+      "zh-TW": "Artis AI Native 應用",
+      "ja": "Artis AI ネイティブアプリ",
+      "ko": "Artis AI-Native 앱",
+      "de": "Artis AI-Native Apps",
+      "pt": "Aplicações AI Native do Artis",
+      "es": "Aplicaciones nativas de IA de Artis",
+      "fr": "Applications AI Native Artis",
+      "tr": "Artis AI Native Uygulamalar",
+      "ar": "تطبيقات Artis الأصلية للذكاء الاصطناعي",
+      "ru": "Artis AI-Native Apps",
+      "uk": "Artis AI-Native Apps",
+      "th": "แอป AI-Native ของ Artis"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "faq",
+    "title": {
+      "zh-CN": "问题总览",
+      "en": "FAQ Overview",
+      "zh-TW": "常見問題概覽",
+      "ja": "FAQ 概要",
+      "ko": "FAQ 개요",
+      "de": "FAQ-Übersicht",
+      "pt": "Visão Geral do FAQ",
+      "es": "Descripción general de las preguntas frecuentes",
+      "fr": "Aperçu de la FAQ",
+      "tr": "SSS Genel Bakış",
+      "ar": "نظرة عامة على FAQ",
+      "ru": "Обзор FAQ",
+      "uk": "Огляд FAQ",
+      "th": "ภาพรวมคำถามที่พบบ่อย"
+    },
+    "group": {
+      "zh-CN": "常见问题",
+      "en": "FAQ",
+      "zh-TW": "常見問題",
+      "ja": "よくある質問",
+      "ko": "자주 묻는 질문",
+      "de": "Häufige Fragen",
+      "pt": "Perguntas frequentes",
+      "es": "Preguntas frecuentes",
+      "fr": "Questions fréquentes",
+      "tr": "SSS",
+      "ar": "الأسئلة الشائعة",
+      "ru": "Часто задаваемые вопросы",
+      "uk": "Поширені запитання",
+      "th": "คำถามที่พบบ่อย"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "reference",
+    "title": {
+      "zh-CN": "附录导览",
+      "en": "Appendix Overview",
+      "zh-TW": "附錄概覽",
+      "ja": "付録概要",
+      "ko": "부록 개요",
+      "de": "Anhang-Übersicht",
+      "pt": "Visão Geral do Apêndice",
+      "es": "Descripción general del apéndice",
+      "fr": "Aperçu de l'annexe",
+      "tr": "Ek Genel Bakış",
+      "ar": "نظرة عامة على الملحق",
+      "ru": "Обзор приложения",
+      "uk": "Огляд додатка",
+      "th": "ภาพรวมภาคผนวก"
+    },
+    "group": {
+      "zh-CN": "附录与开发者参考",
+      "en": "Appendix and Developer Reference",
+      "zh-TW": "附錄與開發者參考",
+      "ja": "付録と開発者リファレンス",
+      "ko": "부록 및 개발자 참조",
+      "de": "Anhang und Entwicklerreferenz",
+      "pt": "Apêndice e Referência para Desenvolvedores",
+      "es": "Apéndice y referencia para desarrolladores",
+      "fr": "Annexe et référence développeur",
+      "tr": "Ek ve Geliştirici Referansı",
+      "ar": "الملحق ومرجع المطورين",
+      "ru": "Приложение и справочник разработчика",
+      "uk": "Додаток і довідка для розробників",
+      "th": "ภาคผนวกและเอกสารอ้างอิงสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "glossary",
+    "title": {
+      "zh-CN": "术语表",
+      "en": "Glossary",
+      "zh-TW": "術語表",
+      "ja": "用語集",
+      "ko": "용어집",
+      "de": "Glossar",
+      "pt": "Glossário",
+      "es": "Glosario",
+      "fr": "Glossaire",
+      "tr": "Sözlük",
+      "ar": "المصطلحات",
+      "ru": "Глоссарий",
+      "uk": "Глосарій",
+      "th": "อภิธานศัพท์"
+    },
+    "group": {
+      "zh-CN": "附录与开发者参考",
+      "en": "Appendix and Developer Reference",
+      "zh-TW": "附錄與開發者參考",
+      "ja": "付録と開発者リファレンス",
+      "ko": "부록 및 개발자 참조",
+      "de": "Anhang und Entwicklerreferenz",
+      "pt": "Apêndice e Referência para Desenvolvedores",
+      "es": "Apéndice y referencia para desarrolladores",
+      "fr": "Annexe et référence développeur",
+      "tr": "Ek ve Geliştirici Referansı",
+      "ar": "الملحق ومرجع المطورين",
+      "ru": "Приложение и справочник разработчика",
+      "uk": "Додаток і довідка для розробників",
+      "th": "ภาคผนวกและเอกสารอ้างอิงสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-overview",
+    "title": {
+      "zh-CN": "开发者文档导览",
+      "en": "Developer Documentation Overview",
+      "zh-TW": "開發者文件概覽",
+      "ja": "開発者ドキュメント概要",
+      "ko": "개발자 문서 개요",
+      "de": "Entwicklerdokumentation: Überblick",
+      "pt": "Visão Geral da Documentação para Desenvolvedores",
+      "es": "Descripción general de la documentación para desarrolladores",
+      "fr": "Aperçu de la documentation développeur",
+      "tr": "Geliştirici Belgelerine Genel Bakış",
+      "ar": "نظرة عامة على وثائق المطورين",
+      "ru": "Обзор документации для разработчиков",
+      "uk": "Огляд документації для розробників",
+      "th": "ภาพรวมเอกสารสำหรับนักพัฒนา"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-ai-native-architecture",
+    "title": {
+      "zh-CN": "AI Native 创作基础设施架构",
+      "en": "AI-Native Creative Infrastructure",
+      "zh-TW": "AI Native 創作基礎設施",
+      "ja": "AI ネイティブなクリエイティブ基盤",
+      "ko": "AI 네이티브 크리에이티브 인프라",
+      "de": "KI-native kreative Infrastruktur",
+      "pt": "Infraestrutura Criativa AI Native",
+      "es": "Infraestructura creativa nativa de IA",
+      "fr": "Infrastructure créative AI Native",
+      "tr": "AI Native Yaratıcı Altyapı",
+      "ar": "بنية إبداعية أصلية للذكاء الاصطناعي",
+      "ru": "Инфраструктура для AI-нативного творчества",
+      "uk": "AI-нативна творча інфраструктура",
+      "th": "โครงสร้างพื้นฐานการสร้างสรรค์แบบ AI-Native"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-artis",
+    "title": {
+      "zh-CN": "集成 Artis 画布",
+      "en": "Integrate the Artis Canvas",
+      "zh-TW": "整合 Artis 畫布",
+      "ja": "Artis Canvas の統合",
+      "ko": "Artis Canvas 통합",
+      "de": "Artis Canvas integrieren",
+      "pt": "Integrar o Artis Canvas",
+      "es": "Integrar el lienzo de Artis",
+      "fr": "Intégrer le canevas Artis",
+      "tr": "Artis Canvas Entegrasyonu",
+      "ar": "دمج Artis Canvas",
+      "ru": "Интеграция Artis Canvas",
+      "uk": "Інтеграція Artis Canvas",
+      "th": "ผสานรวม Artis Canvas"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-scene",
+    "title": {
+      "zh-CN": "集成 SceneArtis 场景",
+      "en": "Integrate SceneArtis Scenes",
+      "zh-TW": "整合 SceneArtis 場景",
+      "ja": "SceneArtis シーンの統合",
+      "ko": "SceneArtis 장면 통합",
+      "de": "SceneArtis-Szenen integrieren",
+      "pt": "Integrar Cenas do SceneArtis",
+      "es": "Integrar escenas de SceneArtis",
+      "fr": "Intégrer les scènes SceneArtis",
+      "tr": "SceneArtis Sahne Entegrasyonu",
+      "ar": "دمج مشاهد SceneArtis",
+      "ru": "Интеграция сцен SceneArtis",
+      "uk": "Інтеграція сцен SceneArtis",
+      "th": "ผสานรวมฉาก SceneArtis"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-events",
+    "title": {
+      "zh-CN": "事件与宿主集成",
+      "en": "Events and Host Integration",
+      "zh-TW": "事件與宿主整合",
+      "ja": "イベントとホスト統合",
+      "ko": "이벤트 및 호스트 통합",
+      "de": "Ereignisse und Host-Integration",
+      "pt": "Eventos e Integração com o Host",
+      "es": "Eventos e integración con el host",
+      "fr": "Événements et intégration hôte",
+      "tr": "Olaylar ve Ana Makine Entegrasyonu",
+      "ar": "الأحداث وتكامل المضيف",
+      "ru": "События и интеграция с хостом",
+      "uk": "Події та інтеграція з хостом",
+      "th": "เหตุการณ์และการเชื่อมต่อกับโฮสต์"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-keybindings",
+    "title": {
+      "zh-CN": "配置 Artis 快捷键",
+      "en": "Configure Artis Keyboard Shortcuts",
+      "zh-TW": "設定 Artis 鍵盤快速鍵",
+      "ja": "Artis キーボードショートカットの設定",
+      "ko": "Artis 키보드 단축키 구성",
+      "de": "Artis-Tastaturkürzel konfigurieren",
+      "pt": "Configurar Atalhos de Teclado do Artis",
+      "es": "Configurar atajos de teclado de Artis",
+      "fr": "Configurer les raccourcis clavier d'Artis",
+      "tr": "Artis Klavye Kısayollarını Yapılandırma",
+      "ar": "تكوين اختصارات Artis",
+      "ru": "Настройка сочетаний клавиш Artis",
+      "uk": "Налаштування сполучень клавіш Artis",
+      "th": "กำหนดค่าคีย์ลัดของ Artis"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-extensions",
+    "title": {
+      "zh-CN": "扩展 Artis 与画布交互",
+      "en": "Extend Artis and Canvas Interactions",
+      "zh-TW": "擴充 Artis 與畫布互動",
+      "ja": "Artis とキャンバスインタラクションの拡張",
+      "ko": "Artis 및 캔버스 상호작용 확장",
+      "de": "Artis und Canvas-Interaktionen erweitern",
+      "pt": "Estender o Artis e as Interações do Canvas",
+      "es": "Extender Artis y las interacciones del lienzo",
+      "fr": "Étendre Artis et les interactions du canevas",
+      "tr": "Artis ve Canvas Etkileşimlerini Genişletme",
+      "ar": "توسيع Artis وتفاعلات Canvas",
+      "ru": "Расширение Artis и взаимодействий с холстом",
+      "uk": "Розширення Artis і взаємодій з полотном",
+      "th": "ขยาย Artis และการโต้ตอบบน Canvas"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-gizmo-config",
+    "title": {
+      "zh-CN": "配置 Gizmo 外观与交互",
+      "en": "Configure Gizmo Appearance and Interaction",
+      "zh-TW": "設定 Gizmo 外觀與互動",
+      "ja": "Gizmo の外観とインタラクションの設定",
+      "ko": "Gizmo 모양 및 상호작용 구성",
+      "de": "Gizmo-Darstellung und -Interaktion konfigurieren",
+      "pt": "Configurar Aparência e Interação do Gizmo",
+      "es": "Configurar la apariencia y la interacción de Gizmo",
+      "fr": "Configurer l'apparence et l'interaction du Gizmo",
+      "tr": "Gizmo Görünümü ve Etkileşimini Yapılandırma",
+      "ar": "تكوين مظهر Gizmo والتفاعل",
+      "ru": "Настройка внешнего вида и взаимодействия Gizmo",
+      "uk": "Налаштування вигляду та взаємодії Gizmo",
+      "th": "กำหนดค่าลักษณะและการโต้ตอบของ Gizmo"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-data",
+    "title": {
+      "zh-CN": "数据契约与运行环境",
+      "en": "Data Contracts and Runtime Requirements",
+      "zh-TW": "資料契約與執行環境需求",
+      "ja": "データコントラクトとランタイム要件",
+      "ko": "데이터 계약 및 런타임 요구사항",
+      "de": "Datenverträge und Laufzeitanforderungen",
+      "pt": "Contratos de Dados e Requisitos de Runtime",
+      "es": "Contratos de datos y requisitos de tiempo de ejecución",
+      "fr": "Contrats de données et exigences d'exécution",
+      "tr": "Veri Sözleşmeleri ve Çalışma Zamanı Gereksinimleri",
+      "ar": "عقود البيانات ومتطلبات التشغيل",
+      "ru": "Контракты данных и требования к среде выполнения",
+      "uk": "Контракти даних і вимоги до середовища виконання",
+      "th": "สัญญาข้อมูลและข้อกำหนดรันไทม์"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-troubleshooting",
+    "title": {
+      "zh-CN": "Artis 开发排障",
+      "en": "Artis Developer Troubleshooting",
+      "zh-TW": "Artis 開發者疑難排解",
+      "ja": "Artis 開発者向けトラブルシューティング",
+      "ko": "Artis 개발자 문제 해결",
+      "de": "Artis-Entwickler-Fehlerbehebung",
+      "pt": "Resolução de Problemas do Desenvolvedor Artis",
+      "es": "Solución de problemas para desarrolladores de Artis",
+      "fr": "Dépannage développeur Artis",
+      "tr": "Artis Geliştirici Sorun Giderme",
+      "ar": "استكشاف أخطاء مطوّري Artis",
+      "ru": "Устранение неполадок разработчика Artis",
+      "uk": "Усунення несправностей для розробників Artis",
+      "th": "การแก้ไขปัญหาสำหรับนักพัฒนา Artis"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-element-editor",
+    "title": {
+      "zh-CN": "集成元素编辑器 UI",
+      "en": "Integrate the Element Editor UI",
+      "zh-TW": "整合元素編輯器 UI",
+      "ja": "要素エディタ UI の統合",
+      "ko": "Element Editor UI 통합",
+      "de": "Element-Editor-UI integrieren",
+      "pt": "Integrar a UI do Editor de Elementos",
+      "es": "Integrar la UI del editor de elementos",
+      "fr": "Intégrer l'UI de l'éditeur d'éléments",
+      "tr": "Element Editor UI Entegrasyonu",
+      "ar": "دمج واجهة محرر العناصر",
+      "ru": "Интеграция UI редактора элементов",
+      "uk": "Інтеграція UI редактора елементів",
+      "th": "ผสานรวม UI ของ Element Editor"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "canvas-agent",
+    "title": {
+      "zh-CN": "Canvas Bridge 集成",
+      "en": "Canvas Bridge Integration",
+      "zh-TW": "Canvas Bridge 整合",
+      "ja": "Canvas Bridge 統合",
+      "ko": "Canvas Bridge 통합",
+      "de": "Canvas Bridge-Integration",
+      "pt": "Integração do Canvas Bridge",
+      "es": "Integración de Canvas Bridge",
+      "fr": "Intégration de Canvas Bridge",
+      "tr": "Canvas Bridge Entegrasyonu",
+      "ar": "تكامل Canvas Bridge",
+      "ru": "Интеграция Canvas Bridge",
+      "uk": "Інтеграція Canvas Bridge",
+      "th": "การผสานรวม Canvas Bridge"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-agent-integration",
+    "title": {
+      "zh-CN": "接入自有 Agent",
+      "en": "Connect Your Own Agent",
+      "zh-TW": "連接自有 Agent",
+      "ja": "独自のエージェントを接続する",
+      "ko": "자체 에이전트 연결",
+      "de": "Eigenen Agenten anbinden",
+      "pt": "Conecte Seu Próprio Agente",
+      "es": "Conecta tu propio agente",
+      "fr": "Connecter votre propre agent",
+      "tr": "Kendi Agent'ınızı Bağlayın",
+      "ar": "ربط وكيلك الخاص",
+      "ru": "Подключение собственного агента",
+      "uk": "Підключення власного агента",
+      "th": "เชื่อมต่อ Agent ของคุณเอง"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  },
+  {
+    "slug": "developer-studio-integration",
+    "title": {
+      "zh-CN": "参考 Studio 构建创意产品",
+      "en": "Build a Creative Product with Studio",
+      "zh-TW": "以 Studio 打造創意產品",
+      "ja": "Studio でクリエイティブ製品を構築する",
+      "ko": "Studio로 크리에이티브 제품 구축",
+      "de": "Kreatives Produkt mit Studio erstellen",
+      "pt": "Crie um Produto Criativo com o Studio",
+      "es": "Crear un producto creativo con Studio",
+      "fr": "Créer un produit créatif avec Studio",
+      "tr": "Studio ile Yaratıcı Ürün Geliştirme",
+      "ar": "بناء منتج إبداعي باستخدام Studio",
+      "ru": "Создание креативного продукта с помощью Studio",
+      "uk": "Створення креативного продукту зі Studio",
+      "th": "สร้างผลิตภัณฑ์สร้างสรรค์ด้วย Studio"
+    },
+    "group": {
+      "zh-CN": "开发者文档",
+      "en": "Developer Documentation",
+      "zh-TW": "開發者文件",
+      "ja": "開発者ドキュメント",
+      "ko": "개발자 문서",
+      "de": "Entwicklerdokumentation",
+      "pt": "Documentação para Desenvolvedores",
+      "es": "Documentación para desarrolladores",
+      "fr": "Documentation développeur",
+      "tr": "Geliştirici Belgeleri",
+      "ar": "وثائق المطورين",
+      "ru": "Документация для разработчиков",
+      "uk": "Документація для розробників",
+      "th": "เอกสารสำหรับนักพัฒนา"
+    },
+    "source": {
+      "type": "local"
+    }
+  }
+]

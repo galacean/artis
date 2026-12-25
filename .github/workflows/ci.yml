@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    # deploy-site calls this workflow once for main, with the real Pages URL.
+    branches-ignore: [main]
+    tags: ['**']
+  workflow_call:
+    inputs:
+      pages_url:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PAGES_URL: ${{ github.event_name == 'pull_request' && 'https://pages.example/preview/fork/' || inputs.pages_url }}
+      ARTIS_CONNECT_TAG: ${{ inputs.pages_url && vars.ARTIS_CONNECT_TAG || '' }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.10
+
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @galacean/artis exec playwright install --with-deps chromium
+
+      - run: pnpm ci:verify
+
+      - run: pnpm check:connect-package --all-packages
+
+      - name: Build the website and App from the verified packages
+        if: env.PAGES_URL != ''
+        env:
+          ARTIS_PAGES_DATA_BASE_URL: ${{ inputs.pages_url && vars.ARTIS_PAGES_DATA_BASE_URL || '' }}
+        run: pnpm build:pages --reuse-build --url "$PAGES_URL"
+
+      - name: Check Pages navigation and local CLI pairing
+        if: env.PAGES_URL != ''
+        run: pnpm accept pages --url "$PAGES_URL" --report /tmp/artis-pages/report.json
+
+      - name: Upload the verified Pages artifact
+        if: github.ref == 'refs/heads/main' && inputs.pages_url != ''
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .pages

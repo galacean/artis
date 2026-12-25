@@ -1,0 +1,85 @@
+{
+  "apiVersion": 1,
+  "id": "checklist",
+  "name": "Checklist",
+  "description": "Turn action items into a checklist and preview it on the canvas.",
+  "version": "1.0.0",
+  "contributes": {
+    "skills": [
+      {
+        "id": "create",
+        "description": "Make a checklist card from action items.",
+        "instructions": "Read settings.limit in .artis/context/plugins/user-checklist.json. Use this limit for new checklists unless the user requests another count. Write a UTF-8 JSON array of short task strings to output/tasks.json. Use the workspace declaration <Document id=\"tasks\" type=\"user-checklist.list\" src=\"output/tasks.json\" />. Keep the original language and preserve deadlines. Example input Buy milk produces [\"Buy milk\"]."
+      }
+    ],
+    "renderers": [
+      {
+        "id": "list",
+        "name": "Checklist preview",
+        "mediaTypes": [
+          "application/json"
+        ],
+        "extensions": [
+          ".json"
+        ],
+        "script": "window.renderViewer = (root, file, config, { messages }) => { try { const items = JSON.parse(new TextDecoder().decode(file.bytes)); if (!Array.isArray(items) || items.some(item => typeof item !== 'string')) throw Error(); const title = document.createElement('h3'); title.textContent = config.heading; const list = document.createElement(config.numbered ? 'ol' : 'ul'); list.setAttribute('aria-label', messages.list ?? 'Tasks'); if (!items.length) list.textContent = messages.empty ?? 'No tasks yet'; for (const text of items) { const row = document.createElement('li'); row.textContent = text; list.append(row); } root.replaceChildren(title, list); } catch { root.textContent = messages.invalid ?? 'Expected a JSON array of tasks.'; } };",
+        "sample": {
+          "name": "tasks.json",
+          "mediaType": "application/json",
+          "text": "[\"Buy milk\"]"
+        },
+        "nameKey": "reader.name"
+      }
+    ]
+  },
+  "config": {
+    "numbered": {
+      "type": "boolean",
+      "scope": "user",
+      "title": "Number items",
+      "default": true,
+      "titleKey": "config.numbered"
+    },
+    "limit": {
+      "type": "number",
+      "scope": "project",
+      "title": "Task limit",
+      "default": 12,
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "agent": true,
+      "titleKey": "config.limit",
+      "description": "For new checklists",
+      "descriptionKey": "config.limitHint"
+    },
+    "heading": {
+      "type": "string",
+      "scope": "service",
+      "title": "Heading",
+      "default": "Tasks",
+      "titleKey": "config.heading"
+    }
+  },
+  "nameKey": "plugin.name",
+  "descriptionKey": "plugin.description",
+  "locales": {
+    "zh-CN": {
+      "plugin.name": "待办清单",
+      "plugin.description": "从行动项生成清单，在画布上预览。",
+      "reader.name": "清单预览",
+      "config.numbered": "显示序号",
+      "config.limit": "任务数量上限",
+      "config.heading": "清单标题",
+      "config.limitHint": "用于新建清单",
+      "empty": "暂无待办",
+      "invalid": "请输入任务列表",
+      "list": "待办事项"
+    },
+    "en": {
+      "empty": "No tasks yet",
+      "invalid": "Expected a JSON array of tasks.",
+      "list": "Tasks"
+    }
+  }
+}

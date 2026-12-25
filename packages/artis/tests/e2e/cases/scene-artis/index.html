@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artis Browser E2E</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-status="running">
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">@galacean/artis</p>
+          <h1>Browser / WebGL E2E</h1>
+        </div>
+        <output id="summary" aria-live="polite">运行中</output>
+      </header>
+      <ol id="results" aria-label="E2E results"></ol>
+      <section class="canvas-grid" aria-label="WebGL canvases">
+        <div id="artis-host" class="canvas-host"></div>
+        <div id="scene-host" class="canvas-host"></div>
+        <div id="roundtrip-host" class="canvas-host"></div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

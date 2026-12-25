@@ -1,0 +1,66 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.eslintcache
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.history
+
+*.tsbuildinfo
+.node
+
+# Local plans and progress tracking documents (plan-as-html skill artifacts, excluded from version control)
+.plans/
+
+# Local requirement code-analysis details (sdk-domain-guide decision-tree artifacts, excluded from version control)
+.analysis/
+
+# Local Artis Agent API provider configuration (contains API keys, excluded from version control)
+.aa/
+
+# Local requirement pool and task list (intake-issue skill artifacts, excluded from version control)
+.issues/
+
+tmp
+
+.pnpm-store
+/pnpm-publish-summary.json
+
+AGENTS.md
+settings.local.json
+
+# Artis UI test runtime reports
+.artifacts/
+coverage/
+test-results/
+*-snapshots
+
+# Generated documentation site data
+site/data/
+.agents/skills/api-documentation-translation/
+.agents/skills/manual-documentation-translation/
+# Combined GitHub Pages artifact
+/.pages/

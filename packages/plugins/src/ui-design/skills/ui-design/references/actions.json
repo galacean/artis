@@ -1,0 +1,507 @@
+{
+  "actions": [
+    {
+      "type": "resolve_request",
+      "responseSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decision",
+          "summary"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "ready"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 4000
+          }
+        }
+      },
+      "example": {
+        "decision": "ready",
+        "summary": "A desktop page for a ceramics workshop."
+      }
+    },
+    {
+      "type": "plan_page",
+      "responseSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "summary",
+          "sections",
+          "imageNeeds"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 160
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 4000
+          },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 120
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 1000
+                }
+              }
+            }
+          },
+          "imageNeeds": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "alt",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,31}$"
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 200
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 500
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "title": "Ceramics workshop",
+        "summary": "Introduce a class and show upcoming dates.",
+        "sections": [
+          {
+            "id": "schedule",
+            "title": "Upcoming classes",
+            "description": "Show class dates and times."
+          }
+        ],
+        "imageNeeds": []
+      }
+    },
+    {
+      "type": "define_design_system",
+      "responseSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "definition"
+        ],
+        "properties": {
+          "definition": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "description",
+              "colors",
+              "typography",
+              "cornerRadius",
+              "density",
+              "productSurface",
+              "visualDirection",
+              "coreModules"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "maxLength": 120
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "maxLength": 2000
+              },
+              "colors": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "strategy",
+                  "primary"
+                ],
+                "properties": {
+                  "strategy": {
+                    "type": "string",
+                    "enum": [
+                      "fidelity",
+                      "tonalSpot",
+                      "vibrant",
+                      "expressive",
+                      "content"
+                    ]
+                  },
+                  "primary": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "secondary": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "tertiary": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "accent": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "background": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "surface": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "onBackground": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "onSurface": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "outline": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "success": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "warning": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "error": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                }
+              },
+              "typography": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tone",
+                  "expression",
+                  "reading"
+                ],
+                "properties": {
+                  "tone": {
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "professional",
+                      "warm",
+                      "playful",
+                      "bold",
+                      "vintage",
+                      "futuristic"
+                    ]
+                  },
+                  "expression": {
+                    "type": "string",
+                    "enum": [
+                      "restrained",
+                      "balanced",
+                      "distinctive"
+                    ]
+                  },
+                  "reading": {
+                    "type": "string",
+                    "enum": [
+                      "interface",
+                      "long-form",
+                      "display"
+                    ]
+                  },
+                  "familyPreference": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "sans",
+                      "serif",
+                      "display",
+                      "mono",
+                      "handwriting"
+                    ]
+                  }
+                }
+              },
+              "cornerRadius": {
+                "type": "string",
+                "enum": [
+                  "sharp",
+                  "subtle",
+                  "rounded",
+                  "soft"
+                ]
+              },
+              "density": {
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "comfortable",
+                  "spacious"
+                ]
+              },
+              "productSurface": {
+                "type": "string",
+                "enum": [
+                  "dashboard",
+                  "marketing",
+                  "ecommerce",
+                  "documentation",
+                  "content",
+                  "webapp",
+                  "mobile-app"
+                ]
+              },
+              "visualDirection": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tone",
+                  "material",
+                  "imagery",
+                  "keywords",
+                  "avoid"
+                ],
+                "properties": {
+                  "tone": {
+                    "type": "string",
+                    "enum": [
+                      "professional",
+                      "playful",
+                      "premium",
+                      "editorial",
+                      "technical",
+                      "warm",
+                      "bold"
+                    ]
+                  },
+                  "material": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 240
+                  },
+                  "imagery": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 240
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "maxLength": 80
+                    }
+                  },
+                  "avoid": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "maxLength": 80
+                    }
+                  }
+                }
+              },
+              "coreModules": {
+                "type": "array",
+                "maxItems": 16,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 120
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "definition": {
+          "name": "Clay",
+          "description": "A catalog for a ceramics studio.",
+          "colors": {
+            "strategy": "tonalSpot",
+            "primary": "#903B24"
+          },
+          "typography": {
+            "tone": "warm",
+            "expression": "balanced",
+            "reading": "interface"
+          },
+          "cornerRadius": "subtle",
+          "density": "comfortable",
+          "productSurface": "marketing",
+          "visualDirection": {
+            "tone": "warm",
+            "material": "Clay",
+            "imagery": "Studio photos",
+            "keywords": [
+              "handmade"
+            ],
+            "avoid": [
+              "gloss"
+            ]
+          },
+          "coreModules": [
+            "Schedule"
+          ]
+        }
+      }
+    },
+    {
+      "type": "define_image_prompt",
+      "responseSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 8000
+          }
+        }
+      },
+      "example": {
+        "prompt": "A ceramics class booking page with a clay-red heading and a two-column schedule."
+      }
+    },
+    {
+      "type": "write_html_chunk",
+      "responseSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "content",
+          "done"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 16000
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "media": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "alt",
+                "prompt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,31}$"
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 200
+                },
+                "prompt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 4000
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "content": "<main><h1>Upcoming classes</h1><p>Saturday at 10 am</p></main>",
+        "done": true
+      }
+    },
+    {
+      "type": "complete_html",
+      "responseSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "example": {}
+    }
+  ]
+}

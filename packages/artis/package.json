@@ -1,0 +1,86 @@
+{
+  "name": "@galacean/artis",
+  "description": "Open-source web canvas SDK for AI agents, with image, text, video, and animation editing and human-agent collaboration.",
+  "version": "1.0.0-alpha.6",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "browser": "./dist/index.min.js",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "prebuild": "pnpm clean",
+    "build": "pnpm build:declaration && pnpm build:module",
+    "build:module": "rollup -c --bundleConfigAsCjs",
+    "build:declaration": "tsc -p tsconfig.build.json",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "vite build --config vite.e2e.config.ts && node tests/e2e/run-browser-tests.mjs",
+    "test:e2e:serve": "vite --config vite.e2e.config.ts",
+    "audit:boundaries": "node scripts/audit-boundaries.mjs",
+    "audit:consumer": "node scripts/audit-tarball-consumer.mjs",
+    "verify": "pnpm audit:boundaries && pnpm audit:consumer && pnpm test:e2e",
+    "verify:release": "pnpm test && pnpm build && pnpm verify",
+    "prepublishOnly": "pnpm verify:release"
+  },
+  "dependencies": {
+    "@galacean/effects": "catalog:",
+    "@galacean/effects-plugin-editor-gizmo": "catalog:",
+    "@galacean/effects-plugin-ffd": "catalog:",
+    "@galacean/effects-plugin-gui": "catalog:",
+    "@galacean/effects-plugin-model": "catalog:",
+    "@galacean/effects-plugin-multimedia": "catalog:",
+    "@galacean/effects-plugin-rich-text": "catalog:",
+    "@galacean/effects-plugin-spine": "catalog:",
+    "@galacean/effects-plugin-stats": "catalog:",
+    "@zumer/snapdom": "^2.24.15",
+    "gifuct-js": "^2.1.2"
+  },
+  "peerDependencies": {
+    "@galacean/effects-math": "catalog:"
+  },
+  "contributors": [
+    {
+      "name": "赤芍"
+    },
+    {
+      "name": "何即"
+    },
+    {
+      "name": "不择"
+    },
+    {
+      "name": "意绮"
+    }
+  ],
+  "author": "Ant Group CO., Ltd.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/artis"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "catalog:",
+    "jsdom": "catalog:",
+    "playwright": "1.62.1"
+  }
+}

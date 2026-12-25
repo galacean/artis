@@ -1,0 +1,96 @@
+{
+  "name": "@galacean/design-system",
+  "description": "DESIGN.md token parsing, runtime theming, source handling, and generator utilities.",
+  "version": "0.2.29-beta.html-dom-20261026",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "exports": {
+    "./html-quality": {
+      "types": "./dist/html-quality.d.ts",
+      "import": "./dist/html-quality.mjs",
+      "require": "./dist/html-quality.js"
+    },
+    "./element-editor": {
+      "types": "./dist/element-editor.d.ts",
+      "import": "./dist/element-editor.mjs",
+      "require": "./dist/element-editor.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./generator": {
+      "types": "./dist/generator/index.d.ts",
+      "import": "./dist/generator/index.mjs",
+      "require": "./dist/generator/index.js"
+    },
+    "./fonts": {
+      "types": "./dist/fonts/index.d.ts",
+      "import": "./dist/fonts/index.mjs",
+      "require": "./dist/fonts/index.js"
+    },
+    "./html-stream-document": {
+      "types": "./dist/html-stream-document.d.ts",
+      "import": "./dist/html-stream-document.mjs",
+      "require": "./dist/html-stream-document.js"
+    },
+    "./html-element-patch": {
+      "types": "./dist/html-element-patch.d.ts",
+      "import": "./dist/html-element-patch.mjs",
+      "require": "./dist/html-element-patch.js"
+    },
+    "./html-style-authoring": {
+      "types": "./dist/html-style-authoring.d.ts",
+      "import": "./dist/html-style-authoring.mjs",
+      "require": "./dist/html-style-authoring.js"
+    }
+  },
+  "scripts": {
+    "prebuild": "pnpm clean",
+    "build": "pnpm build:declaration && pnpm build:module && pnpm build:licenses",
+    "build:module": "rollup -c --bundleConfigAsCjs",
+    "build:declaration": "tsc -p tsconfig.build.json",
+    "build:licenses": "node scripts/copy-third-party-licenses.mjs",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "examples:design-md": "pnpm build && node examples/design-md-generator/generate.mjs",
+    "fonts:snapshot": "node scripts/snapshot-google-fonts.mjs",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "contributors": [],
+  "author": "Ant Group CO., Ltd.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/design-system"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@material/material-color-utilities": "0.3.0",
+    "css-select": "5.2.2",
+    "design-md-linter": "0.1.0",
+    "domhandler": "5.0.3",
+    "parse5": "7.3.0",
+    "parse5-htmlparser2-tree-adapter": "7.1.0",
+    "postcss": "^8.5.35",
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.5.0",
+    "tailwindcss": "3.4.17"
+  }
+}

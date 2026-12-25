@@ -1,0 +1,21 @@
+{
+  "name": "@galacean/artis-agent-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --tsconfig tsconfig.build.json src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "test:artifacts": "pnpm -w test:artifacts apps/backend"
+  },
+  "dependencies": {
+    "@galacean/artis-plugins": "workspace:*",
+    "@galacean/artis-app-protocol": "workspace:*",
+    "@galacean/artis-app-server": "workspace:*",
+    "@galacean/artis-sandbox-opensandbox": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:"
+  }
+}

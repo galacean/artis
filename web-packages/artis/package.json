@@ -1,0 +1,23 @@
+{
+  "private": true,
+  "name": "@galacean/demo-artis",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@galacean/design-system": "workspace:*",
+    "@galacean/design-system-ui": "workspace:*",
+    "@galacean/artis": "workspace:*",
+    "@galacean/export-media": "workspace:*",
+    "@ant-design/icons": "catalog:",
+    "antd": "catalog:",
+    "@ant-design/x-markdown": "^2.7.0",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "peerDependencies": {
+    "@galacean/effects-math": "catalog:"
+  }
+}

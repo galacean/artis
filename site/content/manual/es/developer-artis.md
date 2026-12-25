@@ -1,0 +1,155 @@
+# Integrar el lienzo de Artis
+
+Artis se ejecuta en el navegador y requiere un contenedor montado con dimensiones distintas de cero. Este ejemplo muestra el ciclo de vida mínimo: crear una instancia, cargar elementos y liberarla.
+
+## Notas de integración
+
+- Cree la instancia en el cliente; en una página con SSR, espere a que el contenedor esté montado.
+- Asigne al contenedor dimensiones estables y distintas de cero antes de la construcción.
+- Llame a `run()` una vez por instancia. Para reemplazar todo el documento, libere la instancia anterior y cree una nueva.
+- Utilice Commands/Operations para escrituras reversibles. Persista los Schemas de negocio en lugar de los Player IDs de tiempo de ejecución.
+- Llame a `dispose()` y elimine los listeners de eventos del host cuando el componente se desmonte o la ruta cambie.
+
+Para la selección de modo y las entradas de ejecución, consulte la [API de Artis](../../api/artis/) y el [tema de integración de SceneArtis](../developer-scene/).
+
+## Instalación y entorno del navegador
+
+```bash
+pnpm add @galacean/artis@alpha @galacean/effects-math@1.2.1
+```
+
+`@galacean/effects-math` es una dependencia peer; utilice la versión declarada por el paquete. Artis requiere DOM del navegador, Canvas y WebGL. En aplicaciones con SSR, cree la instancia después de que el contenedor del cliente se monte. Asigne al contenedor dimensiones estables y distintas de cero:
+
+```css
+.artis-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 1px;
+  min-height: 1px;
+  overflow: hidden;
+}
+```
+
+## Integración mínima
+
+Suscríbete a los eventos necesarios antes de `run()`. Llama a `run()` una vez por instancia; para reemplazar el documento completo, libera la instancia anterior y crea otra.
+
+```ts
+import { Artis, ArtisItemType } from '@galacean/artis'
+import type { ItemSchema } from '@galacean/artis'
+
+const items: ItemSchema[] = [{
+  type: ArtisItemType.TEXT,
+  id: 'title',
+  name: 'Title',
+  property: {
+    position: [120, 80],
+    width: 320,
+    text: 'Hello Artis',
+    fontSize: 48,
+    fontFamily: 'sans-serif',
+    lineHeight: 56,
+    color: [0, 0, 0, 1],
+  },
+}]
+
+export async function mountCanvas (container: HTMLElement): Promise<() => void> {
+  const artis = new Artis(container, { enableHistory: true })
+  const onReady = (): void => console.info('Artis ready')
+  artis.on('artis.ready', onReady)
+  try {
+    await artis.run({ items })
+  } catch (error) {
+    artis.dispose()
+    throw error
+  }
+
+  return () => {
+    artis.off('artis.ready', onReady)
+    artis.dispose()
+  }
+}
+```
+
+Libere la instancia si la inicialización falla, así como al desmontar.
+
+## Opciones de construcción
+
+Utilice `ArtisOptions` para el estado inicial de la instancia. Utilice el espacio de nombres correspondiente para los cambios en tiempo de ejecución.
+
+| Campo | Valor predeterminado | Propósito |
+| --- | --- | --- |
+| `background` | Sin establecer | Fondo `color`, `image`, `chess-board` o `dot-board` |
+| `enableHistory` | `true` | Registrar comandos reversibles |
+| `maxHistoryLength` | `100` | Límite del historial; debe ser un entero de al menos 1 |
+| `states` / `defaultState` | `[]` / `move` | States adicionales e ID del State inicial |
+| `preferences` | Valores predeterminados integrados | Preferencias iniciales de página, elemento, regla, captura de pantalla, adaptación de tamaño y carga asíncrona |
+| `gizmoConfigs` | `[]` | Sobrescrituras de Gizmo a nivel de producto, combinadas en el orden del arreglo |
+| `perf` | `false` | Habilitar la recopilación de rendimiento durante la construcción; aún se requiere un monitor para recibir informes |
+| `fallbackSize` | `[1024, 1024]` | Valor de respaldo para dimensiones de recursos faltantes o no válidas; ambos valores deben ser números finitos positivos |
+| `fontLoadMaxAttempts` | `3` | Número máximo de intentos de carga de fuentes, incluido el primero; el mínimo es 1 |
+| `editGotoPlaying` | `true` | Si el Renderer continúa la reproducción después de una actualización por edición |
+| `assetImportProvider` | Sin establecer | Capacidad del host para carga de archivos y preprocesamiento de Effects |
+| `contextRecovery` | Sin establecer | Callbacks de pérdida y recuperación del contexto WebGL; establecerlo habilita la recuperación |
+
+`preferences` son preferencias del usuario final; `gizmoConfigs` son valores predeterminados de interacción del producto. No son intercambiables. Consulte [Configuración de Gizmo](../developer-gizmo-config/) y la [API de Artis](../../api/artis/).
+
+## Escrituras, historial y persistencia
+
+Dirija los cambios que deban entrar en el historial a través de `artis.command` o de métodos `artis.operations` respaldados por Commands, y espere los Commands asíncronos `completion`:
+
+```ts
+const create = artis.command.execute('item.create', { schemas: [schema] })
+await create.completion
+
+const update = artis.command.execute('item.updateProperty', {
+  itemId: 'title',
+  property: { position: [160, 80] },
+})
+await update.completion
+
+if (artis.history.canUndo()) artis.history.undo()
+```
+
+`artis.command.executePlan()` agrupa de dos a cuatro comandos síncronos compatibles en una sola transacción reversible. El `commandId` de cada paso determina la finalización y la verificación de tipos para `args`. Utilice `AtomicCommandStep` para tipar un arreglo de pasos y `getAtomicPlanCommands()` para encontrar los comandos compatibles registrados en la instancia actual.
+
+```ts
+artis.command.executePlan([
+  { commandId: 'transform.move', args: { itemIds: ['title'], deltaPosition: [24, 0] } },
+  { commandId: 'item.setVisibility', args: { itemIds: ['label'], visible: true } },
+])
+```
+
+Persista tanto `items`, obtenido de `artis.item.getItemSchemas(undefined, true)`, como `ruler`, obtenido de `artis.operations.rulerData`. Modificar directamente objetos de bajo nivel Elements, Items, Store o Player no entra en el historial y puede omitir la sincronización. `scene.datachange` puede dispararse con frecuencia durante el arrastre y las actualizaciones asíncronas de recursos; aplique debounce, throttle o persista por versión.
+
+Los IDs de negocio pueden diferir de los IDs de tiempo de ejecución del Player. Persista solo IDs de negocio estables y únicos. Los espacios de nombres comunes incluyen `element`, `operations`, `item`, `command`, `history`, `selection`, `view`, `states`, `gizmos`, `preferences`, `keybinding` y `screenshot`. Consulte la [referencia de la API](../../api/artis/) para ver los símbolos y tipos completos.
+
+## Eventos, errores y recuperación
+
+Suscríbase a `artis.ready`, `scene.loaded` y los eventos de negocio antes de llamar a `run()`. Utilice `scene.datachange` para encolar la persistencia y `artis.error` / `artis.warning` para diagnósticos del host. Consulte [Eventos y estado](../developer-events/) para conocer las cargas útiles, los tiempos y el comportamiento de recuperación.
+
+Cuando `contextRecovery` está configurado, Artis gestiona la pérdida y recuperación del contexto WebGL. Las escrituras pueden bloquearse durante la recuperación. `recreate()` devuelve una nueva instancia; los listeners de negocio no migran desde la instancia anterior, por lo que debe reemplazar la referencia y volver a enlazarlos. Espere a que finalicen los comandos y el trabajo asíncrono de recursos antes de la recreación.
+
+## Recursos, capturas de pantalla y UMD
+
+El host proporciona `assetImportProvider` para importaciones locales de imágenes, videos y Effects. Utilice `artis.screenshot.generateByItemIds()` para capturas de pantalla parciales. Las HTML Cards se rasterizan a su tamaño actual antes de combinarse con otros elementos.
+
+Para implementaciones UMD, cargue primero el runtime de GE, luego los plugins en orden de dependencia y Artis al final. `editor-gizmo` depende de los plugins GUI, rich-text y multimedia. Consulte la [referencia UMD del paquete](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn) para ver los nombres globales y un ejemplo completo de script. Aloje los recursos del CDN en sus propios servidores en producción.
+
+## Lista de verificación de integración
+
+- El contenedor está montado y tiene dimensiones distintas de cero antes de la construcción.
+- Los IDs de elemento son únicos y estables; la persistencia de negocio no almacena Player IDs.
+- Las escrituras pasan por Commands/Operations; el trabajo asíncrono se espera.
+- Los eventos de datos de alta frecuencia se agrupan.
+- Los listeners del host se eliminan y se llama a `dispose()` al desmontar.
+- Las importaciones provienen de la raíz del paquete `@galacean/artis`.
+
+## Lo que un producto solo con lienzo aún necesita
+
+El ciclo de vida anterior no requiere ningún agente, daemon, credenciales de modelo ni servicio de colaboración de Studio. Agregue sus propias herramientas, persistencia, recursos y exportación según sea necesario.
+
+Guarde `items` y `ruler` en su servicio y, al reabrir, páselos a una nueva instancia mediante `run({ items, ruler })` para restaurar los elementos de negocio y los datos de la regla. Un evento `scene.datachange` no demuestra que el backend haya guardado; gestione el throttling, las solicitudes fallidas y el orden de versiones, y muestre el estado de guardado.
+
+Utilice URLs de recursos estables. Las capturas de pantalla no reemplazan los esquemas editables. Componga las capacidades de exportación por tipo de elemento sin introducir un modelo. Más adelante, siga la [integración de agentes](../developer-agent-integration/) para agregar un Bridge sin reconstruir el shell del producto.

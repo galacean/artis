@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin:claude",
+  "name": "Claude",
+  "description": "A warm, thoughtful assistant workspace with parchment tones, deep ink, and a muted terracotta accent.",
+  "tags": ["warm", "editorial", "assistant", "light"],
+  "supportedDevices": ["desktop", "mobile"],
+  "revision": 1,
+  "files": ["DESIGN.md"],
+  "source": "Artis product design system",
+  "attribution": "Original Artis token set informed by calm, editorial AI-assistant workspace patterns."
+}

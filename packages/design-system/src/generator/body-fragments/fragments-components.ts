@@ -1,0 +1,68 @@
+import type { DesignMdBodyFragment } from './types';
+
+export const COMPONENT_BODY_FRAGMENTS: DesignMdBodyFragment[] = [
+  {
+    id: 'components.dashboard.sort-filter',
+    section: 'components',
+    surfaces: ['dashboard'],
+    bodyPresets: ['full'],
+    weight: 8,
+    render: () => 'Sorting and filtering: keep filter bars visually secondary until values are active, then use selected or active component states to show scope.',
+  },
+  {
+    id: 'components.dashboard.empty-loading-error',
+    section: 'components',
+    surfaces: ['dashboard'],
+    bodyPresets: ['full'],
+    weight: 7,
+    render: () => 'Empty, loading, and error: reserve quiet surfaces for empty guidance, skeleton rows for loading, and semantic badges or alerts for failures.',
+  },
+  {
+    id: 'components.dashboard.table-selected',
+    section: 'components',
+    surfaces: ['dashboard'],
+    bodyPresets: ['full'],
+    requiredComponents: ['table-row-selected'],
+    weight: 7,
+    render: () => 'Table selection: use `table-row-selected` or equivalent selected-row tokens so bulk actions, comparison, and pagination remain predictable.',
+  },
+  {
+    id: 'components.ecommerce.product-cards',
+    section: 'components',
+    surfaces: ['ecommerce'],
+    bodyPresets: ['full'],
+    weight: 8,
+    render: () => 'Product cards: keep image, title, price, availability, and primary purchase action in a stable order across grid and list views.',
+  },
+  {
+    id: 'components.ecommerce.variant-selectors',
+    section: 'components',
+    surfaces: ['ecommerce'],
+    bodyPresets: ['full'],
+    weight: 7,
+    render: () => 'Variant selectors: represent selected, unavailable, disabled, and error states without relying on color alone.',
+  },
+  {
+    id: 'components.ecommerce.checkout',
+    section: 'components',
+    surfaces: ['ecommerce'],
+    bodyPresets: ['full'],
+    weight: 6,
+    render: () => 'Inventory, shipping, and fees: surface these states before checkout commitment, with warnings and success badges tied to semantic tokens.',
+  },
+  {
+    id: 'components.documentation.code-api',
+    section: 'components',
+    surfaces: ['documentation'],
+    bodyPresets: ['full'],
+    weight: 7,
+    render: () => 'Code and API content: copy, overflow, required fields, optional fields, and warnings need distinct but restrained states.',
+  },
+  {
+    id: 'components.generic-states',
+    section: 'components',
+    bodyPresets: ['full'],
+    weight: 1,
+    render: () => 'Default, hover, active, disabled, focus, loading, empty, error, and success states should be represented by reusable component tokens.',
+  },
+];

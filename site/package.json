@@ -1,0 +1,29 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "pnpm clean",
+    "build": "vite build",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@galacean/docs-site": "^0.4.0",
+    "@galacean/artis": "workspace:*",
+    "highlight.js": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-markdown": "catalog:",
+    "remark-gfm": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

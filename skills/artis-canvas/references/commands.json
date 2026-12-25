@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": 1,
+  "commands": [
+    {
+      "id": "item.create",
+      "description": "Create one item or a list of items. Each item needs a type and properties. Name every non-text item. The host assigns the final item ID. Use type richtext for a rich-text item; put markup text and its global style in property.text, property.fontFamily, property.fontSize, property.color, property.textAlign, property.lineHeight, property.letterSpacing, property.wrapEnabled, property.autoResize, property.underline, and property.underlineStyle as needed. Use item.updateProperty for later whole-item rich-text content or style changes. For a standalone generated image, use type sprite, set property.image to the exact project resource reference, set property.sizeMode to auto, and omit property.width and property.height. For an edited result from an existing Sprite, keep the source unchanged and create a separate sprite layer; use sizeMode fixed with property.position, property.width, and property.height when an explicit placement is required. For a generated video, use type video, set property.video to the exact project resource reference, set property.muted to true, set property.sizeMode to auto, and omit property.width and property.height.",
+      "example": {
+        "schemas": {
+          "type": "richtext",
+          "name": "Page heading",
+          "property": {
+            "text": "<b>Welcome</b> to Artis",
+            "fontFamily": "sans-serif",
+            "fontSize": 40,
+            "color": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "wrapEnabled": true,
+            "autoResize": "autoHeight"
+          }
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemas": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "property"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "parentId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Use richtext for formatted text, sprite for a generated image, and video for a generated video."
+                  },
+                  "property": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                      "children": {
+                        "type": "array",
+                        "minItems": 0,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "text"
+                        }
+                      }
+                    },
+                    "else": {
+                      "required": [
+                        "name"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "richtext"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "property": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "description": "Rich text properties. Markup in text must use the Artis rich-text syntax; use item.updateProperty for whole-item content and style changes.",
+                          "properties": {
+                            "text": {
+                              "type": "string"
+                            },
+                            "fontFamily": {
+                              "type": "string"
+                            },
+                            "fontUrl": {
+                              "type": "string"
+                            },
+                            "fontSize": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "fontWeight": {
+                              "type": "string"
+                            },
+                            "fontStyle": {
+                              "type": "string"
+                            },
+                            "color": {
+                              "type": "array",
+                              "minItems": 4,
+                              "maxItems": 4,
+                              "items": {
+                                "type": "number"
+                              }
+                            },
+                            "textAlign": {
+                              "type": "string"
+                            },
+                            "textVerticalAlign": {
+                              "type": "string"
+                            },
+                            "textOverflow": {
+                              "type": "string"
+                            },
+                            "lineHeight": {
+                              "type": "number"
+                            },
+                            "letterSpacing": {
+                              "type": "number"
+                            },
+                            "wrapEnabled": {
+                              "type": "boolean"
+                            },
+                            "autoResize": {
+                              "type": "string"
+                            },
+                            "useLegacyRichText": {
+                              "type": "boolean"
+                            },
+                            "underline": {
+                              "type": "boolean"
+                            },
+                            "underlineStyle": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1000,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "property"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "parentId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Use richtext for formatted text, sprite for a generated image, and video for a generated video."
+                    },
+                    "property": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "children": {
+                          "type": "array",
+                          "minItems": 0,
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "type": {
+                            "const": "text"
+                          }
+                        }
+                      },
+                      "else": {
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "type": {
+                            "const": "richtext"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "property": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "description": "Rich text properties. Markup in text must use the Artis rich-text syntax; use item.updateProperty for whole-item content and style changes.",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "fontFamily": {
+                                "type": "string"
+                              },
+                              "fontUrl": {
+                                "type": "string"
+                              },
+                              "fontSize": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "fontWeight": {
+                                "type": "string"
+                              },
+                              "fontStyle": {
+                                "type": "string"
+                              },
+                              "color": {
+                                "type": "array",
+                                "minItems": 4,
+                                "maxItems": 4,
+                                "items": {
+                                  "type": "number"
+                                }
+                              },
+                              "textAlign": {
+                                "type": "string"
+                              },
+                              "textVerticalAlign": {
+                                "type": "string"
+                              },
+                              "textOverflow": {
+                                "type": "string"
+                              },
+                              "lineHeight": {
+                                "type": "number"
+                              },
+                              "letterSpacing": {
+                                "type": "number"
+                              },
+                              "wrapEnabled": {
+                                "type": "boolean"
+                              },
+                              "autoResize": {
+                                "type": "string"
+                              },
+                              "useLegacyRichText": {
+                                "type": "boolean"
+                              },
+                              "underline": {
+                                "type": "boolean"
+                              },
+                              "underlineStyle": {
+                                "type": "object",
+                                "additionalProperties": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "schemas"
+        ]
+      }
+    },
+    {
+      "id": "item.delete",
+      "description": "Delete one or more existing items and their descendant subtrees. The receipt includes deleted IDs. Host policy requires confirmation.",
+      "example": {
+        "itemIds": [
+          "obsolete-title"
+        ]
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "itemIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [],
+        "oneOf": [
+          {
+            "required": [
+              "itemId"
+            ],
+            "not": {
+              "required": [
+                "itemIds"
+              ]
+            }
+          },
+          {
+            "required": [
+              "itemIds"
+            ],
+            "not": {
+              "required": [
+                "itemId"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "item.transform",
+      "description": "Edit the existing item in place. Put absolute position [x,y], Z rotation in degrees (one number), scale [x,y], width or height inside newTransform. Omitted fields stay unchanged.",
+      "example": {
+        "itemId": "photo",
+        "newTransform": {
+          "position": [
+            120,
+            80
+          ],
+          "rotation": 30
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "newTransform": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "position": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "rotation": {
+                "type": "number",
+                "description": "Z angle in degrees, e.g. 30. Do not copy the XYZ array from a snapshot."
+              },
+              "scale": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [],
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "itemId",
+          "newTransform"
+        ]
+      }
+    },
+    {
+      "id": "transform.move",
+      "description": "Move one or more items by the same pixel delta.",
+      "example": {
+        "itemIds": [
+          "title",
+          "subtitle"
+        ],
+        "deltaPosition": [
+          20,
+          0
+        ]
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "deltaPosition": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "itemIds",
+          "deltaPosition"
+        ]
+      }
+    },
+    {
+      "id": "item.updateProperty",
+      "description": "Update only the requested properties. For inline formatting on richtext, read the complete properties.text, edit the target words and send the entire markup in property.text. Preserve unrelated text and tags. Never overwrite from truncated markup. This example bolds Hello in Hello <i>Artis</i>. For global styles use color [r,g,b,a] or textAlign 0 (left), 1 (center) or 2 (right). Use item.transform for geometry.",
+      "example": {
+        "itemId": "title",
+        "property": {
+          "text": "<b>Hello</b> <i>Artis</i>"
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "property": {
+            "type": "object",
+            "additionalProperties": true,
+            "minProperties": 1,
+            "properties": {
+              "children": {
+                "type": "array",
+                "minItems": 0,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "position": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "rotation": {
+                "type": "number",
+                "description": "Z angle in degrees, e.g. 30. Do not copy the XYZ array from a snapshot."
+              },
+              "scale": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "itemId",
+          "property"
+        ]
+      }
+    },
+    {
+      "id": "item.updateExtension",
+      "description": "Update an item's extension metadata. Merge only the fields you intend to change. Replacing all metadata requires an explicit user request. Wait for confirmation.",
+      "example": {
+        "itemId": "title",
+        "mode": "merge",
+        "extension": {
+          "label": "Heading"
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "extension": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "merge",
+              "replace"
+            ]
+          }
+        },
+        "required": [
+          "itemId",
+          "extension",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "item.reorder",
+      "description": "Move one item within its sibling stacking order.",
+      "example": {
+        "itemId": "title",
+        "reorderType": "bringToFront"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reorderType": {
+            "type": "string",
+            "enum": [
+              "bringToFront",
+              "sendToBack",
+              "moveUp",
+              "moveDown"
+            ]
+          }
+        },
+        "required": [
+          "itemId",
+          "reorderType"
+        ]
+      }
+    },
+    {
+      "id": "item.group",
+      "description": "Group two or more existing items with a name describing their shared content or purpose.",
+      "example": {
+        "childrenIds": [
+          "title",
+          "subtitle"
+        ],
+        "name": "Page heading"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "childrenIds": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "childrenIds",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "item.ungroup",
+      "description": "Dissolve a group while keeping its children.",
+      "example": {
+        "groupId": "hero-group"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "groupId"
+        ]
+      }
+    },
+    {
+      "id": "item.align",
+      "description": "Align two or more existing items along a supported edge or center line.",
+      "example": {
+        "itemIds": [
+          "title",
+          "subtitle"
+        ],
+        "alignType": "left"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "alignType": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right",
+              "horizontal-center",
+              "top",
+              "bottom",
+              "vertical-center"
+            ]
+          }
+        },
+        "required": [
+          "itemIds",
+          "alignType"
+        ]
+      }
+    },
+    {
+      "id": "item.distribute",
+      "description": "Distribute at least three items with equal horizontal or vertical spacing.",
+      "example": {
+        "itemIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "distributeType": "horizontal-spacing"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "distributeType": {
+            "type": "string",
+            "enum": [
+              "horizontal-spacing",
+              "vertical-spacing"
+            ]
+          }
+        },
+        "required": [
+          "itemIds",
+          "distributeType"
+        ]
+      }
+    },
+    {
+      "id": "item.duplicate",
+      "description": "Duplicate items and their descendant subtrees; the receipt returns created IDs and an ID map.",
+      "example": {
+        "itemIds": [
+          "hero-group"
+        ],
+        "placement": {
+          "type": "offset",
+          "delta": [
+            24,
+            24
+          ]
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "placement": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "const": "auto"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "const": "offset"
+                  },
+                  "delta": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "delta"
+                ]
+              }
+            ]
+          },
+          "selectCreated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "itemIds"
+        ]
+      }
+    },
+    {
+      "id": "item.setFontFamily",
+      "description": "Set a text item's font family, optionally with a host-allowed font URL.",
+      "example": {
+        "itemId": "title",
+        "fontFamily": "Arial"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fontFamily": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fontUrl": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "itemId",
+          "fontFamily"
+        ]
+      }
+    },
+    {
+      "id": "item.setGeneratorResource",
+      "description": "Resolve a Generator item to an exact generated project resource reference.",
+      "example": {
+        "itemId": "generator",
+        "resourceUrl": "artis-resource:cef60ddafb57b49e64b1adf0fd2d5b468771d815a1cc2e8ba542f0cbd76ea3ec.png"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resourceUrl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mediaOverrides": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "extension": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": []
+          }
+        },
+        "required": [
+          "itemId",
+          "resourceUrl"
+        ]
+      }
+    },
+    {
+      "id": "item.setVisibility",
+      "description": "Set persistent visibility for one or more Store items.",
+      "example": {
+        "itemIds": [
+          "title"
+        ],
+        "visible": false
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "itemIds",
+          "visible"
+        ]
+      }
+    },
+    {
+      "id": "sprite.setSource",
+      "description": "Replace a Sprite image with an exact project resource reference. Host policy requires confirmation.",
+      "example": {
+        "itemId": "photo",
+        "newImageUrl": "artis-resource:19bdea3dfd9f661807babb917bb65891ef9dd0f474ac849e9559aa2bf8d9972f.png"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "newImageUrl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clearColorAdjustment": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "itemId",
+          "newImageUrl"
+        ]
+      }
+    },
+    {
+      "id": "video.setSource",
+      "description": "Replace a Video source with an exact project resource reference. Host policy requires confirmation.",
+      "example": {
+        "itemId": "clip",
+        "newVideoUrl": "artis-resource:c61e1d890dfa8283892a82cd04b508db100b4a8e191cb13af0b8f56cda850df4.mp4"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "newVideoUrl": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "itemId",
+          "newVideoUrl"
+        ]
+      }
+    },
+    {
+      "id": "item.replaceSource",
+      "description": "Replace the source of a media item with an exact project resource reference. Host policy requires confirmation.",
+      "example": {
+        "itemId": "photo",
+        "newUrl": "artis-resource:19bdea3dfd9f661807babb917bb65891ef9dd0f474ac849e9559aa2bf8d9972f.png"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "newUrl": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "itemId",
+          "newUrl"
+        ]
+      }
+    },
+    {
+      "id": "asset.import",
+      "description": "Import an existing project image, video, or Effect asset by its exact project resource reference. The receipt contains a new item ID and resourceStatus; a failed resource leaves a removable error placeholder.",
+      "example": {
+        "kind": "image",
+        "source": {
+          "type": "url",
+          "url": "artis-resource:fde71dd43064069416c2da4143d0dabd1203ba28cc6f8e816916c51149156993.png"
+        },
+        "schema": {
+          "name": "Product photograph"
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "effect"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "url"
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ]
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "parentId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "select": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "source",
+          "schema"
+        ]
+      }
+    },
+    {
+      "id": "sprite.createFromCut",
+      "description": "Create a new Sprite and project asset from a normalized crop of an existing unlocked Sprite. The source remains unchanged. Wait for resourceStatus ready before using the new item; a failed resource leaves a removable error placeholder.",
+      "example": {
+        "sourceItemId": "photo",
+        "cropBox": {
+          "x": 0.25,
+          "y": 0.1,
+          "width": 0.5,
+          "height": 0.8
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sourceItemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cropBox": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          },
+          "gap": {
+            "type": "number",
+            "minimum": 0
+          },
+          "select": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sourceItemId",
+          "cropBox"
+        ]
+      }
+    },
+    {
+      "id": "frame.moveIn",
+      "description": "Move one or more existing items into an existing frame.",
+      "example": {
+        "itemIds": [
+          "title"
+        ],
+        "frameId": "hero-frame"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "frameId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "itemIds",
+          "frameId"
+        ]
+      }
+    },
+    {
+      "id": "frame.moveOut",
+      "description": "Move items out of their Frame.",
+      "example": {
+        "itemIds": [
+          "title"
+        ],
+        "frameId": "hero-frame"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "frameId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "itemIds"
+        ]
+      }
+    },
+    {
+      "id": "frame.autoLayout",
+      "description": "Apply the Frame's automatic layout to its children.",
+      "example": {
+        "frameId": "hero-frame"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "frameId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "newLayoutInfos": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "frameId"
+        ]
+      }
+    },
+    {
+      "id": "frame.layoutMode",
+      "description": "Switch a Frame between free and automatic layout.",
+      "example": {
+        "frameId": "hero-frame",
+        "targetMode": "auto"
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "frameId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetMode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "free"
+            ]
+          }
+        },
+        "required": [
+          "frameId",
+          "targetMode"
+        ]
+      }
+    },
+    {
+      "id": "page.autoLayout",
+      "description": "Arrange a page or group using Artis adaptive layout.",
+      "example": {
+        "param": {
+          "mode": "adaptive",
+          "ids": [
+            "title",
+            "subtitle"
+          ],
+          "gap": 20,
+          "focus": false
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "param": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "adaptive",
+                  "ordered"
+                ]
+              },
+              "ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "parentId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gap": {
+                "type": "number"
+              },
+              "focus": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "mode",
+              "ids"
+            ]
+          }
+        },
+        "required": [
+          "param"
+        ]
+      }
+    },
+    {
+      "id": "selection.set",
+      "description": "Replace the current selection with zero or more existing item IDs.",
+      "example": {
+        "newSelectedIds": [
+          "title"
+        ]
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "newSelectedIds": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "newSelectedIds"
+        ]
+      }
+    },
+    {
+      "id": "viewport.zoom",
+      "description": "Adjust viewport zoom by a delta without changing document content.",
+      "example": {
+        "zoomDelta": 0.2
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "zoomDelta": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "zoomDelta"
+        ]
+      }
+    },
+    {
+      "id": "viewport.setZoom",
+      "description": "Set an absolute positive viewport zoom without changing document content.",
+      "example": {
+        "zoom": 1.5
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "zoom": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "id": "viewport.move",
+      "description": "Pan the viewport by pixel deltas without changing document content.",
+      "example": {
+        "deltaX": 100,
+        "deltaY": 0
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "deltaX": {
+            "type": "number"
+          },
+          "deltaY": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "deltaX",
+          "deltaY"
+        ]
+      }
+    },
+    {
+      "id": "viewport.fitToBox",
+      "description": "Fit the viewport to a Canvas pixel box without changing document content.",
+      "example": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 800,
+          "height": 600
+        }
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          }
+        },
+        "required": [
+          "box"
+        ]
+      }
+    },
+    {
+      "id": "viewport.fitToItems",
+      "description": "Fit the viewport to specific existing items, or to all items when the list is empty.",
+      "example": {
+        "itemIds": [
+          "title",
+          "subtitle"
+        ]
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemIds": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "id": "media.playback",
+      "description": "Play, pause, restart, or seek an existing media item without changing the document revision.",
+      "example": {
+        "itemId": "clip",
+        "action": "seek",
+        "time": 3.5
+      },
+      "argsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "play",
+              "pause",
+              "restart",
+              "seek"
+            ]
+          },
+          "time": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "itemId",
+          "action"
+        ]
+      }
+    }
+  ]
+}

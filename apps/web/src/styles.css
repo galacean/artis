@@ -1,0 +1,13 @@
+@import './styles/base.css';
+@import './components/ui/ui-select.css';
+@import './components/ui/ui-context-menu.css';
+@import './app/workspace.css';
+@import './features/home/home.css';
+@import './features/projects/project-glyph.css';
+@import './features/settings/settings.css';
+@import './features/canvas/canvas.css';
+@import './features/chat/chat-controls.css';
+@import './features/chat/provider-settings.css';
+@import './features/canvas/canvas-dialogs.css';
+
+@import './styles/i18n.css';

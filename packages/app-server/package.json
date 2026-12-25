@@ -1,0 +1,76 @@
+{
+  "name": "@galacean/artis-app-server",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/app-server"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  },
+  "scripts": {
+    "skills:generate": "tsx --tsconfig tsconfig.build.json scripts/generate-skill-references.ts",
+    "build": "rimraf dist && tsc -p tsconfig.build.json && node scripts/copy-runtime-resources.mjs",
+    "test": "vitest run",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "prepublishOnly": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@galacean/artis-workspace": "workspace:*",
+    "@galacean/design-system": "workspace:*",
+    "@galacean/artis-app-protocol": "workspace:*",
+    "@galacean/artis-agent-sdk": "workspace:*",
+    "ajv": "catalog:",
+    "better-sqlite3": "catalog:",
+    "express": "catalog:",
+    "fflate": "catalog:",
+    "undici": "catalog:",
+    "yaml": "catalog:",
+    "yjs": "catalog:"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "catalog:",
+    "@types/express": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:"
+  },
+  "version": "0.0.1",
+  "description": "Reusable Artis application service with injected execution, workspace and access policies.",
+  "license": "MIT",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./tools": {
+      "types": "./dist/tools.d.ts",
+      "import": "./dist/tools.js"
+    },
+    "./workspace": {
+      "types": "./dist/workspace.d.ts",
+      "import": "./dist/workspace.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js"
+    }
+  }
+}

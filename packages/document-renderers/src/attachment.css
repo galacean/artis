@@ -1,0 +1,71 @@
+.document-attachment {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  inline-size: 100%;
+  min-block-size: 100%;
+  padding: 28px 24px;
+  background: var(--bg, #fff);
+  color: var(--text, #494d4b);
+  font: 14px/1.5 var(--font-family, system-ui, sans-serif);
+  text-align: center;
+}
+.document-attachment-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-inline-size: 56px;
+  max-inline-size: 100%;
+  min-block-size: 64px;
+  padding-inline: 10px;
+  padding-block-start: 8px;
+  border: 1px solid var(--border, #dcdedd);
+  border-radius: 6px;
+  background: var(--panel, #fafafa);
+  color: var(--text-muted, #6d7471);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+.document-attachment-badge::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-end: -1px;
+  inline-size: 15px;
+  block-size: 15px;
+  border-inline-start: 1px solid var(--border, #dcdedd);
+  border-block-end: 1px solid var(--border, #dcdedd);
+  border-end-start-radius: 4px;
+  background: var(--bg, #fff);
+}
+.document-attachment-details { display: grid; gap: 6px; inline-size: min(100%, 340px); min-inline-size: 0; }
+.document-attachment-title { margin: 0; color: var(--text-strong, #1f2422); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.document-attachment-name { color: var(--text-muted, #6d7471); font-size: 12px; overflow-wrap: anywhere; }
+.document-attachment-meta { color: var(--text-soft, #69746e); font-size: 11px; }
+.document-attachment-download {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 34px;
+  max-inline-size: 100%;
+  padding: 7px 14px;
+  border: 1px solid var(--border-strong, #bdc2c0);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--panel, #fafafa);
+  color: var(--text-strong, #1f2422);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-decoration: none;
+}
+.document-attachment-download:hover { background: var(--subtle, #f1f2f2); border-color: var(--text-muted, #6d7471); }
+.document-attachment-download:focus-visible { outline: 2px solid var(--primary-strong, #137f60); outline-offset: 3px; }
+.document-attachment-error { margin: 0; max-inline-size: 340px; color: var(--text-muted, #6d7471); font-size: 12px; overflow-wrap: anywhere; }
+.document-attachment-preview { max-inline-size: 100%; max-block-size: 160px; object-fit: contain; border-radius: var(--radius-sm, 4px); }

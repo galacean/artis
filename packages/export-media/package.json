@@ -1,0 +1,71 @@
+{
+  "name": "@galacean/export-media",
+  "version": "0.0.1-alpha.0",
+  "description": "Browser-side media exporter for Galacean Effects scenes, supporting MP4, GIF, APNG, WebP, WebM, PNG sequences, and AlphaMaskVideo.",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README-zh_CN.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "prebuild": "pnpm clean",
+    "build": "pnpm build:declaration && pnpm build:module",
+    "build:module": "rollup -c --bundleConfigAsCjs",
+    "build:declaration": "tsc -p tsconfig.build.json",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@galacean/effects": "catalog:",
+    "@galacean/effects-plugin-ffd": "catalog:",
+    "@galacean/effects-plugin-spine": "catalog:",
+    "@galacean/effects-plugin-model": "catalog:",
+    "@galacean/effects-plugin-multimedia": "catalog:",
+    "@galacean/effects-plugin-rich-text": "catalog:",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/util": "0.12.2",
+    "jszip": "catalog:"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "^4.17.12",
+    "lodash-es": "catalog:"
+  },
+  "license": "MIT",
+  "author": "Ant Group CO., Ltd.",
+  "contributors": [
+    {
+      "name": "赤芍"
+    },
+    {
+      "name": "何即"
+    },
+    {
+      "name": "不择"
+    },
+    {
+      "name": "意绮"
+    }
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/export-media"
+  },
+  "homepage": "https://github.com/galacean/artis#readme",
+  "bugs": {
+    "url": "https://github.com/galacean/artis/issues"
+  }
+}

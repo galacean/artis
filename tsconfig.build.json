@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "${configDir}/src",
+    "outDir": "${configDir}/dist",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "stripInternal": true,
+    "paths": {}
+  },
+  "include": ["${configDir}/src/**/*.ts", "${configDir}/src/**/*.tsx"],
+  "exclude": ["${configDir}/src/**/*.test.*", "${configDir}/src/**/*.spec.*"]
+}

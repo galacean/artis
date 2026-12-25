@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin:apple",
+  "name": "Apple",
+  "description": "A product-led interface with refined neutral surfaces, spacious typography, and restrained blue controls.",
+  "tags": ["light", "product", "editorial", "spacious"],
+  "supportedDevices": ["desktop", "mobile"],
+  "revision": 1,
+  "files": ["DESIGN.md"],
+  "source": "Artis product design system",
+  "attribution": "Original Artis token set informed by product-presentation and platform-native interface patterns."
+}

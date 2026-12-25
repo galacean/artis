@@ -1,0 +1,338 @@
+{
+  "artifactVersion": 1,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "designMd": "---\nname: Flame-Grilled Identity\ncolors:\n  surface: '#fff8f0'\n  surface-dim: '#e3d9c6'\n  surface-bright: '#fff8f0'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fdf3de'\n  surface-container: '#f7edd9'\n  surface-container-high: '#f1e7d3'\n  surface-container-highest: '#ebe2ce'\n  on-surface: '#1f1b0f'\n  on-surface-variant: '#5d403a'\n  inverse-surface: '#353023'\n  inverse-on-surface: '#faf0dc'\n  outline: '#926f68'\n  outline-variant: '#e7bdb5'\n  surface-tint: '#b91d00'\n  primary: '#a91a00'\n  on-primary: '#ffffff'\n  primary-container: '#d62300'\n  on-primary-container: '#ffeeea'\n  inverse-primary: '#ffb4a5'\n  secondary: '#994700'\n  on-secondary: '#ffffff'\n  secondary-container: '#fd8530'\n  on-secondary-container: '#632b00'\n  tertiary: '#7e4736'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#9a5f4c'\n  on-tertiary-container: '#ffeeea'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdad3'\n  primary-fixed-dim: '#ffb4a5'\n  on-primary-fixed: '#3e0400'\n  on-primary-fixed-variant: '#8e1400'\n  secondary-fixed: '#ffdbc8'\n  secondary-fixed-dim: '#ffb68b'\n  on-secondary-fixed: '#321200'\n  on-secondary-fixed-variant: '#753400'\n  tertiary-fixed: '#ffdbd0'\n  tertiary-fixed-dim: '#feb59e'\n  on-tertiary-fixed: '#360f03'\n  on-tertiary-fixed-variant: '#6c3928'\n  background: '#fff8f0'\n  on-background: '#1f1b0f'\n  surface-variant: '#ebe2ce'\ntypography:\n  display-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 64px\n    fontWeight: '800'\n    lineHeight: '1.1'\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 40px\n    fontWeight: '800'\n    lineHeight: '1.1'\n    letterSpacing: -0.01em\n  headline-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 32px\n    fontWeight: '800'\n    lineHeight: '1.2'\n  headline-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 24px\n    fontWeight: '700'\n    lineHeight: '1.2'\n  body-lg:\n    fontFamily: Be Vietnam Pro\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: '1.6'\n  body-md:\n    fontFamily: Be Vietnam Pro\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: '1.5'\n  label-lg:\n    fontFamily: Be Vietnam Pro\n    fontSize: 14px\n    fontWeight: '700'\n    lineHeight: '1.2'\n  button:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 16px\n    fontWeight: '700'\n    lineHeight: '1'\n    letterSpacing: 0.02em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  base: 8px\n  xs: 4px\n  sm: 12px\n  md: 24px\n  lg: 48px\n  xl: 80px\n  gutter: 24px\n  margin-mobile: 16px\n  margin-desktop: 64px\n---\n\n## Brand & Style\n\nThe design system is built on a \"Flame-Grilled\" philosophy: bold, appetizing, and unapologetically energetic. It targets a broad demographic seeking comfort, quality, and speed. The visual style merges **Modern Minimalism** with **Tactile/Skeuomorphic** elements, using high-quality food photography and organic shapes to evoke hunger and satisfaction.\n\nThe interface prioritizes a \"premium fast food\" aesthetic—moving away from clinical corporate layouts toward a warm, inviting, and slightly playful environment. Every interaction should feel as satisfying as a bite of a burger: substantial, warm, and rewarding.\n\n## Colors\n\nThe palette is derived directly from the cooking process and core ingredients. \n\n- **Fire Red (#D62300):** Used for primary actions and urgency. It stimulates appetite and serves as the brand's energetic heartbeat.\n- **Flame Orange (#FF8732):** Used for accents, highlights, and secondary CTAs, representing the warmth of the grill.\n- **Warm White (#F5EBD7):** The primary background color. It is softer and more \"culinary\" than pure white, providing a paper-wrapper or parchment feel.\n- **Bun Brown (#502314):** Used for primary typography and deep grounding elements, ensuring high legibility and a premium feel.\n\n## Typography\n\nThis design system utilizes a combination of **Plus Jakarta Sans** for headlines to mimic the iconic, rounded, and bold \"Flame\" brand fonts, and **Be Vietnam Pro** for body copy to ensure high readability with a contemporary, friendly edge.\n\nHeadlines should always use `Bun Brown` or `Fire Red` and lean into tighter letter-spacing to appear impactful and \"meaty.\" Body text remains professional and grounded. Mobile typography scales aggressively to ensure the \"bold\" brand promise translates to smaller viewports without losing character.\n\n## Layout & Spacing\n\nThe layout utilizes a **Fluid Grid** system with a generous spacing rhythm to allow food photography to breathe. \n\n- **Desktop:** 12-column grid with 24px gutters and 64px outside margins. Content max-width is 1280px.\n- **Tablet:** 8-column grid with 20px gutters and 32px margins.\n- **Mobile:** 4-column grid with 16px gutters and 16px margins.\n\nSpacing follows an 8px base unit. Use `lg` and `xl` spacing between major sections to prevent the \"cluttered\" look common in fast food digital experiences. Negative space is used intentionally to direct focus toward high-quality product imagery.\n\n## Elevation & Depth\n\nHierarchy is achieved through **Tonal Layers** and **Ambient Shadows**. Instead of traditional grey shadows, this system uses \"Toasted Shadows\"—low-opacity, deep brown tints (#502314 at 10-15%) to maintain the warm color profile.\n\n- **Level 0 (Base):** Warm White background.\n- **Level 1 (Cards):** Flat surface with a subtle 1px border in a slightly darker cream, or a very soft, diffused shadow to \"lift\" the product off the page.\n- **Level 2 (Floating/Modals):** High-diffusion shadows to create significant depth for overlays or navigation menus.\n\nAvoid harsh black shadows; the goal is a soft, organic depth that feels natural and inviting.\n\n## Shapes\n\nThe shape language is **Rounded**. This mirrors the form of the buns, patties, and brand mark, reinforcing the \"friendly and approachable\" vibe. \n\n- **Small elements (Checkboxes, Tags):** 0.5rem (8px)\n- **Medium elements (Buttons, Inputs):** 1rem (16px)\n- **Large elements (Cards, Hero Containers):** 1.5rem (24px)\n\nSharp corners are avoided entirely to maintain a soft, organic feel that contrasts with the \"industrial\" look of competitors.\n\n## Components\n\n### Buttons\nPrimary buttons are `Fire Red` with `Warm White` text, using a heavy weight and rounded corners. On hover, they shift to a deeper red or slightly scale up (1.02x) to provide a \"squishy,\" tactile feedback.\n\n### Cards\nCards are the primary vessel for menu items. They feature `Warm White` backgrounds, `rounded-xl` corners, and top-aligned food photography that often \"breaks\" the container (overflowing slightly) to create a dynamic, 3D effect.\n\n### Input Fields\nInputs use a thick 2px border in `Bun Brown` (at 20% opacity) that hardens to 100% opacity on focus. Labels are always `Bun Brown` for maximum clarity.\n\n### Chips & Tags\nUsed for dietary info (e.g., \"Flame-Grilled,\" \"Plant-Based\"). These use `Flame Orange` with `Bun Brown` text to pop against the `Warm White` background without competing with the primary Red CTAs.\n\n### Navigation Bar\nA clean, high-contrast bar using `Warm White` with a bottom border or a very soft shadow. The brand logo is centered or left-aligned, with navigation links in `Bun Brown` bold caps for a modern, editorial feel.\n",
+  "sections": [
+    "Brand & Style",
+    "Colors",
+    "Typography",
+    "Layout & Spacing",
+    "Elevation & Depth",
+    "Shapes",
+    "Components"
+  ],
+  "documentSections": [
+    {
+      "heading": "",
+      "content": "---\nname: Flame-Grilled Identity\ncolors:\n  surface: '#fff8f0'\n  surface-dim: '#e3d9c6'\n  surface-bright: '#fff8f0'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fdf3de'\n  surface-container: '#f7edd9'\n  surface-container-high: '#f1e7d3'\n  surface-container-highest: '#ebe2ce'\n  on-surface: '#1f1b0f'\n  on-surface-variant: '#5d403a'\n  inverse-surface: '#353023'\n  inverse-on-surface: '#faf0dc'\n  outline: '#926f68'\n  outline-variant: '#e7bdb5'\n  surface-tint: '#b91d00'\n  primary: '#a91a00'\n  on-primary: '#ffffff'\n  primary-container: '#d62300'\n  on-primary-container: '#ffeeea'\n  inverse-primary: '#ffb4a5'\n  secondary: '#994700'\n  on-secondary: '#ffffff'\n  secondary-container: '#fd8530'\n  on-secondary-container: '#632b00'\n  tertiary: '#7e4736'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#9a5f4c'\n  on-tertiary-container: '#ffeeea'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdad3'\n  primary-fixed-dim: '#ffb4a5'\n  on-primary-fixed: '#3e0400'\n  on-primary-fixed-variant: '#8e1400'\n  secondary-fixed: '#ffdbc8'\n  secondary-fixed-dim: '#ffb68b'\n  on-secondary-fixed: '#321200'\n  on-secondary-fixed-variant: '#753400'\n  tertiary-fixed: '#ffdbd0'\n  tertiary-fixed-dim: '#feb59e'\n  on-tertiary-fixed: '#360f03'\n  on-tertiary-fixed-variant: '#6c3928'\n  background: '#fff8f0'\n  on-background: '#1f1b0f'\n  surface-variant: '#ebe2ce'\ntypography:\n  display-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 64px\n    fontWeight: '800'\n    lineHeight: '1.1'\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 40px\n    fontWeight: '800'\n    lineHeight: '1.1'\n    letterSpacing: -0.01em\n  headline-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 32px\n    fontWeight: '800'\n    lineHeight: '1.2'\n  headline-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 24px\n    fontWeight: '700'\n    lineHeight: '1.2'\n  body-lg:\n    fontFamily: Be Vietnam Pro\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: '1.6'\n  body-md:\n    fontFamily: Be Vietnam Pro\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: '1.5'\n  label-lg:\n    fontFamily: Be Vietnam Pro\n    fontSize: 14px\n    fontWeight: '700'\n    lineHeight: '1.2'\n  button:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 16px\n    fontWeight: '700'\n    lineHeight: '1'\n    letterSpacing: 0.02em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  base: 8px\n  xs: 4px\n  sm: 12px\n  md: 24px\n  lg: 48px\n  xl: 80px\n  gutter: 24px\n  margin-mobile: 16px\n  margin-desktop: 64px\n---\n"
+    },
+    {
+      "heading": "Brand & Style",
+      "content": "## Brand & Style\n\nThe design system is built on a \"Flame-Grilled\" philosophy: bold, appetizing, and unapologetically energetic. It targets a broad demographic seeking comfort, quality, and speed. The visual style merges **Modern Minimalism** with **Tactile/Skeuomorphic** elements, using high-quality food photography and organic shapes to evoke hunger and satisfaction.\n\nThe interface prioritizes a \"premium fast food\" aesthetic—moving away from clinical corporate layouts toward a warm, inviting, and slightly playful environment. Every interaction should feel as satisfying as a bite of a burger: substantial, warm, and rewarding.\n"
+    },
+    {
+      "heading": "Colors",
+      "content": "## Colors\n\nThe palette is derived directly from the cooking process and core ingredients. \n\n- **Fire Red (#D62300):** Used for primary actions and urgency. It stimulates appetite and serves as the brand's energetic heartbeat.\n- **Flame Orange (#FF8732):** Used for accents, highlights, and secondary CTAs, representing the warmth of the grill.\n- **Warm White (#F5EBD7):** The primary background color. It is softer and more \"culinary\" than pure white, providing a paper-wrapper or parchment feel.\n- **Bun Brown (#502314):** Used for primary typography and deep grounding elements, ensuring high legibility and a premium feel.\n"
+    },
+    {
+      "heading": "Typography",
+      "content": "## Typography\n\nThis design system utilizes a combination of **Plus Jakarta Sans** for headlines to mimic the iconic, rounded, and bold \"Flame\" brand fonts, and **Be Vietnam Pro** for body copy to ensure high readability with a contemporary, friendly edge.\n\nHeadlines should always use `Bun Brown` or `Fire Red` and lean into tighter letter-spacing to appear impactful and \"meaty.\" Body text remains professional and grounded. Mobile typography scales aggressively to ensure the \"bold\" brand promise translates to smaller viewports without losing character.\n"
+    },
+    {
+      "heading": "Layout & Spacing",
+      "content": "## Layout & Spacing\n\nThe layout utilizes a **Fluid Grid** system with a generous spacing rhythm to allow food photography to breathe. \n\n- **Desktop:** 12-column grid with 24px gutters and 64px outside margins. Content max-width is 1280px.\n- **Tablet:** 8-column grid with 20px gutters and 32px margins.\n- **Mobile:** 4-column grid with 16px gutters and 16px margins.\n\nSpacing follows an 8px base unit. Use `lg` and `xl` spacing between major sections to prevent the \"cluttered\" look common in fast food digital experiences. Negative space is used intentionally to direct focus toward high-quality product imagery.\n"
+    },
+    {
+      "heading": "Elevation & Depth",
+      "content": "## Elevation & Depth\n\nHierarchy is achieved through **Tonal Layers** and **Ambient Shadows**. Instead of traditional grey shadows, this system uses \"Toasted Shadows\"—low-opacity, deep brown tints (#502314 at 10-15%) to maintain the warm color profile.\n\n- **Level 0 (Base):** Warm White background.\n- **Level 1 (Cards):** Flat surface with a subtle 1px border in a slightly darker cream, or a very soft, diffused shadow to \"lift\" the product off the page.\n- **Level 2 (Floating/Modals):** High-diffusion shadows to create significant depth for overlays or navigation menus.\n\nAvoid harsh black shadows; the goal is a soft, organic depth that feels natural and inviting.\n"
+    },
+    {
+      "heading": "Shapes",
+      "content": "## Shapes\n\nThe shape language is **Rounded**. This mirrors the form of the buns, patties, and brand mark, reinforcing the \"friendly and approachable\" vibe. \n\n- **Small elements (Checkboxes, Tags):** 0.5rem (8px)\n- **Medium elements (Buttons, Inputs):** 1rem (16px)\n- **Large elements (Cards, Hero Containers):** 1.5rem (24px)\n\nSharp corners are avoided entirely to maintain a soft, organic feel that contrasts with the \"industrial\" look of competitors.\n"
+    },
+    {
+      "heading": "Components",
+      "content": "## Components\n\n### Buttons\nPrimary buttons are `Fire Red` with `Warm White` text, using a heavy weight and rounded corners. On hover, they shift to a deeper red or slightly scale up (1.02x) to provide a \"squishy,\" tactile feedback.\n\n### Cards\nCards are the primary vessel for menu items. They feature `Warm White` backgrounds, `rounded-xl` corners, and top-aligned food photography that often \"breaks\" the container (overflowing slightly) to create a dynamic, 3D effect.\n\n### Input Fields\nInputs use a thick 2px border in `Bun Brown` (at 20% opacity) that hardens to 100% opacity on focus. Labels are always `Bun Brown` for maximum clarity.\n\n### Chips & Tags\nUsed for dietary info (e.g., \"Flame-Grilled,\" \"Plant-Based\"). These use `Flame Orange` with `Bun Brown` text to pop against the `Warm White` background without competing with the primary Red CTAs.\n\n### Navigation Bar\nA clean, high-contrast bar using `Warm White` with a bottom border or a very soft shadow. The brand logo is centered or left-aligned, with navigation links in `Bun Brown` bold caps for a modern, editorial feel.\n"
+    }
+  ],
+  "tokens": {
+    "name": "Flame-Grilled Identity",
+    "colors": {
+      "surface": "#fff8f0",
+      "surface-dim": "#e3d9c6",
+      "surface-bright": "#fff8f0",
+      "surface-container-lowest": "#ffffff",
+      "surface-container-low": "#fdf3de",
+      "surface-container": "#f7edd9",
+      "surface-container-high": "#f1e7d3",
+      "surface-container-highest": "#ebe2ce",
+      "on-surface": "#1f1b0f",
+      "on-surface-variant": "#5d403a",
+      "inverse-surface": "#353023",
+      "inverse-on-surface": "#faf0dc",
+      "outline": "#926f68",
+      "outline-variant": "#e7bdb5",
+      "surface-tint": "#b91d00",
+      "primary": "#a91a00",
+      "on-primary": "#ffffff",
+      "primary-container": "#d62300",
+      "on-primary-container": "#ffeeea",
+      "inverse-primary": "#ffb4a5",
+      "secondary": "#994700",
+      "on-secondary": "#ffffff",
+      "secondary-container": "#fd8530",
+      "on-secondary-container": "#632b00",
+      "tertiary": "#7e4736",
+      "on-tertiary": "#ffffff",
+      "tertiary-container": "#9a5f4c",
+      "on-tertiary-container": "#ffeeea",
+      "error": "#ba1a1a",
+      "on-error": "#ffffff",
+      "error-container": "#ffdad6",
+      "on-error-container": "#93000a",
+      "primary-fixed": "#ffdad3",
+      "primary-fixed-dim": "#ffb4a5",
+      "on-primary-fixed": "#3e0400",
+      "on-primary-fixed-variant": "#8e1400",
+      "secondary-fixed": "#ffdbc8",
+      "secondary-fixed-dim": "#ffb68b",
+      "on-secondary-fixed": "#321200",
+      "on-secondary-fixed-variant": "#753400",
+      "tertiary-fixed": "#ffdbd0",
+      "tertiary-fixed-dim": "#feb59e",
+      "on-tertiary-fixed": "#360f03",
+      "on-tertiary-fixed-variant": "#6c3928",
+      "background": "#fff8f0",
+      "on-background": "#1f1b0f",
+      "surface-variant": "#ebe2ce"
+    },
+    "typography": {
+      "display-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "64px",
+        "fontWeight": "800",
+        "lineHeight": "1.1",
+        "letterSpacing": "-0.02em"
+      },
+      "display-lg-mobile": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "40px",
+        "fontWeight": "800",
+        "lineHeight": "1.1",
+        "letterSpacing": "-0.01em"
+      },
+      "headline-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "32px",
+        "fontWeight": "800",
+        "lineHeight": "1.2"
+      },
+      "headline-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "1.2"
+      },
+      "body-lg": {
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "1.6"
+      },
+      "body-md": {
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "1.5"
+      },
+      "label-lg": {
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "lineHeight": "1.2"
+      },
+      "button": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "1",
+        "letterSpacing": "0.02em"
+      }
+    },
+    "rounded": {
+      "sm": "0.25rem",
+      "DEFAULT": "0.5rem",
+      "md": "0.75rem",
+      "lg": "1rem",
+      "xl": "1.5rem",
+      "full": "9999px"
+    },
+    "spacing": {
+      "base": "8px",
+      "xs": "4px",
+      "sm": "12px",
+      "md": "24px",
+      "lg": "48px",
+      "xl": "80px",
+      "gutter": "24px",
+      "margin-mobile": "16px",
+      "margin-desktop": "64px"
+    },
+    "components": {}
+  },
+  "tailwindConfig": {
+    "theme": {
+      "extend": {
+        "colors": {
+          "surface": "#fff8f0",
+          "surface-dim": "#e3d9c6",
+          "surface-bright": "#fff8f0",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#fdf3de",
+          "surface-container": "#f7edd9",
+          "surface-container-high": "#f1e7d3",
+          "surface-container-highest": "#ebe2ce",
+          "on-surface": "#1f1b0f",
+          "on-surface-variant": "#5d403a",
+          "inverse-surface": "#353023",
+          "inverse-on-surface": "#faf0dc",
+          "outline": "#926f68",
+          "outline-variant": "#e7bdb5",
+          "surface-tint": "#b91d00",
+          "primary": "#a91a00",
+          "on-primary": "#ffffff",
+          "primary-container": "#d62300",
+          "on-primary-container": "#ffeeea",
+          "inverse-primary": "#ffb4a5",
+          "secondary": "#994700",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#fd8530",
+          "on-secondary-container": "#632b00",
+          "tertiary": "#7e4736",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#9a5f4c",
+          "on-tertiary-container": "#ffeeea",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "primary-fixed": "#ffdad3",
+          "primary-fixed-dim": "#ffb4a5",
+          "on-primary-fixed": "#3e0400",
+          "on-primary-fixed-variant": "#8e1400",
+          "secondary-fixed": "#ffdbc8",
+          "secondary-fixed-dim": "#ffb68b",
+          "on-secondary-fixed": "#321200",
+          "on-secondary-fixed-variant": "#753400",
+          "tertiary-fixed": "#ffdbd0",
+          "tertiary-fixed-dim": "#feb59e",
+          "on-tertiary-fixed": "#360f03",
+          "on-tertiary-fixed-variant": "#6c3928",
+          "background": "#fff8f0",
+          "on-background": "#1f1b0f",
+          "surface-variant": "#ebe2ce"
+        },
+        "fontFamily": {
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Be Vietnam Pro"
+          ],
+          "body-md": [
+            "Be Vietnam Pro"
+          ],
+          "label-lg": [
+            "Be Vietnam Pro"
+          ],
+          "button": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "display-lg": [
+            "64px",
+            {
+              "lineHeight": "1.1",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ],
+          "display-lg-mobile": [
+            "40px",
+            {
+              "lineHeight": "1.1",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "1.2",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "1.2",
+              "fontWeight": "700"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "1.6",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "16px",
+            {
+              "lineHeight": "1.5",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "1.2",
+              "fontWeight": "700"
+            }
+          ],
+          "button": [
+            "16px",
+            {
+              "lineHeight": "1",
+              "letterSpacing": "0.02em",
+              "fontWeight": "700"
+            }
+          ]
+        },
+        "borderRadius": {
+          "sm": "0.25rem",
+          "DEFAULT": "0.5rem",
+          "md": "0.75rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "base": "8px",
+          "xs": "4px",
+          "sm": "12px",
+          "md": "24px",
+          "lg": "48px",
+          "xl": "80px",
+          "gutter": "24px",
+          "margin-mobile": "16px",
+          "margin-desktop": "64px"
+        }
+      }
+    }
+  }
+}

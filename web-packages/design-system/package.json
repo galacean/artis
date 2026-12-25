@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "name": "@galacean/demo-design-system",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@galacean/design-system": "workspace:*",
+    "@galacean/design-system-ui": "workspace:*",
+    "@ant-design/icons": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

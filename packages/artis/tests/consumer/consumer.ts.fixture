@@ -1,0 +1,272 @@
+import {
+  addItem,
+  Artis,
+  BaseArtis,
+  asserts,
+  CommandService,
+  createShapeItemJSON,
+  Engine,
+  EngineAssetManager,
+  FFDComponent,
+  Player,
+  ShapeComponent,
+  deepClone,
+  deepEquals,
+  downloadBlob,
+  encodeSpriteCut,
+  getColorByNormalizeColor,
+  getNormalizeColorByColor,
+  getUniqueName,
+  HistoryManager,
+  isEqual,
+  isObj,
+  ItemCreateType,
+  loadScriptAsync,
+  logger,
+  rulerConfig,
+  SceneArtis,
+  spec,
+  UserPreferencesManager,
+  Vector3,
+  Effects,
+  EditorGizmo,
+  Spine,
+  FFD,
+  RichText,
+  GUI,
+} from '@galacean/artis';
+import type {
+  AtomicCommandPlanResult,
+  AtomicCommandStep,
+  AtomicPlanCommandId,
+  CardTypeConfig,
+  Command,
+  CommandCompletionKind,
+  CommandSyncSource,
+  CommandRegistry,
+  FrameAutoLayoutCommandInput,
+  FrameMoveInCommandInput,
+  ItemCreateCommand,
+  ItemCreateCommandInput,
+  ItemJSONInfo,
+  LoadingImageType,
+  LoadingTips,
+  LoadingTipsOptions,
+  MaskConfig,
+  ModelCameraComponentData,
+  SceneArtisRunInput,
+  SceneLoadOptions,
+  SpineDataCache,
+  SpriteCutEncoderInput,
+  Stats,
+  TextureSourceOptions,
+  VFXItem,
+  ViewportRange,
+  AssetAdapter,
+  BaseAssetEntry,
+  VideoAssetEntry,
+  AssetManager,
+  LoadAssetOptions,
+  Multimedia,
+  Model,
+  loadGalaceanStatsPlugin,
+} from '@galacean/artis';
+
+// @ts-expect-error the constructor argument alias is internal
+export type { ItemCreateCommandArgs } from '@galacean/artis';
+// @ts-expect-error the resource failure type is exposed through the command result
+export type { ItemCreateResourceFailure } from '@galacean/artis';
+
+declare const item: VFXItem;
+declare const runtimeTypes: [ModelCameraComponentData, SpineDataCache, Stats, TextureSourceOptions];
+const loadOptions: SceneLoadOptions = {};
+const shape: ShapeComponent = item.getComponent(ShapeComponent);
+
+void [loadOptions, shape, runtimeTypes, Engine, EngineAssetManager, FFDComponent, Player];
+
+// @ts-expect-error an external variant must implement the required lifecycle hooks
+export class MissingHooks extends BaseArtis {}
+
+interface SpineAssetEntry extends BaseAssetEntry {
+  readonly type: 'spine';
+  readonly atlasUrl: string;
+  readonly textureAssetIds: readonly string[];
+}
+declare module '@galacean/artis' {
+  interface ArtisAssetMap { spine: SpineAssetEntry }
+}
+
+export function registerSpine (assets: AssetManager, video: AssetAdapter<VideoAssetEntry>) {
+  const adapter: AssetAdapter<SpineAssetEntry> = {
+    create: (base, fields) => ({ ...base, ...fields, type: 'spine' }),
+    load: async (entry, signal) => {
+      // @ts-expect-error metadata belongs to the manager
+      entry.id = 'other';
+      const state = entry.state;
+
+      // @ts-expect-error load status belongs to the manager
+      entry.state = state;
+      void [entry.atlasUrl, signal.aborted];
+    },
+    dispose: entry => { void entry.textureAssetIds; },
+  };
+
+  assets.registerAssetAdapter('spine', adapter);
+  // @ts-expect-error wrong adapter type
+  assets.registerAssetAdapter('spine', video);
+  // @ts-expect-error missing atlas and texture ids
+  assets.registerAsset('s', { type: 'spine' });
+  const options: LoadAssetOptions<'spine'> = { type: 'spine', atlasUrl: 'a', textureAssetIds: [] };
+  const id = assets.registerAsset('s', options);
+  const atlas: string = assets.getAssetsByType('spine')[0].atlasUrl;
+
+  // @ts-expect-error snapshots have readonly reference lists
+  assets.getAsset(id)?.users.push('x');
+  // @ts-expect-error snapshots are readonly
+  assets.getAssetsByType('video')[0].width = 42;
+  for (const type of ['image', 'video', 'audio', 'font', 'effect'] as const) {
+    assets.registerAsset('url', { type });
+    void assets.getAssetsByType(type);
+  }
+
+  return atlas;
+}
+
+export type RuntimeContracts = [
+  Effects.Player, Effects.Composition, Effects.spec.JSONScene, EditorGizmo.TransformActionEvent,
+  EditorGizmo.ViewportCameraState, Spine.SkeletonData, Model.AnimationComponent, Multimedia.VideoComponent,
+  Awaited<ReturnType<typeof loadGalaceanStatsPlugin>>,
+]
+void [Effects.TransformTrack, Effects.TransformPlayableAsset, EditorGizmo.PenEditMode, GUI.Control,
+  Spine.AnimationState, Spine.Physics, Spine.Skeleton, FFD.FFDComponent, RichText.RichTextComponent];
+
+declare const container: HTMLElement;
+declare const itemId: string | undefined;
+asserts(itemId);
+const ids: string[] = addItem([], itemId);
+
+void ids;
+const color = getColorByNormalizeColor(getNormalizeColorByColor([0, 128, 255, 1]));
+const sameColor: boolean = deepEquals(color, [0, 128, 255, 1]);
+const sameAlpha: boolean = isEqual(color[3], 1);
+
+logger('info', ['Artis'], sameColor, sameAlpha, isObj(color));
+const script: Promise<HTMLScriptElement> = loadScriptAsync('/plugin.js');
+
+downloadBlob('report', getUniqueName('report.txt', []));
+void script;
+const shapeJSON: ItemJSONInfo = createShapeItemJSON('shape', new Vector3(), new Vector3(), new Vector3(1, 1, 1), 'Shape', {
+  type: spec.ShapePrimitiveType.Rectangle, width: 4, height: 2, roundness: 0, fills: [], strokes: [],
+});
+const penJSON: ItemJSONInfo = createShapeItemJSON('pen', new Vector3(), new Vector3(), new Vector3(1, 1, 1), 'Pen', {
+  type: spec.ShapePrimitiveType.Custom, points: [], easingIns: [], easingOuts: [], shapes: [], fills: [], strokes: [],
+});
+
+void [shapeJSON, penJSON];
+const artis = new Artis(container, { preferences: { ruler: { enabled: true, linesVisible: false } } });
+const formats: LoadingImageType[] = ['png', 'jpg', 'svg', 'gif'];
+
+for (const imageType of formats) {
+  const tip: LoadingTips = { type: 'image', url: '/spinner', imageType, fallbackText: 'Loading' };
+
+  artis.item.updateItemLoadingTips(itemId, tip);
+  const options: LoadingTipsOptions = { ...tip, iconSize: { width: 24, height: 24 } };
+
+  void artis.operations.openLoadingGizmo(itemId, options);
+}
+void artis.operations.updateLoadingGizmo(itemId, { type: 'image', url: '/spinner.svg' });
+void artis.operations.updateLoadingGizmo(itemId, { iconSize: { width: 32, height: 20 } });
+void artis.operations.updateLoadingGizmo(itemId, { iconSize: undefined });
+void artis.operations.updateLoadingGizmo(itemId, { text: 'Ready' });
+// @ts-expect-error an icon-size-only patch requires an existing image
+void artis.operations.openLoadingGizmo(itemId, { iconSize: { width: 24, height: 24 } });
+// @ts-expect-error text tips have no icon
+void artis.operations.updateLoadingGizmo(itemId, { type: 'text', text: 'Ready', iconSize: { width: 24, height: 24 } });
+// @ts-expect-error selecting an image tip requires a URL
+void artis.operations.updateLoadingGizmo(itemId, { type: 'image', iconSize: { width: 32, height: 20 } });
+const textureTip = { type: 'texture', texture: {} as Effects.Texture } as const;
+
+// @ts-expect-error only text and image tips are accepted
+void artis.operations.openLoadingGizmo(itemId, textureTip);
+// @ts-expect-error updates cannot supply a runtime texture
+void artis.operations.updateLoadingGizmo(itemId, textureTip);
+// @ts-expect-error imageType must be a supported format
+void artis.operations.updateLoadingGizmo(itemId, { type: 'image', url: '/spinner', imageType: 'video' });
+const preferences = new UserPreferencesManager({ ruler: { enabled: false, linesVisible: false } });
+
+artis.preferences.setPreferences(preferences.getPreferences());
+const registeredCount: number = artis.operations.registerCardTypes([{ type: 'review', label: 'Review', iconUrl: '' }]);
+const cardConfig: CardTypeConfig | undefined = artis.htmlCard.registry.get('review');
+
+artis.operations.unregisterCardType('review');
+void [registeredCount, cardConfig];
+const runResult: Promise<void> = artis.run({ items: [] });
+const recreatedArtis: Promise<Artis> = artis.recreate();
+const viewportRange: ViewportRange = { minScale: 0.05, maxScale: 10 };
+const mask: Partial<MaskConfig> = {};
+
+artis.operations.setViewportRange(viewportRange);
+artis.operations.resetViewportRange();
+artis.operations.setMaskGizmoConfig(mask);
+artis.preferences.setRuler({ linesVisible: true });
+artis.preferences.setPreferences({ ruler: { enabled: true, linesVisible: false } });
+const offRuler = artis.preferences.on('rulerChange', ruler => {
+ const enabled: boolean = ruler.enabled;
+
+ void enabled;
+});
+const savedRuler: boolean = artis.preferences.getPreferences().ruler.linesVisible;
+
+offRuler();
+const guidesVisible: boolean = artis.gizmoManager.configs.get(rulerConfig).linesVisible;
+
+void [guidesVisible, savedRuler];
+
+const sceneArtis = new SceneArtis(container);
+
+declare const sceneInput: SceneArtisRunInput;
+const recreatedSceneArtis: Promise<SceneArtis> = sceneArtis.recreate();
+
+declare const steps: readonly AtomicCommandStep[];
+const plan: AtomicCommandPlanResult = artis.command.executePlan(steps);
+const commandIds: AtomicPlanCommandId[] = artis.command.getAtomicPlanCommands();
+const session = artis.command.execute('state.itemCreateSession', { createType: ItemCreateType.FRAME });
+const sessionResult: CommandRegistry['state.itemCreateSession']['result']['result'] = session.result;
+
+declare const cropInput: SpriteCutEncoderInput;
+const crop = encodeSpriteCut(cropInput);
+const moveInInput: FrameMoveInCommandInput = { itemIds: ['item-1'], frameId: 'frame-1' };
+const moveInId: 'frame.moveIn' = artis.command.execute('frame.moveIn', moveInInput).commandId;
+const layoutInput: FrameAutoLayoutCommandInput = { frameId: 'frame-1' };
+const layoutId: 'frame.autoLayout' = artis.command.execute('frame.autoLayout', layoutInput).commandId;
+
+const command = new CommandService(new HistoryManager());
+
+// @ts-expect-error the registered ID determines the input type
+command.execute('selection.set', { newSelectedIds: 42 });
+const createInput: ItemCreateCommandInput = { schemas: deepClone(artis.element.getSchemas()) };
+const created: ItemCreateCommand = artis.command.execute('item.create', createInput);
+const failures: { id: string; error: Error }[] = created.resourceFailures;
+const executedCommand: Command = {
+  id: 'move-1', commandId: 'vendor.move', execute() {}, undo() {}, redo() {},
+};
+const completionKind: CommandCompletionKind = executedCommand.completionKind ?? 'write';
+const syncSource: CommandSyncSource = executedCommand.syncSource ?? 'player';
+
+// @ts-expect-error a completion kind is not a scene synchronization source
+command.record({ ...executedCommand, syncSource: 'interaction' });
+void [completionKind, syncSource];
+command.record(executedCommand);
+command.dispose();
+
+const playerId = artis.item.toVfxItemId(artis.item.toElementId('item-1'));
+const layers = artis.item.findPlayerItemById(playerId)?.getDescendants() ?? [];
+const childIds: string[] = layers.flatMap(layer => layer.children.map(child => child.getInstanceId()));
+
+void [created, failures, childIds];
+void [plan, commandIds, sessionResult, crop, moveInId, layoutId];
+void [runResult, recreatedArtis, viewportRange, sceneInput, recreatedSceneArtis];
+// @ts-expect-error removed no-op field must not be accepted
+void artis.run({ viewParams: [] });
+// @ts-expect-error misspelled input must not be accepted
+void artis.run({ itemz: [] });

@@ -1,0 +1,8 @@
+.project-glyph { display: inline-grid; place-items: center; flex: 0 0 auto; color: var(--project-tone-ink); background: var(--project-tone-fill); }
+.project-glyph--sm { width: 22px; height: 22px; border-radius: 6px; }
+.project-glyph--lg { width: 100%; height: 100%; border-radius: 0; background: var(--project-tone-fill); }
+.project-tone-0 { --project-tone-ink: var(--primary-strong); --project-tone-fill: linear-gradient(135deg, var(--primary-soft), color-mix(in srgb, var(--primary) 26%, var(--bg))); }
+.project-tone-1 { --project-tone-ink: var(--success); --project-tone-fill: linear-gradient(135deg, var(--success-soft), color-mix(in srgb, var(--success) 22%, var(--bg))); }
+.project-tone-2 { --project-tone-ink: var(--warning); --project-tone-fill: linear-gradient(135deg, var(--warning-soft), color-mix(in srgb, var(--warning) 18%, var(--bg))); }
+.project-tone-3 { --project-tone-ink: var(--danger); --project-tone-fill: linear-gradient(135deg, var(--danger-soft), color-mix(in srgb, var(--danger) 14%, var(--bg))); }
+.project-tone-4 { --project-tone-ink: var(--text-muted); --project-tone-fill: linear-gradient(135deg, var(--subtle), color-mix(in srgb, var(--text-muted) 16%, var(--bg))); }

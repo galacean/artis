@@ -1,0 +1,41 @@
+.ui-design-composer { position: relative; display: flex; align-items: center; min-width: 0; padding: 0; }
+.ui-design-controls { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ui-design-controls > .ui-toolbar-select-wrap { min-width: 0; flex: 0 0 auto; }
+.ui-design-controls > .toolbar-icon-menu { flex: 0 0 auto; }
+.ui-design-controls > .ui-toolbar-select-wrap:last-of-type { flex: 1 1 auto; }
+.ui-design-controls .ui-design-output-select { width: 32px; min-width: 32px; max-width: 32px; }
+.ui-design-controls .ui-design-device-select { width: 32px; min-width: 32px; max-width: 32px; }
+.ui-design-controls .ui-design-system-select { width: 100%; min-width: 0; max-width: none; }
+.ui-design-controls .ui-toolbar-select-label { font-family: inherit; font-size: 11px; }
+.ui-design-feedback { margin: 6px 2px 0; color: var(--text-soft); font-size: 11px; }
+.ui-design-feedback[role='alert'] { color: var(--danger-text); }
+.ui-design-system-picker { position: fixed; z-index: 40; display: grid; gap: 8px; max-width: calc(100vw - 24px); padding: 12px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); box-shadow: var(--shadow-lg); }
+.ui-design-system-picker-body { display: grid; grid-template-columns: minmax(80px, 160px) minmax(0, 1fr); min-height: 0; gap: 10px; }
+.ui-design-system-picker-head, .ui-design-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ui-design-system-picker-head button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 5px; background: transparent; color: var(--text-soft); cursor: pointer; }
+.ui-design-system-list { display: grid; align-content: start; gap: 2px; max-height: 280px; overflow: auto; }
+.ui-design-system-list > button { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 30px; padding: 4px 8px; border: 0; border-radius: 5px; background: transparent; color: var(--text-muted); font: inherit; font-size: 11px; text-align: start; cursor: pointer; }
+.ui-design-system-list > button:hover, .ui-design-system-list > button[aria-selected='true'] { background: var(--primary-soft); color: var(--primary-strong); }
+.ui-design-system-list > button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-design-system-group-label { padding: 7px 8px 3px; color: var(--text-soft); font-size: 10px; font-weight: 600; }
+.ui-design-system-list small, .ui-design-system-preview > small { overflow: hidden; color: var(--text-soft); text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+.ui-design-system-list > p, .ui-design-system-picker > p { margin: 3px; color: var(--text-soft); font-size: 12px; }
+.ui-design-system-picker-preview { min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.ui-design-system-empty-preview { display: grid; align-content: center; height: 100%; gap: 6px; color: var(--text-muted); }
+.ui-design-system-empty-preview p { margin: 0; font-size: 11px; }
+.ui-design-system-preview { display: grid; gap: 6px; min-height: 0; padding-top: 8px; }
+.ui-design-system-sample { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px; padding: 8px; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius: 5px; }
+.ui-design-system-sample strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.ui-design-system-sample p { grid-column: 1 / -1; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.ui-design-system-sample > span { width: 20px; height: 20px; border: 1px solid color-mix(in srgb, currentColor 16%, transparent); border-radius: 4px; }
+.ui-design-swatches { display: flex; gap: 4px; }
+.ui-design-swatches i { width: 17px; height: 17px; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); border-radius: 50%; }
+
+@media (max-width: 520px) {
+  .ui-design-composer { padding-inline: 6px; }
+  .ui-design-controls { gap: 1px; }
+  .ui-design-controls .ui-design-output-select { width: 72px; min-width: 72px; max-width: 72px; }
+  .ui-design-system-picker { left: 0; width: min(640px, calc(100vw - 24px)); }
+  .ui-design-system-picker-body { grid-template-columns: minmax(0, 1fr); }
+  .ui-design-system-list { max-height: 180px; }
+}

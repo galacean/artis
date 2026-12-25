@@ -1,0 +1,10 @@
+.project-files-dialog { width: min(560px, calc(100vw - 24px)); }
+.project-files-dialog .modal-body { overflow: auto; }
+.project-files-dialog p { color: var(--text-muted); font-size: 12px; }
+.project-files-list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.project-files-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); }
+.project-files-list li > div { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.project-files-list bdi { overflow-wrap: anywhere; font-size: 13px; }
+.project-files-list small, .project-files-list [role='status'] { font-size: 12px; color: var(--text-muted); }
+.project-files-list p { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; }
+.project-files-dialog [role='alert'] { color: var(--danger); }

@@ -1,0 +1,106 @@
+{
+  "name": "@galacean/artis-plugins",
+  "version": "1.0.0",
+  "description": "Optional Artis business plugins for application hosts.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "README-zh_CN.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
+    },
+    "./ui-design/web": {
+      "types": "./dist/ui-design/web.d.ts",
+      "import": "./dist/ui-design/web.js"
+    },
+    "./ui-design/components": {
+      "types": "./dist/ui-design/components.d.ts",
+      "import": "./dist/ui-design/components.js"
+    },
+    "./ui-design/protocol": {
+      "types": "./dist/ui-design/protocol.d.ts",
+      "import": "./dist/ui-design/protocol.js"
+    }
+  },
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "test": "vitest run",
+    "skills:generate": "tsx scripts/generate-skill-references.ts",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "valibot": "catalog:",
+    "ajv": "catalog:",
+    "@galacean/artis-app-protocol": "workspace:*",
+    "@galacean/artis-app-server": "workspace:*",
+    "@galacean/artis-agent-sdk": "workspace:*",
+    "@galacean/design-system": "workspace:*",
+    "express": "catalog:",
+    "@valibot/to-json-schema": "catalog:",
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "vitest": "catalog:",
+    "jsdom": "catalog:",
+    "@types/node": "catalog:",
+    "@types/express": "catalog:",
+    "tsx": "catalog:",
+    "@galacean/artis": "workspace:*",
+    "@galacean/design-system-ui": "workspace:*",
+    "@galacean/artis-app-client": "workspace:*",
+    "jszip": "catalog:",
+    "react": "catalog:",
+    "@types/react": "catalog:",
+    "pptxgenjs": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/galacean/artis.git",
+    "directory": "packages/plugins"
+  },
+  "peerDependencies": {
+    "@galacean/artis": "workspace:*",
+    "@galacean/design-system-ui": "workspace:*",
+    "@galacean/artis-app-client": "workspace:*",
+    "jszip": "^3.10.2",
+    "react": "catalog:",
+    "pptxgenjs": "^4.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@galacean/artis": {
+      "optional": true
+    },
+    "@galacean/design-system-ui": {
+      "optional": true
+    },
+    "@galacean/artis-app-client": {
+      "optional": true
+    },
+    "jszip": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "pptxgenjs": {
+      "optional": true
+    }
+  }
+}

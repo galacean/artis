@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin:artis-standard",
+  "name": "Artis Standard",
+  "description": "A balanced, accessible foundation for clear product interfaces.",
+  "tags": ["neutral", "accessible", "product"],
+  "supportedDevices": ["desktop", "mobile"],
+  "revision": 1,
+  "files": ["DESIGN.md"],
+  "source": "Artis product design system",
+  "attribution": "Original token set for Artis Agent Studio."
+}

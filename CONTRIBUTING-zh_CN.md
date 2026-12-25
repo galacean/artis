@@ -1,0 +1,25 @@
+# 参与贡献
+
+[English](./CONTRIBUTING.md) | 简体中文
+
+感谢你参与 Artis。涉及较大改动或行为变化时，请先在 Issue 中讨论方案。
+
+## 准备环境
+
+安装 Node.js 24 或更高版本和 pnpm 10 或更高版本。在仓库根目录运行以下命令。
+
+```bash
+pnpm install --frozen-lockfile
+```
+
+## 修改与验证
+
+- 每次改动聚焦一个目标。行为变化需有测试覆盖。
+- 修改公开 API、命令、环境要求或发布行为时，同步更新包 README 和站点文档。双语页面请同时维护两个版本，检查各自的链接。
+- 提交媒体、字体、图标等素材前，确认来源和公开使用权限。未经明确授权，请勿提交内部资料。
+- 提交信息遵循 Conventional Commits，仓库使用 commitlint 检查格式。
+- 发起 Pull Request 前运行 `pnpm ci:verify`。按[改动范围](./docs/developing-zh_CN.md#校验)选择局部测试和 CI 单独执行的检查。
+
+## Pull Request
+
+说明用户能观察到的变化、兼容性或发布影响，以及已执行的验证。仅在文档流程明确要求时提交生成物。

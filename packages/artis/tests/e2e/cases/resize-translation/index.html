@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artis 容器 Resize 坐标验证</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">@galacean/artis · ViewService + InteractionService</p>
+          <h1>容器右下角 Resize 坐标验证</h1>
+        </div>
+        <output id="status" data-state="ready" aria-live="polite">READY · 等待 Resize</output>
+      </header>
+
+      <section class="summary" aria-label="测试条件">
+        <span>固定点 <strong>左上角</strong></span>
+        <span>交互点 <strong>右下角</strong></span>
+        <span>原始 Pixel <strong>[180, 140]</strong></span>
+        <span>Zoom <strong>2</strong></span>
+        <span>初始 Translation <strong>[40, -25]</strong></span>
+      </section>
+
+      <section class="workbench" aria-labelledby="stage-heading">
+        <div class="stage-column">
+          <div class="section-heading">
+            <div>
+              <h2 id="stage-heading">运行时容器</h2>
+              <p>绿色是 Player 当前投影，蓝色圆环是 Store 写回后重放投影。</p>
+            </div>
+            <button id="reset" type="button">恢复初始尺寸</button>
+          </div>
+
+          <div id="stage-scroll" class="stage-scroll">
+            <div id="stage" class="stage" data-result="ready">
+              <span class="origin-label">左上角固定</span>
+              <output id="stage-size" class="stage-size">-</output>
+              <div id="drift-line" class="drift-line" hidden></div>
+              <div id="replay-marker" class="marker replay-marker">
+                <i></i><span>Store 重放</span>
+              </div>
+              <div id="player-marker" class="marker player-marker">
+                <i></i><span>Player 当前</span>
+              </div>
+              <button
+                id="resize-handle"
+                class="resize-handle"
+                type="button"
+                aria-label="从右下角调整容器尺寸"
+                title="拖动调整容器尺寸"
+              >↘</button>
+            </div>
+          </div>
+        </div>
+
+        <aside id="metrics" class="metrics" aria-labelledby="metrics-heading">
+          <h2 id="metrics-heading">实时运算结果</h2>
+          <dl>
+            <div><dt>初始容器</dt><dd id="initial-size">-</dd></div>
+            <div><dt>当前容器</dt><dd id="current-size">-</dd></div>
+            <div><dt>尺寸变化</dt><dd id="size-delta">-</dd></div>
+            <div><dt>resizeTranslation</dt><dd id="resize-translation">-</dd></div>
+            <div><dt>逻辑 Translation</dt><dd id="logical-translation">-</dd></div>
+            <div><dt>contentRatio</dt><dd id="content-ratio">-</dd></div>
+            <div><dt>初始 View</dt><dd id="initial-view">-</dd></div>
+            <div><dt>Player 当前 View</dt><dd id="player-view">-</dd></div>
+            <div class="result-row"><dt>写回 Pixel</dt><dd id="synced-pixel">-</dd></div>
+            <div class="result-row"><dt>Pixel 误差</dt><dd id="pixel-error">-</dd></div>
+            <div><dt>Store 重放 View</dt><dd id="replay-view">-</dd></div>
+            <div class="result-row"><dt>屏幕位置误差</dt><dd id="screen-error">-</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="trace" aria-labelledby="trace-heading">
+        <h2 id="trace-heading">验证链路</h2>
+        <div class="flow">
+          <span>原始 Pixel</span><b>→</b><span>世界坐标</span><b>→</b><span>projectPoint</span><b>→</b><span>逆转换写回</span><b>→</b><span>Store 重放</span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
