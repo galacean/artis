@@ -11,6 +11,7 @@ describe('site runtime configuration', () => {
   });
 
   afterEach(() => {
+    vi.doUnmock('../docs.config.json');
     vi.unstubAllEnvs();
     vi.resetModules();
   });
@@ -52,7 +53,7 @@ describe('site runtime configuration', () => {
     const { default: environmentConfig } = await import('../site.config');
 
     expect(environmentConfig.baseURL).toBe(baseURL);
-    expect(environmentConfig.dataBaseURL).toBe(development ? baseURL : docsConfig.dataBaseUrls.production);
+    expect(environmentConfig.dataBaseURL).toBe(baseURL);
     expect(environmentConfig.manual).toBe(true);
     expect(environmentConfig.brandMarkURLs).toEqual({
       light: `${baseURL}artis-logo.svg`,
@@ -72,12 +73,21 @@ describe('site runtime configuration', () => {
     expect(environmentConfig).not.toHaveProperty('siteOrigin');
   });
 
-  it('uses the production documentation CDN when the override is blank', async () => {
+  it.each([
+    { production: '', override: '  ', expected: '/artis/' },
+    { production: '  ', override: undefined, expected: '/artis/' },
+    { production: ' https://cdn.example/docs/ ', override: '  ', expected: 'https://cdn.example/docs/' },
+    { production: 'https://cdn.example/docs/', override: ' /preview/ ', expected: '/preview/' },
+  ])('resolves production data from "$production" with override "$override"', async ({ production, override, expected }) => {
+    vi.doMock('../docs.config.json', () => ({
+      default: { ...docsConfig, dataBaseUrls: { production } },
+    }));
     vi.stubEnv('DEV', false);
-    vi.stubEnv('VITE_SITE_DATA_BASE_URL', '  ');
+    vi.stubEnv('BASE_URL', '/artis/');
+    vi.stubEnv('VITE_SITE_DATA_BASE_URL', override);
     const { default: config } = await import('../site.config');
 
-    expect(config.dataBaseURL).toBe('https://mmtcdp.stable.alipay.net/rms/uri/file/as/7744c184/');
+    expect(config.dataBaseURL).toBe(expected);
   });
 
   it('serves Pages data and the App below the configured project path', async () => {
