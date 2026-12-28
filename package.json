@@ -40,11 +40,9 @@
     "prepare": "husky install",
     "preinstall": "only-allow pnpm",
     "postinstall": "make sync-skills",
-    "publish:list": "node scripts/release-packages.mjs --list",
-    "publish": "node scripts/release-packages.mjs --publish",
-    "publish:alpha": "node scripts/release-packages.mjs --publish --tag alpha --no-git-checks",
-    "publish:beta": "node scripts/release-packages.mjs --publish --tag beta --no-git-checks",
-    "publish:dry-run": "node scripts/release-packages.mjs --dry-run --no-git-checks"
+    "publish:list": "node scripts/npm-release.mjs list",
+    "publish:dry-run": "node scripts/npm-release.mjs preview",
+    "publish": "node scripts/npm-release.mjs publish"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",

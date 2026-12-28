@@ -14,7 +14,7 @@ Run these commands from the repository root. If you want to create a project, st
 | Serve HTML packages | [HTTP document preview](document-viewers.md#http-previews) |
 | Build a reader or viewer plugin | [Viewer extensions](document-viewers.md) |
 | Develop business plugins, Skills or slides | [Plugin development](../packages/plugins/README.md) |
-| Choose versions, preview a release or publish packages | [npm release guide](publish-guide.md) |
+| Update package versions | [Package versions](#package-versions) |
 | Publish the website and App | [GitHub Pages](../site/README.md#github-pages) |
 | Select and run regression checks | [App Service tests](app-service-integration.md) |
 
@@ -165,6 +165,18 @@ Artifact tests open the media exporter’s ESM and CJS entries in Chromium and c
 pnpm build
 pnpm test:artifacts
 ```
+
+## Package versions
+
+Run `make version` to update the affected [public packages](../scripts/release-packages.mjs) and include the manifest changes in your PR. Packaging replaces `workspace:*` with exact versions. Bump Connect when it needs a new App Server version or includes changes to the bundled daemon. Selecting an npm tag does not change a package version.
+
+After merging, maintainers use [Publish npm packages](../.github/workflows/npm-publish.yml) in GitHub Actions. Choose `Dry Run` to inspect packages or `Publish` on `main` to preview and approve the same archives.
+
+Locally, use `pnpm run publish:list` to list packages and `pnpm run publish:dry-run --tag beta` to preview them. Reports and archives go under `.artifacts/`. All three commands select all public packages by default. Narrow the scope with `--group cli` or repeated `--filter` options. Append `...` to a package name to include workspace runtime dependencies.
+
+The release builds pending packages and their build dependencies. It packs and verifies only selected versions missing from npm. For example, releasing Connect builds the bundled daemon without publishing it separately. The CLI installation and pairing checks run only when Connect is pending.
+
+Publish new packages locally first. For later versions, use the same command or configure trusted publishing for Actions. Sign in to npm with package permissions and run `pnpm run publish --tag beta --filter @galacean/artis` from a clean checkout matching `origin/main`. Review the plan and confirm in the terminal. The command uploads the verified archives and pushes each package’s Git tag to `origin` after its upload succeeds. Choose `alpha`, `beta` or `latest` explicitly.
 
 ## Documentation data
 

@@ -94,11 +94,11 @@ packages/document-renderers/      随应用提供的格式阅读器
 
 [ESLint 规则](../eslint.config.mjs)检查 `site/src`、`apps/*/src` 和 `packages/*/src` 中的服务地址。测试用例可以直接写本地地址和接口路径。共享包源码目录里的测试也要遵守依赖方向，不能导入 daemon。
 
-修改发布清单或包依赖时，另跑 `pnpm publish:list` 校验[发布范围](publish-guide-zh_CN.md#选择范围和版本)。改了配对或代理路径后，还要用[浏览器验收](app-service-integration-zh_CN.md#功能浏览器验收)确认请求确实到达目标服务。
+修改发布清单或包依赖时，运行 `node --test scripts/tests/release-packages.test.mjs` 校验发布范围。改了配对或代理路径后，还要用[浏览器验收](app-service-integration-zh_CN.md#功能浏览器验收)确认请求确实到达目标服务。
 
 ### 包的使用方式
 
-`artis-connect` 构建时把本机 daemon 编入 CLI。用户安装 CLI 后可以直接配对，开发者仍能在源码中独立调试 daemon。OpenSandbox 适配器随后端部署，本地进程管理工具随仓库使用。需要接入自定义后端时，从 [App Server 的公开入口](../packages/app-server/README-zh_CN.md#扩展入口)导入接口。发布范围见[发布指南](publish-guide-zh_CN.md)。
+`artis-connect` 构建时把本机 daemon 编入 CLI。用户安装 CLI 后可以直接配对，开发者仍能在源码中独立调试 daemon。OpenSandbox 适配器随后端部署，本地进程管理工具随仓库使用。需要接入自定义后端时，从 [App Server 的公开入口](../packages/app-server/README-zh_CN.md#扩展入口)导入接口。发布范围见[公开包清单](../scripts/release-packages.mjs)。
 
 ## 替换哪些能力
 

@@ -17,7 +17,12 @@ const env = { ...process.env, npm_config_ignore_scripts: 'true', npm_config_dry_
 
 /** @param {string} tempDir */
 function installTarball (tempDir) {
-  execFileSync(pnpm, ['pack', '--pack-destination', tempDir], { cwd: packageRoot, env, stdio: ['ignore', 'ignore', 'inherit'] })
+  const prepared = process.env.ARTIS_SDK_TARBALL
+  if (prepared) {
+    fs.copyFileSync(prepared, path.join(tempDir, path.basename(prepared)))
+  } else {
+    execFileSync(pnpm, ['pack', '--pack-destination', tempDir], { cwd: packageRoot, env, stdio: ['ignore', 'ignore', 'inherit'] })
+  }
   const archive = fs.readdirSync(tempDir).find(file => file.endsWith('.tgz'))
   assert(archive, 'pnpm pack did not create an archive.')
   const manifest = JSON.parse(execFileSync('tar', ['-xOf', archive, 'package/package.json'], {

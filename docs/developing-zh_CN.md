@@ -14,7 +14,7 @@
 | 接入网页预览 | [HTTP 文档预览](document-viewers-zh_CN.md#http-网页预览) |
 | 开发阅读器或 Viewer 插件 | [Viewer 扩展](document-viewers-zh_CN.md) |
 | 开发业务插件、工作区 Skill 或幻灯片 | [插件设计与验收](../packages/plugins/README-zh_CN.md) |
-| 选择版本、预演或发布 npm 包 | [npm 发包指南](publish-guide-zh_CN.md) |
+| 调整包版本 | [包版本管理](#包版本管理) |
 | 发布静态站点与 App | [GitHub Pages](../site/README-zh_CN.md#github-pages) |
 | 选择回归范围、执行验收 | [App Service 测试指南](app-service-integration-zh_CN.md) |
 
@@ -166,6 +166,18 @@ pnpm --filter @galacean/artis exec playwright install chromium
 pnpm build
 pnpm test:artifacts
 ```
+
+## 包版本管理
+
+用 `make version` 更新受影响的[公开包](../scripts/release-packages.mjs)，将版本改动随 PR 提交。打包时，`workspace:*` 会替换为精确版本。若 Connect 需要新版 App Server，或内置的 daemon 有变更，记得同时升级 Connect。选择 npm 标签不会修改版本号。
+
+合入后，维护者在 GitHub Actions 中运行 [Publish npm packages](../.github/workflows/npm-publish.yml)。选 `Dry Run` 可查看产物，选 `main` 上的 `Publish` 可在同一次运行中预演并审批发布。
+
+在本地用 `pnpm run publish:list` 查看清单，用 `pnpm run publish:dry-run --tag beta` 预演。报告和压缩包保存在 `.artifacts/`。三个命令默认选中所有公开包，可用 `--group cli` 或重复传入 `--filter` 缩小范围。在包名后加 `...` 可包含仓库内的运行依赖。
+
+发布流程会构建待发包及其构建依赖，只打包并验收选中且尚未发布的版本。例如，发布 Connect 时会构建内置的 daemon，但不会单独发布 daemon。只有待发清单包含 Connect 时才检查 CLI 安装和配对。
+
+新包用本地命令首发，后续版本可继续在本地发布，也可配置信任后用 Actions 发布。登录有权限的 npm 账号，在与 `origin/main` 一致的干净工作区运行 `pnpm run publish --tag beta --filter @galacean/artis`。核对清单并按终端提示确认，命令会上传本次验收的压缩包，每成功发布一个包就向 `origin` 推送对应的 Git 标签。可选渠道为 `alpha`、`beta` 和 `latest`。
 
 ## 文档数据
 
