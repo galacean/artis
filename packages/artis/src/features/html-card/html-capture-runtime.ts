@@ -63,6 +63,9 @@ export async function createHTMLCaptureReplica (
     zIndex: '-1',
   });
 
+  // Detached previews are static. Scripts in generated content must never
+  // execute with the origin of the editor when reconstructing a missing card.
+  iframe.setAttribute('sandbox', 'allow-same-origin');
   iframe.srcdoc = html;
   const loaded = waitForNextLoad(iframe);
 

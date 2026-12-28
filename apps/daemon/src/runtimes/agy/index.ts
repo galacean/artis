@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { CanvasCommandResult, CanvasSnapshot } from '@galacean/artis-agent-sdk/protocol';
-import { hostMCPURL, isResourceReference } from '@galacean/artis-app-protocol';
+import { PREVIEW_REFERENCE_PATTERN, hostMCPURL, isResourceReference } from '@galacean/artis-app-protocol';
 import type { AgentRuntimeAvailability } from '@galacean/artis-app-protocol';
 import { normalizeCanvasProposal, resolveRunToolScopes } from '@galacean/artis-app-server/tools';
 import type { MediaService, HostToolRegistry, ToolTokenStore } from '@galacean/artis-app-server/tools';
@@ -86,7 +86,8 @@ async function imageContent (input: AgentRuntimeStartInput, media: AgyRuntimeOpt
 
   for (const attachment of input.attachments ?? []) {
     if (!attachment.mimeType.startsWith('image/')) { continue; }
-    const image = isResourceReference(attachment.path) ? await media?.readProjectImage(input.projectId, attachment.path) : undefined;
+    const image = isResourceReference(attachment.path) ? await media?.readProjectImage(input.projectId, attachment.path)
+      : PREVIEW_REFERENCE_PATTERN.test(attachment.path) ? await media?.readProjectImage(input.projectId, attachment.path, input.runId) : undefined;
 
     if (!image || !image.mimeType.startsWith('image/') || image.bytes.length === 0 || image.bytes.length > 16 * 1024 * 1024) {
       throw agyError('AGY_INVALID_ATTACHMENT', 'Image attachment is unavailable in this project or exceeds 16 MiB.');

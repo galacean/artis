@@ -44,7 +44,7 @@ try {
   page.setDefaultTimeout(12000);
   page.on('pageerror', error => report.errors.push(error.message));
   await page.addInitScript(baseURL => { window.artisService = { baseURL, credentials: 'omit' }; }, server.url);
-  await page.goto(web);
+  await page.goto(web, { waitUntil: 'domcontentloaded' });
   await page.getByRole('textbox').first().fill('做三页中文幻灯片');
   await page.locator('.send-button').first().click();
   const deadline = Date.now() + 15000;
@@ -106,6 +106,23 @@ try {
   await deck.press('Home');
   await waitPage(1);
   report.checks.navigation = true;
+  await deck.getByText('→').click();
+  await waitPage(2);
+  await deck.getByRole('button', { name: /annotate|标注/i }).click({ timeout: 5000 });
+  const editor = page.locator('.annotation-editor');
+  await editor.locator('textarea').fill('Shorten this slide title');
+  assert.match(await editor.innerText(), /page 2/);
+  await page.screenshot({ path: path.join(output, 'annotation.png') });
+  await editor.locator('textarea').press('Enter');
+  await page.locator('.annotation-row').first().waitFor();
+  const saved = await page.evaluate(() => Object.keys(sessionStorage)
+    .filter(key => key.startsWith('artis.annotations.')).flatMap(key => JSON.parse(sessionStorage[key])));
+  assert.equal(saved[0].subject.metadata.page, 2);
+  assert.match(saved[0].subject.metadata.source, /\.svg$/);
+  assert.notEqual(saved[0].elementIds[0], saved[0].subject.id);
+  await page.locator('.annotation-row .icon-button').last().click();
+  await page.keyboard.press('Escape');
+  report.checks.requestAnnotation = true;
   await page.screenshot({ animations: 'disabled', path: path.join(output, 'canvas.png') });
   for (const format of ['PPTX', 'ZIP']) {
     const download = format === 'PPTX' ? pptxDownload : zipDownload;
@@ -136,7 +153,7 @@ try {
   await page.locator('a.document-attachment-download').first().waitFor();
   await toggle(true);
   await waitPage(1);
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await waitPage(1);
   report.checks.restore = true;
   assert.deepEqual(report.errors, []);

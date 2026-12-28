@@ -520,7 +520,7 @@ async function buildOpenAIMessages (
     const isLastUserMessage = index === input.transcript.length - 1 && message.role === 'user';
 
     if (isLastUserMessage && imageAttachments.length > 0 && mediaService) {
-      const imageParts = await buildImageContentParts(imageAttachments, input.projectId, mediaService);
+      const imageParts = await buildImageContentParts(imageAttachments, input.projectId, mediaService, input.runId);
 
       if (imageParts.length > 0) {
         messages.push({ role: message.role, content: [{ type: 'text', text: message.content }, ...imageParts] });
@@ -537,12 +537,13 @@ async function buildImageContentParts (
   imageAttachments: AssetAttachment[],
   projectId: string,
   mediaService: MediaService,
+  runId: string,
 ): Promise<OpenAIContentPart[]> {
   const parts: OpenAIContentPart[] = [];
 
   for (const attachment of imageAttachments) {
     try {
-      const image = await mediaService.readProjectImage(projectId, attachment.path);
+      const image = await mediaService.readProjectImage(projectId, attachment.path, runId);
 
       if (!image) {
         continue;

@@ -8,6 +8,7 @@
   "browser": "./dist/index.min.js",
   "files": [
     "README-zh_CN.md",
+    "capture",
     "dist"
   ],
   "exports": {
@@ -15,6 +16,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
+    },
+    "./capture": {
+      "types": "./capture/assets.d.mts",
+      "node": "./capture/assets.mjs"
     }
   },
   "scripts": {

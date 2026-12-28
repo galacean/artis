@@ -7,6 +7,7 @@ import { withCardHTMLViewportStyle } from './html-viewport-style';
 import type { CardHTMLDOMRenderer, CardHTMLRenderCleanup, CardHTMLContentCleanup, CardHTMLDocumentContent } from '../../core';
 import { createCardHTMLRuntimeId, withCardHTMLRuntimeContext } from './runtime-context';
 import { withCardHTMLAnchorNavigationGuard } from './anchor-navigation-runtime';
+import { mountCaptureBridge } from './iframe-capture';
 
 /**
  * @internal
@@ -47,23 +48,28 @@ export function renderDocumentContent (
 
   // 3. Assemble the entry documents by assembling them in the order of runtime context, navigation guards, and automatic height, then resolve the virtual file dependencies.
   const entryHtml = files.get(entry) ?? '';
-
-  iframe.srcdoc = withCardHTMLAutoHeightBridge(
+  const source = withCardHTMLViewportStyle(transformHTMLDocument(entry, entryHtml, createFileUrl));
+  const sandbox = iframe.getAttribute('sandbox')?.split(/\s+/);
+  const scriptsDisabled = sandbox !== undefined && !sandbox.includes('allow-scripts');
+  const html = scriptsDisabled ? source : withCardHTMLAutoHeightBridge(
     withCardHTMLAnchorNavigationGuard(
-      withCardHTMLRuntimeContext(
-        withCardHTMLViewportStyle(transformHTMLDocument(entry, entryHtml, createFileUrl)),
-        streamRuntimeId,
-      ),
+      withCardHTMLRuntimeContext(source, streamRuntimeId),
       content.allowAnchorNavigation,
     ),
     options?.autoHeightId,
   );
+  const cleanupCapture = sandbox && !scriptsDisabled && !sandbox.includes('allow-same-origin')
+    ? mountCaptureBridge(iframe, html)
+    : undefined;
+
+  if (!cleanupCapture) { iframe.srcdoc = html; }
   // 4. Wait for the document to be ready before mounting; unmount by unbinding the iframe before removing the Window listener.
   overlay.appendChild(iframe);
 
   return () => {
     messageCleanup();
     autoHeightMessageCleanup();
+    cleanupCapture?.();
     iframe.remove();
   };
 }

@@ -30,6 +30,18 @@ Dans Agent Studio, sélectionnez un élément de canevas et utilisez l'action d'
 
 Une référence d'élément identifie ce dont vous parlez ; elle n'accorde pas la permission de le modifier. Les pièces jointes fournissent du matériel extérieur au canevas actuel. N'incluez que les fichiers pertinents et vérifiez les puces de référence avant l'envoi.
 
+Si des objets se déplacent ou permutent dans une zone annotée, vérifiez la sélection avant l’envoi. L’aperçu reste lié au message et ne figure pas dans les fichiers du projet.
+
+## Indiquer les retouches sur le canevas
+
+Choisissez **Annoter** à gauche. Cliquez pour placer un repère ou faites glisser le pointeur pour tracer un rectangle. Décrivez le changement et appuyez sur Entrée pour ajouter la note à la conversation. Par exemple, indiquez « Balade à vélo au bord du lac » sur le titre et « Fond orange » sur le bouton. Ajoutez « Conserver la date et le lieu » et envoyez les deux notes ensemble.
+
+Sélectionnez un numéro ou une note au-dessus du champ de saisie pour la modifier ou la déplacer. Vous pouvez aussi la supprimer à cet endroit. Après un changement d’outil, choisissez **Reprendre la note**. Échap annule la saisie et une seconde pression ferme l’outil. Les brouillons restent associés à la conversation dans l’onglet actif, même si l’envoi échoue. Si vous rechargez la page avant confirmation, Artis vérifie la tâche initiale avant tout nouvel envoi pour éviter les doublons. Sélectionnez à nouveau les pièces jointes. Un message accepte 12 notes au maximum. L’aperçu numéroté compte pour une pièce jointe. Les repères sont exclus de l’export du canevas.
+
+Artis capture la vue au moment du marquage. Si vous faites défiler la page entre le titre et le bouton, les deux vues figurent séparément dans la même image numérotée. Précisez le nom du contrôle ou le texte initial. Si la vue change après rechargement, retrouvez la position initiale ou déplacez la note. Artis vous prévient si seul un schéma de position est disponible. L’historique conserve les notes et l’image.
+
+Sur une page UI Design publiée, sélectionnez un titre ou un bouton pour essayer la couleur, la taille, le gras et l’alignement du texte. Maintenez **Voir l’original** pour comparer. Ajouter la note rétablit la page et transmet à l’agent les valeurs initiales et proposées. Pour les diapositives, **Annoter** à côté des commandes de navigation joint le numéro de page et le chemin du fichier.
+
 ## Une conversation n'est pas une modification du canevas
 
 Un agent peut répondre à des questions, discuter d'une approche ou proposer des opérations. Une réponse ordinaire ne modifie pas le canevas. Les propositions validées s'exécutent automatiquement ou attendent une confirmation selon la politique de l'hôte. Agent Studio exécute automatiquement les propositions valides qui ne nécessitent aucune confirmation.

@@ -30,6 +30,18 @@ En Agent Studio, selecciona un elemento del lienzo y usa la opción para añadir
 
 Una referencia identifica el objeto del que se está hablando; no autoriza a Agent a modificarlo. Los adjuntos aportan material de referencia externo al lienzo. Incluye solo los archivos necesarios y revisa las etiquetas de referencia antes de enviar.
 
+Si los objetos de una zona marcada se mueven o intercambian posiciones, revisa la selección antes de enviar. La vista previa se guarda con el mensaje y no se agrega a los archivos del proyecto.
+
+## Indica dónde hacer los cambios
+
+Selecciona **Anotar** a la izquierda. Haz clic para colocar un marcador o arrastra para trazar un rectángulo. Escribe el cambio y pulsa Enter para añadirlo al chat. Por ejemplo, marca el título con «Paseo en bici junto al lago» y el botón con «Fondo naranja». Añade «Conserva la fecha y el lugar» y envía las dos notas juntas.
+
+Selecciona un número o una nota sobre el campo de texto para editarla o moverla. También puedes eliminarla allí. Si cambias de herramienta, pulsa **Seguir editando la nota**. Esc cancela la edición y una segunda pulsación cierra la herramienta. Los borradores se conservan por conversación en la pestaña actual, incluso si falla el envío. Si recargas antes de recibir la confirmación, al reintentar se comprueba la tarea original para evitar duplicados. Vuelve a elegir los archivos adjuntos. Cada mensaje admite hasta 12 notas. La imagen numerada cuenta como un adjunto. Las marcas no aparecen al exportar el lienzo.
+
+Artis captura la parte visible de la página al marcarla. Si te desplazas entre el título y el botón, ambas vistas aparecen por separado en una misma imagen numerada. Incluye el nombre del control o el texto original. Si la vista cambia tras recargar, recupera la vista anterior o mueve la nota. Artis avisa si solo puede mostrar un esquema de la ubicación. La imagen y las notas quedan en el historial.
+
+En una página publicada de UI Design, selecciona un título o botón para probar el color del texto, tamaño, negrita y alineación. Mantén pulsado **Ver original** para comparar. Al añadir la nota al chat, la página recupera su aspecto y el agente recibe los valores anteriores y propuestos. En las diapositivas, **Anotar** junto a los controles de navegación incluye el número de página y la ruta del archivo.
+
 ## Conversar no equivale a modificar el lienzo
 
 Agent puede responder preguntas, debatir soluciones o presentar propuestas para el lienzo. Una respuesta ordinaria no cambia el lienzo automáticamente; tras la validación del producto, cada propuesta se ejecuta automáticamente o espera confirmación según la política del anfitrión. En Agent Studio, las propuestas válidas que no requieren confirmación se ejecutan automáticamente.

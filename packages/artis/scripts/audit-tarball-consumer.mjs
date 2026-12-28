@@ -24,7 +24,7 @@ function installTarball (tempDir) {
     cwd: tempDir, encoding: 'utf8',
   }))
   assert.equal(manifest.name, '@galacean/artis')
-  assert.deepEqual(Object.keys(manifest.exports ?? {}), ['.'])
+  assert.deepEqual(Object.keys(manifest.exports ?? {}), ['.', './capture'])
   for (const [name, version] of Object.entries({ ...manifest.dependencies, ...manifest.peerDependencies })) {
     assert.doesNotMatch(version, /^(?:catalog|link|file|workspace):/, `${name} must resolve outside the workspace.`)
   }
@@ -43,7 +43,13 @@ function installTarball (tempDir) {
   } catch (error) {
     throw new Error('Failed to install packed @galacean/artis tarball into isolated consumer dir (requires populated pnpm store or registry access).', { cause: error })
   }
-  return fs.realpathSync(path.join(tempDir, 'node_modules', manifest.name))
+  const packageDir = fs.realpathSync(path.join(tempDir, 'node_modules', manifest.name))
+  const capture = manifest.exports['./capture']
+  for (const file of [capture.types, capture.node, 'capture/bridge.js']) {
+    assert.ok(fs.existsSync(path.join(packageDir, file)), 'Missing capture asset ' + file)
+  }
+  assert.ok(fs.readdirSync(path.join(packageDir, 'dist/capture')).some(file => file.endsWith('.mjs')))
+  return packageDir
 }
 
 /**

@@ -21,6 +21,7 @@ type MessageRow = {
   ended_at: number | null;
   attachments_json: string | null;
   canvas_element_ids_json: string | null;
+  annotations_json: string | null;
 }
 
 const iso = (value: number): string => new Date(value).toISOString();
@@ -85,6 +86,7 @@ function record (row: MessageRow): ChatMessageRecord & { runId?: string } {
     ...(startedAt === undefined ? {} : { startedAt }),
     ...(endedAt === undefined ? {} : { endedAt }),
     ...(attachments === undefined ? {} : { attachments }),
+    ...(row.annotations_json ? { annotations: JSON.parse(row.annotations_json) as ChatMessageRecord['annotations'] } : {}),
     ...(canvasElementIds === undefined ? {} : { canvasElementIds }),
   };
 }
@@ -107,7 +109,7 @@ export class MessageStore {
     return Boolean(this.database.db.prepare('SELECT 1 FROM conversations WHERE id = ? AND project_id = ?').get(conversationId, projectId));
   }
 
-  createTurn (input: { projectId: string; conversationId: string; clientRequestId: string; message: string; omitUserMessage?: boolean; attachments?: AssetAttachment[]; runId: string; runtimeId: string; providerProfileId?: string; canvasElementIds?: string[] }): { assistantMessageId: string; created: boolean } | undefined {
+  createTurn (input: { projectId: string; conversationId: string; clientRequestId: string; message: string; omitUserMessage?: boolean; attachments?: AssetAttachment[]; runId: string; runtimeId: string; providerProfileId?: string; canvasElementIds?: string[]; annotations?: ChatMessageRecord['annotations']; annotationPreview?: Buffer }): { assistantMessageId: string; created: boolean } | undefined {
     const db = this.database.db;
     const transaction = db.transaction(() => {
       const conversation = db.prepare('SELECT title_source FROM conversations WHERE id = ? AND project_id = ?').get(input.conversationId, input.projectId) as { title_source: string } | undefined;
@@ -126,15 +128,18 @@ export class MessageStore {
       const assistantId = `message-${randomUUID()}`;
 
       if (!input.omitUserMessage) {
-        db.prepare(`INSERT INTO messages (id, conversation_id, role, content, attachments_json, canvas_element_ids_json, client_request_id, position, created_at, updated_at, ended_at)
-           VALUES (?, ?, 'user', ?, ?, ?, ?, ?, ?, ?, ?)`)
-          .run(userId, input.conversationId, input.message, input.attachments ? JSON.stringify(input.attachments) : null, input.canvasElementIds ? JSON.stringify(input.canvasElementIds) : null, input.clientRequestId, position, now, now, now);
+        db.prepare(`INSERT INTO messages (id, conversation_id, role, content, attachments_json, canvas_element_ids_json, annotations_json, client_request_id, position, created_at, updated_at, ended_at)
+           VALUES (?, ?, 'user', ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+          .run(userId, input.conversationId, input.message, input.attachments ? JSON.stringify(input.attachments) : null, input.canvasElementIds ? JSON.stringify(input.canvasElementIds) : null, input.annotations ? JSON.stringify({ ...input.annotations, hasPreview: !!input.annotationPreview }) : null, input.clientRequestId, position, now, now, now);
+        if (input.annotationPreview) {
+          db.prepare('INSERT INTO message_annotation_previews (message_id, png) VALUES (?, ?)').run(userId, input.annotationPreview);
+        }
       }
       db.prepare(`INSERT INTO messages (id, conversation_id, role, run_id, run_status, runtime_id, provider_profile_id, client_request_id, position, created_at, updated_at, started_at)
         VALUES (?, ?, 'assistant', ?, 'queued', ?, ?, ?, ?, ?, ?, ?)`)
         .run(assistantId, input.conversationId, input.runId, input.runtimeId, input.providerProfileId ?? null, input.clientRequestId, input.omitUserMessage ? position : position + 1, now, now, now);
       const title = conversation.title_source === 'default' && !input.omitUserMessage
-        ? truncateTitle(input.message.replace(/\s+/g, ' ').trim(), 40)
+        ? truncateTitle((input.message.trim() || input.annotations?.notes[0]?.text || '').replace(/\s+/g, ' ').trim(), 40)
         : '';
 
       if (title) {
@@ -149,6 +154,16 @@ export class MessageStore {
     });
 
     return transaction();
+  }
+
+  // Load image bytes only for a specific user turn, never in history or transcript queries.
+  annotationPreview(projectId: string, conversationId: string, clientRequestId: string): Buffer | undefined {
+    const row = this.database.db.prepare(`SELECT p.png FROM message_annotation_previews p
+      JOIN messages m ON m.id = p.message_id JOIN conversations c ON c.id = m.conversation_id
+      WHERE c.project_id = ? AND c.id = ? AND m.role = 'user' AND m.client_request_id = ?`)
+      .get(projectId, conversationId, clientRequestId) as { png: Buffer } | undefined;
+
+    return row?.png;
   }
 
   setRunStatus (runId: string, status: RunStatus): void {
@@ -260,6 +275,11 @@ export class MessageStore {
   transcript (projectId: string, conversationId: string): { role: 'user' | 'assistant'; content: string }[] {
     return (this.listMessages(projectId, conversationId) ?? [])
       .filter(message => message.role === 'user' || message.content.trim())
-      .map(message => ({ role: message.role, content: message.content }));
+      .map(message => ({
+        role: message.role,
+        content: message.annotations
+          ? [message.content, ...message.annotations.notes.map((note, i) => `#${i + 1} [${note.elementIds.join(', ')}] ${note.text}`)].join('\n')
+          : message.content,
+      }));
   }
 }

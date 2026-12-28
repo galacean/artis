@@ -486,6 +486,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.9
+      '@galacean/artis':
+        specifier: workspace:*
+        version: link:../artis
       tsx:
         specifier: 'catalog:'
         version: 4.23.15

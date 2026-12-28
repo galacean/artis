@@ -54,6 +54,11 @@ let browser
 
 try {
   browser = await chromium.launch({ headless: true })
+  await runPage(browser, baseUrl, 'card-capture', 'cases/card-capture/index.html', async page => {
+    await page.waitForFunction(() => document.body.dataset.status, undefined, { timeout: 30000 })
+    assert.equal(await page.getAttribute('body', 'data-status'), 'passed')
+  })
+
   await runPage(browser, baseUrl, 'loading-tips', 'cases/loading-tips/index.html', async page => {
     await page.waitForFunction(() => window.__LOADING_TIPS_RESULT__?.completed === true, undefined, { timeout: 60_000 })
     const result = await page.evaluate(() => window.__LOADING_TIPS_RESULT__)

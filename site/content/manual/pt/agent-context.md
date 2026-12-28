@@ -30,6 +30,18 @@ No Agent Studio, selecione um elemento na tela e use a opção de adicioná-lo �
 
 Uma referência indica “qual objeto está sendo discutido”, mas não autoriza o Agent a modificá-lo. Anexos fornecem referências externas à tela atual; procure anexar apenas arquivos relevantes e confira as etiquetas de referência na caixa de entrada antes de enviar.
 
+Se os objetos na área marcada se moverem ou trocarem de lugar, confira a seleção antes de enviar. A prévia fica com a mensagem e não entra nos arquivos do projeto.
+
+## Indique onde fazer alterações
+
+Escolha **Anotar** à esquerda. Clique para colocar um marcador ou arraste para desenhar um retângulo. Escreva a alteração e pressione Enter para adicionar a nota à conversa. Por exemplo, marque o título com “Pedalada à beira do lago” e o botão com “Fundo laranja”. Acrescente “Manter data e local” e envie as duas notas juntas.
+
+Selecione o número ou a nota acima da caixa de texto para editar ou reposicionar. Ali também é possível excluir notas. Após trocar de ferramenta, escolha **Continuar a nota**. Esc cancela a edição e um segundo toque fecha a ferramenta. Os rascunhos ficam na conversa da aba atual mesmo se o envio falhar. Se recarregar a página antes da confirmação, ao tentar de novo o Artis verifica a tarefa anterior para evitar duplicação. Selecione novamente os anexos comuns. Cada mensagem aceita até 12 notas. A imagem numerada ocupa uma vaga de anexo. A exportação da tela omite as marcações.
+
+O Artis captura a área visível no momento da marcação. Se você rolar a página entre o título e o botão, as duas vistas aparecem separadas na mesma imagem numerada. Inclua o nome do controle ou o texto original. Se a vista mudar ao recarregar, volte à posição inicial ou mova a nota. O Artis avisa quando só pode mostrar um esquema da posição. A imagem e as notas ficam no histórico.
+
+Em uma página publicada do UI Design, selecione um título ou botão para testar cor, tamanho, negrito e alinhamento do texto. Mantenha **Ver original** pressionado para comparar. Adicionar a nota restaura a página e envia ao agente os valores originais e propostos. Nos slides, **Anotar** ao lado dos controles de navegação inclui o número da página e o caminho do arquivo.
+
 ## Conversar não é modificar a tela
 
 O Agent pode responder a perguntas, discutir soluções ou apresentar propostas para a tela. Respostas comuns não alteram a tela automaticamente; propostas específicas são validadas pelo produto e executadas automaticamente ou submetidas à confirmação, conforme a política do anfitrião. No Agent Studio, propostas válidas que não exigem confirmação são executadas automaticamente.

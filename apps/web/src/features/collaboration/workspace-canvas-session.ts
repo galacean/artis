@@ -115,7 +115,9 @@ export class WorkspaceCanvasSession {
 
   async captureForProposal (): Promise<CanvasProposalCapture> {
     const items = this.options.getItems();
-    const snapshot = await this.options.getSnapshot(items);
+    // Persisted items omit parentId. Use the same live hierarchy as render
+    // checks so an unchanged group retains its snapshot ID after a proposal.
+    const snapshot = await this.options.getSnapshot();
     let base = this.proposalBase;
 
     if (!base) {

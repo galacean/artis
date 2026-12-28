@@ -4,6 +4,8 @@ import type { CardHTML, CardItem, CardTypeConfig, ItemSchema } from '@galacean/a
 import { createHtmlStreamLoadingShellDocument } from '@galacean/design-system-ui';
 import { streamDraft } from './stream.js';
 import type { DesignSystemRef, UIArtifactDocumentResponse, UIArtifactRef, UIArtifactSummary, UIDraftPreviewResponse } from '../protocol.js';
+import { annotationReceiver, designSurface } from './annotations.js';
+import type { AnnotationHost } from './annotations.js';
 
 /** The extension key for saving UI design metadata into the canvas element. */
 export const UI_DESIGN_EXTENSION_KEY = 'uiDesign';
@@ -53,6 +55,13 @@ const CSP = [
 ].join('; ');
 
 type MessageKey =
+  | 'canvas:canvasTextSizeSelect.fontSize'
+  | 'canvas:canvasRichText.color'
+  | 'canvas:canvasTextToolbar.bold'
+  | 'canvas:canvasSelectionToolbar.alignment'
+  | 'canvas:canvasSelectionToolbar.leftAligned'
+  | 'canvas:canvasSelectionToolbar.rightAligned'
+  | 'canvas:canvasTextToolbar.centerAlignment'
   | 'canvas:uiDesignCard.designSpecification'
   | 'canvas:uiDesignCard.designSpecificationIsMissingDesignMdAnd'
   | 'canvas:uiDesignCard.prototypeDraft'
@@ -307,10 +316,11 @@ export function createDesignCards({ t, getLocale, appPath, projectAssetURL }: {
   function createUIDesignCardTypes (
     projectId: string,
     documents: ReadonlyMap<string, UIDesignCardDocumentState>,
+    host: AnnotationHost,
   ): CardTypeConfig[] {
     return [
-      createCardType(UI_HTML_CARD_TYPE, t('canvas:uiDesignCard.uiPrototype'), 'html', projectId, documents),
-      createCardType(UI_DESIGN_SYSTEM_CARD_TYPE, t('canvas:uiDesignCard.designSpecification'), 'design-system', projectId, documents),
+      createCardType(UI_HTML_CARD_TYPE, t('canvas:uiDesignCard.uiPrototype'), 'html', projectId, documents, host),
+      createCardType(UI_DESIGN_SYSTEM_CARD_TYPE, t('canvas:uiDesignCard.designSpecification'), 'design-system', projectId, documents, host),
     ];
   }
 
@@ -597,7 +607,12 @@ export function createDesignCards({ t, getLocale, appPath, projectAssetURL }: {
     kind: UIDesignCardReference['kind'],
     projectId: string,
     documents: ReadonlyMap<string, UIDesignCardDocumentState>,
+    host: AnnotationHost,
   ): CardTypeConfig {
+    // SDK queries html() for layout as well as mounting. Reuse the registration
+    // for a mounted revision so pan/zoom cannot detach an open preview.
+    const mounted = new Map<string, { artifact: ResolvedUIArtifactDocument; document: CardHTML }>();
+
     return {
       type,
       label,
@@ -627,9 +642,31 @@ export function createDesignCards({ t, getLocale, appPath, projectAssetURL }: {
           return createErrorDocument(t('canvas:uiDesignCard.uiProductVersionOrContentVerificationFailed'));
         }
 
+        const cached = mounted.get(item.id);
+
+        if (cached?.artifact === artifact) { return cached.document; }
         const document = createUIArtifactCardDocument(artifact, projectId);
 
-        return state.draft ? streamDraft(document, state.draft) : document;
+        if (state.draft) { return streamDraft(document, state.draft); }
+        const { content } = document;
+
+        if (content.kind === 'document' && content.sandbox === 'allow-scripts') {
+          const registration = host.annotations(item.id).registerSurface(designSurface(() => host.artis()?.htmlCard.getWindow(item.id), {
+            color: t('canvas:canvasRichText.color'), size: t('canvas:canvasTextSizeSelect.fontSize'),
+            bold: t('canvas:canvasTextToolbar.bold'), align: t('canvas:canvasSelectionToolbar.alignment'),
+            left: t('canvas:canvasSelectionToolbar.leftAligned'), right: t('canvas:canvasSelectionToolbar.rightAligned'),
+            center: t('canvas:canvasTextToolbar.centerAlignment'),
+          }, artifact.artifactRef.contentHash));
+
+          content.files[content.entry] += annotationReceiver;
+          mounted.set(item.id, { artifact, document });
+          content.cleanup = () => {
+            if (mounted.get(item.id)?.document === document) { mounted.delete(item.id); }
+            registration.dispose();
+          };
+        }
+
+        return document;
       },
     };
   }

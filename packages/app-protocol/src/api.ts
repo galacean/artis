@@ -154,6 +154,9 @@ export type CreateRunRequest = {
   canvasContentHash: string;
   canvasSnapshot: CanvasSnapshot;
   canvasElementIds?: string[];
+  annotations?: import('./conversation').CanvasAnnotations;
+  /** Raw PNG base64. Sent with the user turn, never registered as a project file. */
+  annotationPreview?: string;
   modelConfigRef?: string;
   runtimeModel?: AgentRuntimeModelSelection;
 }
@@ -163,6 +166,12 @@ export type CreateRunResponse = {
   protocolVersion: typeof PROTOCOL_VERSION;
   run: RunRecord;
   created: boolean;
+}
+
+/** A missing key is a successful lookup. Failed lookups must never authorize a retry. */
+export type RunReceiptResponse = {
+  protocolVersion: typeof PROTOCOL_VERSION;
+  run: RunRecord | null;
 }
 
 /** Retrieve the current status and execution information of the query task. */

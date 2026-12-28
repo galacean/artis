@@ -103,6 +103,19 @@ pnpm accept canvas-mcp --real --export --timeout-ms 900000
 
 检查任务完成、随机画布文本读取正确、至少两次截图确实交付图片、浏览器执行修改并持久化回执。导出还需核对下载字节。仅验证文件生成、保存与上画布时用 `pnpm accept backend --agent`，这项也调用模型。自定义宿主可指定 `--url`、`--token-file` 和画布脚本的 `--web`。
 
+## OpenSandbox 标注验收
+
+使用独立的测试服务和数据目录，按 [OpenSandbox 后端说明](../apps/backend/README-zh_CN.md)启动本机代理。确认容器可以访问模型和宿主 MCP，且镜像包含当前版本的工作区工具。`--web` 指向代理提供的 Studio 首页，页面和图片都通过同源的 `/artis-api` 访问项目。请勿在命令中传入令牌。
+
+```sh
+pnpm accept annotations --agent opensandbox-codex --web http://127.0.0.1:4031/ --report /tmp/artis-os-page/report.json
+pnpm accept annotations --agent opensandbox-codex --web http://127.0.0.1:4031/ --vision --report /tmp/artis-os-image/report.json
+```
+
+每条命令都会创建测试项目和工作区，并调用一次真实模型。第一条在同一张网页上点选标题、框选按钮，模拟发送回执丢失后刷新，核对只有一次提交、两处改动及历史图片。第二条随机生成两组五位数字，先标右侧再标左侧，检查 Agent 能否按编号读出正确顺序。预期数字只出现在图片里。两项都检查远端工作区身份、临时预览清理和另一段对话的素材列表。
+
+使用不同的报告路径保留两次结果。验收不会关闭外部后端或销毁该服务管理的沙箱。结束后按测试项目 ID 清理专用环境。
+
 ## 容器重建后的恢复
 
 在独立的 OpenSandbox 测试环境运行 `pnpm accept sandbox-recreation --real`。它创建并清理测试容器，不调用模型。检查已保存的作品、输入、预览和导出可恢复，旧任务明确结束，未保存草稿不会误报为已恢复。见[沙箱恢复规则](agent-workspaces-zh_CN.md#空闲回收和沙箱重建)。

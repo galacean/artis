@@ -1,12 +1,12 @@
 import { ArtisItemType } from '@galacean/artis';
-import type { Artis, ItemSchema } from '@galacean/artis';
+import type { ItemSchema } from '@galacean/artis';
 import type { UIArtifactSummary, UIDraftPreviewResponse } from '../protocol.js';
 import { UI_DESIGN_EXTENSION_KEY } from './ui-design-card.js';
 import type { UIDesignCardDocumentState, createDesignCards } from './ui-design-card.js';
 import type { UIDesignClient } from '../client.js';
+import type { AnnotationHost } from './annotations.js';
 
-interface CanvasHost {
-  artis(): Artis | undefined;
+interface CanvasHost extends AnnotationHost {
   selection(): string[];
   locked(): boolean;
   flush(): Promise<void>;
@@ -273,7 +273,7 @@ export function createDesignCanvas(
 
       return {
         persistent: (item: ItemSchema) => !isUIDraftCardSchema(item),
-        types: createUIDesignCardTypes(projectId, documents),
+        types: createUIDesignCardTypes(projectId, documents, target),
         async load(items: ItemSchema[], signal: AbortSignal) {
           const loaded = await loadUIDesignCardDocuments(projectId, items, (reference, cancel) => {
             const cached = documents.get(uiArtifactCacheKey(projectId, reference))?.artifact;

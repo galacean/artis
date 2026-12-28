@@ -2,6 +2,7 @@
 import { pathToFileURL } from 'node:url';
 // Keep scenario selection explicit. Some checks can call paid providers or create a sandbox.
 export const checks = new Map([
+  ['annotations', 'Canvas feedback. --agent codex or --agent opensandbox-codex --web <proxy-url> calls a real model. Add --vision to test image reading.'],
   ['backend', 'Backend health and project flow. --agent uses a real model.'],
   ['canvas-mcp', 'Vite dev. Canvas tools. Requires --fixture or --real (calls a model).'],
   ['connect', 'Connect pairing, CLI lifecycle and local assets. --agent uses a real model.'],

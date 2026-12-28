@@ -55,7 +55,7 @@ export const slideActions: CanvasActionProvider = item => {
 export const slidesReader: DocumentRendererPlugin = {
   id: 'slides.reader', label: slides.label, source: 'official', priority: 100,
   target: 'document', viewTypes: ['slides.deck'], mediaTypes: [], capabilities: { read: true, edit: false },
-  load: async () => ({ render: async ({ document, resources, signal, reportError }) => {
+  load: async () => ({ render: async ({ document, resources, signal, reportError, annotation }) => {
     const pages = await slidePages({ document, resources, signal });
 
     return { kind: 'dom', mount(container) {
@@ -106,6 +106,24 @@ export const slidesReader: DocumentRendererPlugin = {
       image.style.cssText = 'width:100%;height:100%;object-fit:contain';
       nav.style.cssText = 'display:flex;align-items:center;gap:8px;justify-content:center;padding:6px;flex-wrap:wrap;direction:ltr';
       nav.append(prev, counter, next);
+      const pageTarget = () => ({
+        id: 'page-' + (index + 1), label: image.alt.slice(0, 200), role: 'slide',
+        metadata: { page: index + 1, ...(pages[index].length <= 256 ? { source: pages[index] } : {}) },
+      });
+      const registration = annotation?.registerSurface({
+        id: 'slides.page',
+        hitTest: ([, y]) => y * frame.clientHeight < image.clientHeight ? pageTarget() : undefined,
+      });
+
+      if (registration && annotation) {
+        const annotate = doc.createElement('button');
+
+        annotate.type = 'button';
+        annotate.className = 'secondary-button';
+        annotate.textContent = annotation.label;
+        annotate.onclick = () => { registration.request({ target: pageTarget() }); };
+        nav.append(annotate);
+      }
       if (frame.requestFullscreen) {
         const expand = doc.createElement('button');
 
@@ -133,7 +151,7 @@ export const slidesReader: DocumentRendererPlugin = {
       show(0);
       container.append(frame);
 
-      return () => { controller.abort(); frame.remove(); };
+      return () => { registration?.dispose(); controller.abort(); frame.remove(); };
     } };
   } }),
 };

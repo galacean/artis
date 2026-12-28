@@ -30,6 +30,18 @@ In Agent Studio können Sie ein Leinwandelement auswählen und über die Funktio
 
 Eine Elementreferenz zeigt, welches Objekt besprochen wird; sie erteilt dem Agenten keine Änderungsberechtigung. Anhänge liefern Referenzmaterial außerhalb der aktuellen Leinwand. Fügen Sie möglichst nur aufgabenbezogene Dateien hinzu und prüfen Sie vor dem Senden die Referenzmarkierungen im Eingabefeld.
 
+Wenn sich Objekte im markierten Bereich verschieben oder die Plätze tauschen, prüfe vor dem Senden die Auswahl. Die Vorschau bleibt bei der Nachricht und erscheint nicht in den Projektdateien.
+
+## Änderungen auf der Leinwand markieren
+
+Wähle links **Anmerken**. Setze per Klick eine Markierung oder ziehe ein Rechteck auf. Beschreibe die Änderung und drücke Enter, um die Notiz zum Chat hinzuzufügen. Markiere etwa die Überschrift und schreibe „Radtour am See“, dann die Schaltfläche mit „Hintergrund orange“. Ergänze im Eingabefeld „Datum und Ort beibehalten“ und sende beide Notizen zusammen.
+
+Wähle eine Nummer oder eine Notiz über dem Eingabefeld, um sie zu bearbeiten oder zu verschieben. Dort kannst du Notizen auch löschen. Nach einem Werkzeugwechsel wähle **Notiz weiterbearbeiten**. Esc bricht die Bearbeitung ab, ein zweiter Druck beendet das Werkzeug. Entwürfe bleiben im aktuellen Tab pro Unterhaltung erhalten, auch bei einem Sendefehler. Lädst du die Seite vor der Bestätigung neu, prüft Artis beim erneuten Senden den ursprünglichen Auftrag und vermeidet eine doppelte Ausführung. Wähle normale Anhänge erneut aus. Pro Nachricht sind bis zu 12 Notizen möglich. Das nummerierte Bild zählt als ein Anhang. Markierungen erscheinen nicht im Export.
+
+Artis erfasst beim Markieren den sichtbaren Seitenausschnitt. Wenn du zwischen Überschrift und Schaltfläche scrollst, erscheinen beide Ansichten getrennt in einem nummerierten Bild. Nenne das Bedienelement oder den ursprünglichen Text. Hat sich die Ansicht nach dem Neuladen geändert, stelle sie wieder her oder verschiebe die Markierung. Artis weist darauf hin, wenn nur eine Positionsskizze verfügbar ist. Bild und Notizen bleiben im Chatverlauf.
+
+Auf veröffentlichten UI Design-Seiten kannst du an Überschriften und Schaltflächen Textfarbe, Schriftgröße, Fettdruck und Ausrichtung ausprobieren. Halte **Original anzeigen** zum Vergleich gedrückt. Beim Hinzufügen zum Chat kehrt die Seite zum Original zurück. Der Agent erhält beide Werte. Bei Folien sendet **Anmerken** in der Seitennavigation auch Seitenzahl und Dateipfad.
+
 ## Ein Dialog ändert nicht automatisch die Leinwand
 
 Der Agent kann Fragen beantworten, Lösungen besprechen oder Leinwandvorschläge machen. Gewöhnliche Antworten ändern die Leinwand nicht automatisch. Konkrete Vorschläge werden nach der Produktprüfung je nach Hostrichtlinie automatisch ausgeführt oder warten auf Bestätigung. In Agent Studio werden gültige Vorschläge ohne Bestätigungsbedarf automatisch ausgeführt.

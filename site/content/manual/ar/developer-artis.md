@@ -135,7 +135,50 @@ artis.command.executePlan([
 
 يوفر المضيف `assetImportProvider` لاستيراد الصور ومقاطع الفيديو وEffect المحلية. استخدم `artis.screenshot.generateByItemIds()` للحصول على لقطات شاشة جزئية. تُحوَّل HTML Cards إلى صور نقطية بحجمها الحالي قبل دمجها مع العناصر الأخرى.
 
+### لقطات البطاقات
+
+عند تصدير ملصق تحتاج عادةً إلى الاحتفاظ بالدوران والقص على اللوحة. أما عند التعليق على زر في صفحة ويب فتحتاج إلى الجزء المرئي من البطاقة لحظة النقر. استخدم `artis.screenshot` في الحالتين.
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+تعيد `captureCard` عنوان URL لبيانات PNG قبل تطبيق تحويلات المشهد. وفق السياسة الافتراضية `fail`، إذا تعذر التقاط بطاقة تعيد مجموعتها `undefined` ويمكن تصدير المجموعات الأخرى. يعرض `placeholder` رمزًا للصورة المفقودة في موضعها الأصلي. يسري `cardCaptureStyle` أثناء الالتقاط فقط.
+
+تحتاج بطاقات HTML المعزولة التي تنشئها حزمة SDK إلى السماح بالبرامج النصية ووحدات Blob. عند استخدام ESM احتفظ بملفات `dist/capture/` لتحميلها عند أول التقاط. إذا كان مضيف Node يقدم معاينة HTTP خاصة به، فاستورد `captureAssets` من `@galacean/artis/capture`. أضف محتوى `bridge` كنص برمجي مضمّن في نهاية استجابة الصفحة الأولى لإطار iframe. قدّم `renderer` كوحدة JavaScript عند طلب العنوان نفسه مع `?__artis_capture=v1`. طبّق ضوابط الوصول وسياسة CSP للمعاينة على الموردين. على صفحات الجهات الخارجية المعزولة تضمين برنامج الالتقاط.
+
 لنشر UMD، حمّل وقت تشغيل GE أولاً، ثم الإضافات بترتيب التبعية، ثم Artis أخيرًا. تعتمد `editor-gizmo` على إضافات GUI والنص الغني والوسائط المتعددة. راجع [مرجع UMD للحزمة](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn) للأسماء العامة ومثال نصي كامل. استضف أصول CDN ذاتيًا في الإنتاج.
+
+### التعليق على عناصر في عارض Artis App
+
+استخدم الخاصية الاختيارية `DocumentContext.annotation` في دالة تركيب عارض موثوق. يمكن للمستخدم تحديد الشريحة الحالية من اللوحة أو عبر زر في العارض. تفتح `request()` مسودة قابلة للتحرير ولا تُنشأ المهمة إلا عندما يرسلها المستخدم.
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+سجّل سطحًا واحدًا لكل بطاقة وحافظ على ثبات معرّفات العناصر ضمن إصدار المستند. تتلقى `hitTest([x, y], signal)` إحداثيات نسبية من `[0, 0]` أعلى يسار الجزء المرئي إلى `[1, 1]` أسفل يمينه. يمكن أن تكون الاستجابة غير متزامنة. بعد 350 مللي ثانية يستخدم Artis علامة عادية على اللوحة. يحدّد `rect` الاختياري الإزاحة من اليسار ومن الأعلى والعرض والارتفاع بالوحدات نفسها. ضع في `metadata` فقط ما يوافق المستخدم على مشاركته.
+
+استخدم `controls` في النتيجة لتوفير منتقي لون وشريط تمرير وقائمة ومفتاح تبديل. عالج `preview` و`preview-original` و`reset` في `applyControl(id, value, phase)` للمعاينة والمقارنة بالأصل والاستعادة. لا تحفظ المعاينة المؤقتة في العمل. تتضمن الرسالة القيم الأصلية والمقترحة للحقول المعدّلة.
 
 ## قائمة التحقق للدمج
 

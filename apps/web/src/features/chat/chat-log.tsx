@@ -38,7 +38,7 @@ type ChatLogProps = {
 function retryMessageBefore (messages: ChatMessageRecord[], index: number): string | undefined {
   const previousUserMessage = messages.slice(0, index).findLast(message => message.role === 'user');
 
-  if (!previousUserMessage || (previousUserMessage.attachments?.length ?? 0) > 0 || (previousUserMessage.canvasElementIds?.length ?? 0) > 0) {
+  if (!previousUserMessage || previousUserMessage.annotations || (previousUserMessage.attachments?.length ?? 0) > 0 || (previousUserMessage.canvasElementIds?.length ?? 0) > 0) {
     return undefined;
   }
 

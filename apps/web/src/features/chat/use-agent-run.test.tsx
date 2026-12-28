@@ -105,6 +105,20 @@ describe('useAgentRun request generations', () => {
     vi.unstubAllGlobals();
   });
 
+  it('resumes an accepted annotation request without creating or restarting it', async () => {
+    const create = vi.spyOn(AppClient.prototype, 'createRun');
+    const receipt = vi.spyOn(AppClient.prototype, 'getRunReceipt')
+      .mockResolvedValueOnce({ protocolVersion: 1, run: null })
+      .mockResolvedValueOnce({ protocolVersion: 1, run: run('current') });
+
+    await render('current');
+    await act(async () => { expect(await state.recoverRequest('pending')).toBe(false); });
+    await act(async () => { expect(await state.recoverRequest('accepted')).toBe(true); });
+    expect(receipt).toHaveBeenLastCalledWith('project-1', 'current', 'accepted', expect.any(AbortSignal));
+    expect(state.activeRun?.runId).toBe('run-current');
+    expect(create).not.toHaveBeenCalled();
+  });
+
   it('uses the current resolved locale for each send without resetting the conversation', async () => {
     vi.spyOn(AppClient.prototype, 'createRun').mockResolvedValue({ protocolVersion: 1, created: true, run: run('current') });
     vi.mocked(AppClient.prototype.streamRunEvents).mockResolvedValue();

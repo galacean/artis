@@ -103,6 +103,19 @@ pnpm accept canvas-mcp --real --export --timeout-ms 900000
 
 Verify completion, correct reading of random canvas text, image content in at least two screenshot responses, a browser edit and a persisted receipt. For exports, verify the downloaded bytes. To test file generation, saving and canvas updates alone, use `pnpm accept backend --agent`. This also calls a model. For a custom host, set `--url` and `--token-file` and pass `--web` to the canvas script.
 
+## OpenSandbox annotation checks
+
+Use a dedicated test service and data directory. Start the local Studio proxy as described in the [backend guide](../apps/backend/README.md). The container needs the current workspace tools, model access and access to the host MCP server. Pass the proxied Studio URL to `--web`. Both the page and its images use the same-origin `/artis-api` proxy. Keep credentials out of the command.
+
+```sh
+pnpm accept annotations --agent opensandbox-codex --web http://127.0.0.1:4031/ --report /tmp/artis-os-page/report.json
+pnpm accept annotations --agent opensandbox-codex --web http://127.0.0.1:4031/ --vision --report /tmp/artis-os-image/report.json
+```
+
+Each command creates a project and workspaces and calls a real model. The first marks a heading and a button on one page, drops the acknowledgement and reloads. It checks for a single submission, both edits and an identical historical preview. The second places pin 1 on the right and pin 2 on the left of a random two-code image. The model must return the five-digit codes in pin order. Neither code appears in the prompt. Both checks verify the workspace provider, temporary preview cleanup and isolation from another conversation’s inputs.
+
+Use separate report paths. The checks leave the external service and its managed sandboxes running. Clean up the dedicated environment using the reported test project IDs.
+
 ## Sandbox recovery
 
 Run `pnpm accept sandbox-recreation --real` in an isolated OpenSandbox test environment. It creates and cleans up a container without calling a model. Check that saved works, inputs, previews and exports recover, the old task ends and unsaved drafts are never reported as recovered. See [sandbox replacement](agent-workspaces.md#idle-shutdown-and-sandbox-replacement).

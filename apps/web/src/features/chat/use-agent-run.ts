@@ -22,7 +22,7 @@ import type {
   InteractionResponseSubmission,
   CreativeInteractionSnapshot,
 } from '@galacean/artis-app-protocol';
-import { getLocale, useDisplayMessage, localizedMessage } from '../../shared/i18n/react';
+import { LocalizedError, getLocale, useDisplayMessage, localizedMessage } from '../../shared/i18n/react';
 import { requestId } from '../../shared/request-id';
 import type { CanvasProposalCapture, CanvasRunCapture } from '../canvas/canvas-session';
 import { AppClient, AppRequestError } from '../../shared/api/app-client';
@@ -46,9 +46,10 @@ export type AgentRunState = {
   projectId: string;
   cancel: () => Promise<void>;
   reconnect: () => Promise<void>;
+  recoverRequest: (clientRequestId: string) => Promise<boolean>;
   refreshMessages: () => Promise<void>;
   submitInteractionResponse: (interactionId: string, response: InteractionResponse, capture?: CanvasRunCapture) => Promise<void>;
-  send: (message: string, runtimeId: string, capture: CanvasRunCapture, modelConfigRef?: string, runtimeModel?: AgentRuntimeModelSelection, attachments?: AssetAttachment[], canvasElementIds?: string[], agentId?: AgentId, task?: RunTask) => Promise<boolean>;
+  send: (message: string, runtimeId: string, capture: CanvasRunCapture, modelConfigRef?: string, runtimeModel?: AgentRuntimeModelSelection, attachments?: AssetAttachment[], canvasElementIds?: string[], agentId?: AgentId, task?: RunTask, batch?: { annotations: import('@galacean/artis-app-protocol').CanvasAnnotations; requestId: string; preview?: string }) => Promise<boolean>;
   sendCanvasContext: (update: CanvasContextUpdate) => Promise<void>;
   sendCommandResult: (result: CanvasCommandResult, capture?: CanvasProposalCapture, proposalRunId?: string) => Promise<void>;
   sendCanvasRenderResult: (runId: string, result: CanvasRenderResult) => Promise<void>;
@@ -152,6 +153,9 @@ function appendEvents (messages: ChatMessage[], incomingEvents: RunSSEEvent[]): 
 }
 
 export function useAgentRun (projectId: string, conversationId: string, enabled = true): AgentRunState {
+  // Retrying a lost response must reuse the entire capture, including volatile
+  // playback time and capturedAt, or the service detects an idempotency conflict.
+  const lastAnnotated = useRef<{ signature: string; capture: CanvasRunCapture } | undefined>(undefined);
   const clientRef = useRef(new AppClient(undefined, projectId));
   const abortRef = useRef<AbortController | undefined>(undefined);
   const activeRunRef = useRef<RunRecord | undefined>(undefined);
@@ -505,6 +509,24 @@ export function useAgentRun (projectId: string, conversationId: string, enabled 
         void refreshMessages().catch(() => undefined);
       }
     },
+    recoverRequest: async clientRequestId => {
+      const controller = historyAbortRef.current;
+
+      if (!isCurrentSession(controller)) { throw new LocalizedError('chat:useAgentRun.unableToResumeConversation'); }
+      const { run } = await client.getRunReceipt(projectId, conversationId, clientRequestId, controller.signal);
+
+      if (!isCurrentSession(controller)) { throw new LocalizedError('chat:useAgentRun.unableToResumeConversation'); }
+      if (run === null) { return false; }
+      if (!run || run.projectId !== projectId || run.conversationId !== conversationId) { throw new LocalizedError('chat:useAgentRun.unableToResumeConversation'); }
+      lastAnnotated.current = undefined;
+      await refreshMessages(true);
+      if (isCurrentSession(controller) && !terminalStatuses.has(run.status) && activeRunRef.current?.runId !== run.runId) {
+        updateRun(run);
+        void stream(run, 0);
+      }
+
+      return true;
+    },
     reconnect: async () => {
       const run = activeRunRef.current;
 
@@ -540,17 +562,17 @@ export function useAgentRun (projectId: string, conversationId: string, enabled 
         }
       }
     },
-    send: async (message, runtimeId, capture, modelConfigRef, runtimeModel, attachments, canvasElementIds, agentId = 'agent', task = { kind: 'agent' }) => {
+    send: async (message, runtimeId, capture, modelConfigRef, runtimeModel, attachments, canvasElementIds, agentId = 'agent', task = { kind: 'agent' }, batch) => {
       const trimmed = message.trim();
       const controller = historyAbortRef.current;
 
-      if (!isCurrentSession(controller) || !trimmed && !attachments?.length && !canvasElementIds?.length) {
+      if (!isCurrentSession(controller) || !trimmed && !attachments?.length && !canvasElementIds?.length && !batch) {
         return false;
       }
       const pendingInteractions = creativeSessions.flatMap(session => session.interactions)
         .filter(interaction => interaction.state === 'pending');
 
-      if (trimmed && !attachments?.length && !canvasElementIds?.length && agentId === 'agent' && task.kind === 'agent' && !task.regenerateExport && pendingInteractions.length === 1) {
+      if (trimmed && !attachments?.length && !canvasElementIds?.length && !batch && agentId === 'agent' && task.kind === 'agent' && !task.regenerateExport && pendingInteractions.length === 1) {
         const interaction = pendingInteractions[0];
         const requestKey = canonicalSerialize({ interactionId: interaction.request.interactionId, message: trimmed });
         const clientRequestId = interactionResponseIdsRef.current.get(requestKey) ?? requestId();
@@ -583,7 +605,18 @@ export function useAgentRun (projectId: string, conversationId: string, enabled 
           return false;
         }
       }
-      const clientRequestId = requestId();
+      const clientRequestId = batch?.requestId ?? requestId();
+
+      if (batch) {
+        const signature = JSON.stringify([batch.requestId, runtimeId, modelConfigRef, runtimeModel, attachments, canvasElementIds, getLocale(), capture.canvasVersion, capture.contentHash]);
+        const previous = lastAnnotated.current;
+
+        if (previous?.signature === signature) {
+          capture = previous.capture;
+        } else {
+          lastAnnotated.current = { signature, capture };
+        }
+      }
       const action = ++runActionRef.current;
       let accepted = false;
 
@@ -593,6 +626,7 @@ export function useAgentRun (projectId: string, conversationId: string, enabled 
         id: `optimistic-${clientRequestId}`, conversationId, role: 'user', content: trimmed, events: [], clientRequestId,
         ...(attachments?.length ? { attachments } : {}),
         ...(canvasElementIds?.length ? { canvasElementIds } : {}),
+        ...(batch ? { annotations: batch.annotations } : {}),
         position: (current.at(-1)?.position ?? -1) + 1, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
       }]);
       try {
@@ -605,6 +639,7 @@ export function useAgentRun (projectId: string, conversationId: string, enabled 
           ...(runtimeModel && (runtimeModel.model || runtimeModel.reasoning) ? { runtimeModel } : {}),
           ...(attachments?.length ? { attachments } : {}),
           ...(canvasElementIds?.length ? { canvasElementIds } : {}),
+          ...(batch ? { annotations: batch.annotations, annotationPreview: batch.preview } : {}),
         });
 
         if (!isCurrentSession(controller) || action !== runActionRef.current) {
@@ -617,6 +652,7 @@ export function useAgentRun (projectId: string, conversationId: string, enabled 
           return false;
         }
         accepted = true;
+        if (batch) { lastAnnotated.current = undefined; }
         updateRun(response.run);
         await refreshMessages();
         if (!isCurrentSession(controller) || action !== runActionRef.current) {

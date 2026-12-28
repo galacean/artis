@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import type { AssetAttachment, CanvasDocumentResponse, ConversationSummary, RunTask } from '@galacean/artis-app-protocol';
-import { MAX_ATTACHMENT_FILES } from '@galacean/artis-app-protocol';
 import { useWorkspaceCanvas, useWorkspaceSession } from './workspace-plugins';
 import { PluginBlocks } from '../features/plugins/session';
 import { usePackageCards } from '../features/code-workspace/use-package-cards';
@@ -36,13 +35,15 @@ import { dedupeCanvasElementRefs } from '../features/chat/model/canvas-element-r
 import { DEFAULT_NOTIFICATION_PREFERENCES } from '../shared/preferences-schema';
 import { readBrowserPreferences, writeBrowserPreferences } from '../shared/preferences-store';
 import { usePendingLaunch } from '../features/session/use-pending-launch';
-import { uploadAttachments } from '../shared/upload-attachments';
+import { prepareRunAttachments } from '../shared/upload-attachments';
 import { resolveRunRuntime } from '../shared/resolve-run-runtime';
 import { RenameProjectDialog, useProject, useProjectPresence } from '../features/projects';
 import { publishProjectEvent } from '../features/projects/project-events';
 import { AppHeader } from './app-header';
 import { BrandMenu } from './brand-menu';
 import { ProjectUnavailable } from './project-unavailable';
+import { AnnotationContext, useAnnotationSession } from '../features/annotations/session';
+import type { Batch } from '../features/annotations/session';
 
 type MobilePanel = 'canvas' | 'chat'
 
@@ -170,15 +171,20 @@ export function Workspace ({ initial }: { initial: ReadyWorkspace }): React.JSX.
     }
   };
 
-  const send = async (message: string, files: File[], task: RunTask = { kind: 'agent' }, uploadedAttachments?: AssetAttachment[]): Promise<void> => {
-    const uploaded = uploadedAttachments ?? await uploadAttachments(client, initial.project.id, files);
-    const attachments = [...uploaded, ...canvasElementRefs.flatMap(ref => ref.attachment ? [ref.attachment] : [])]
-      .filter((file, index, all) => all.findIndex(value => value.path === file.path) === index);
+  const runtime = resolveRunRuntime({ runtimeId, providerProfileId, runtimeModelByRuntime }, runtimeSettings.runtimes);
+  const finishSend = (task: RunTask) => {
+    setCanvasElementRefs(current => current.filter(ref => !canvasElementRefs.includes(ref)));
+    session.afterSend?.(task);
+  };
+  const send = async (message: string, files: File[], task: RunTask = { kind: 'agent' }, uploadedAttachments?: AssetAttachment[], batch?: Batch): Promise<void> => {
+    const canvasElementIds = [...new Set([...canvasElementRefs.map(ref => ref.id), ...(batch?.annotations.notes.flatMap(note => note.elementIds) ?? [])])];
 
-    if (attachments.length > MAX_ATTACHMENT_FILES) { throw new LocalizedError('app:files.tooMany'); }
+    if (canvasElementIds.length > 100) { throw new LocalizedError('chat:mark.many'); }
+    const existing = [...(uploadedAttachments ?? []), ...canvasElementRefs.flatMap(ref => ref.attachment ? [ref.attachment] : [])];
+    const attachments = await prepareRunAttachments(client, initial.project.id, files, existing, !!batch?.preview);
     const capture = await canvas.captureForRun();
-    const runtime = resolveRunRuntime({ runtimeId, providerProfileId, runtimeModelByRuntime }, runtimeSettings.runtimes);
-    const canvasElementIds = canvasElementRefs.map(ref => ref.id);
+
+    batch?.beginSend();
     const ok = await agent.send(
       message.trim(),
       runtime.runtimeId,
@@ -189,13 +195,13 @@ export function Workspace ({ initial }: { initial: ReadyWorkspace }): React.JSX.
       canvasElementIds.length ? canvasElementIds : undefined,
       task.kind,
       task,
+      batch,
     );
 
     if (!ok) {
       throw new LocalizedError('app:workspace.generationTaskFailedToStartTryAgain');
     }
-    setCanvasElementRefs([]);
-    session.afterSend?.(task);
+    finishSend(task);
     try {
       await refreshConversations();
     } catch (error) {
@@ -206,6 +212,9 @@ export function Workspace ({ initial }: { initial: ReadyWorkspace }): React.JSX.
     }
   };
 
+  const annotations = useAnnotationSession(initial.project.id, conversationId, canvas, () => setMobilePanel('canvas'),
+    (message, files, task, batch) => send(message, files, task, undefined, batch), agent,
+    { runtime, mode: composerMode, references: canvasElementRefs.map(ref => [ref.id, ref.attachment?.path]) }, finishSend);
   const runtimeAvailable = runtimeSettings.runtimes.some(runtime => runtime.runtimeId === runtimeId && runtime.available);
   const canSend = projectPresence === 'present' && canvas.status === 'ready' && Boolean(canvas.snapshot) && runtimeSettings.daemonOnline && runtimeAvailable && (runtimeId !== 'openai' || Boolean(providerProfileId));
 
@@ -277,6 +286,7 @@ export function Workspace ({ initial }: { initial: ReadyWorkspace }): React.JSX.
         }}>
           <Icon name='comment' />{t('app:workspace.dialogue')}</button>
       </nav>
+      <AnnotationContext.Provider value={annotations}>
       <section className='workspace'>
         <section className={`canvas-pane${mobilePanel === 'canvas' ? ' is-mobile-active' : ''}`}>
           <ArtisCanvas
@@ -326,7 +336,7 @@ export function Workspace ({ initial }: { initial: ReadyWorkspace }): React.JSX.
               canvasElementRefs={canvasElementRefs}
               conversations={conversations}
               currentConversationId={conversationId}
-              switchBlocked={switchBlocked}
+              switchBlocked={switchBlocked || annotations.sending}
               projectTitle={(conversation => conversation ? displayConversationTitle(conversation, t) : projectTitle)(conversations.find(item => item.id === conversationId))}
               execution={executionControls}
               composerMode={composerMode}
@@ -349,6 +359,7 @@ export function Workspace ({ initial }: { initial: ReadyWorkspace }): React.JSX.
           </PluginBlocks.Provider>
         </aside>
       </section>
+      </AnnotationContext.Provider>
       {exportOpen && !workspaceCanvasLocked && canvas.getCanvasExportService() && (
         <CanvasExportDialog
           schemas={canvas.selectedItemSchemas}

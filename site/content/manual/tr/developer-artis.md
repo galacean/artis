@@ -135,7 +135,50 @@ artis.command.executePlan([
 
 Ana bilgisayar, yerel görüntü, video ve Effect içe aktarımları için `assetImportProvider` sağlar. Kısmi ekran görüntüleri için `artis.screenshot.generateByItemIds()` kullanın. HTML Kartları, diğer öğelerle birleştirilmeden önce geçerli boyutlarında rasterleştirilir.
 
+### Kart ekran görüntüleri
+
+Afiş dışa aktarılırken genellikle tuvaldeki döndürme ve kırpma korunur. Bir web düğmesini işaretlerken kartın tıklama anında görünen kısmı gerekir. İkisi için de `artis.screenshot` kullanın.
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` sahne dönüşümlerinden önce bir PNG veri URL’si döndürür. Varsayılan `fail` ilkesinde bir kart yakalanamazsa ilgili grup `undefined` döndürür, diğer gruplar dışa aktarılabilir. `placeholder` eksik görselin yerinde bir simge gösterir. `cardCaptureStyle` yalnızca yakalama sırasında uygulanır.
+
+SDK’nin yalıtılmış HTML kartları betiklere ve Blob modüllerine izin gerektirir. ESM ile ilk yakalamada yüklenen `dist/capture/` dosyalarını dağıtın. Kendi HTTP önizlemenizi sunan Node uygulamasında `@galacean/artis/capture` paketinden `captureAssets` içe aktarın. `bridge` içeriğini iframe giriş yanıtının sonuna satır içi betik olarak ekleyin. Aynı URL’ye `?__artis_capture=v1` ile gelen isteklere `renderer` dosyasını JavaScript modülü olarak sunun. İkisine de önizlemenin erişim denetimini ve CSP’sini uygulayın. Yalıtılmış üçüncü taraf sayfaları yakalama betiğini kendileri eklemelidir.
+
 UMD dağıtımları için önce GE çalışma zamanını, ardından eklentileri bağımlılık sırasına göre ve en son Artis'i yükleyin. `editor-gizmo`, GUI, zengin metin ve multimedya eklentilerine bağlıdır. Genel adlar ve eksiksiz bir betik örneği için [paket UMD referansına](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn) bakın. Üretimde CDN varlıklarını kendi sunucunuzda barındırın.
+
+### Artis App görüntüleyicisinde not ekleme
+
+Güvenilir bir görüntüleyicinin bağlama işlevinde isteğe bağlı `DocumentContext.annotation` özelliğini kullanın. Kullanıcı geçerli slaydı tuvalden veya görüntüleyicinin düğmesinden işaretleyebilir. `request()` düzenlenebilir bir taslak açar. Görev kullanıcı gönderince oluşturulur.
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+Her kart için bir yüzey kaydedin ve belge sürümü içinde nesne kimliklerini sabit tutun. `hitTest([x, y], signal)` görünen alanın sol üstündeki `[0, 0]` ile sağ altındaki `[1, 1]` arasında göreli koordinatlar alır. Yanıt eşzamansız olabilir. 350 ms sonra normal tuval işaretine dönülür. İsteğe bağlı `rect` aynı birimlerle sol, üst, genişlik ve yüksekliği belirtir. `metadata` yalnızca kullanıcının paylaşmak istediği bilgileri içermelidir.
+
+Sonuçtaki `controls` ile renk, aralık, açılır liste ve anahtar tanımlayın. Önizleme, özgün görünümle karşılaştırma ve geri yükleme için `applyControl(id, value, phase)` içinde `preview`, `preview-original` ve `reset` aşamalarını işleyin. Geçici önizlemeyi esere kaydetmeyin. Mesaj değişen alanların eski ve önerilen değerlerini içerir.
 
 ## Entegrasyon Kontrol Listesi
 

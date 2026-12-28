@@ -70,6 +70,20 @@ it('serves immutable relative files from objects with a document-scoped capabili
   expect(response.headers.get('content-security-policy')).toContain('sandbox allow-scripts');
   expect(response.headers.get('content-security-policy')).not.toContain('allow-same-origin');
   expect(response.headers.get('content-security-policy')).toContain(first.preview.entryURL.slice(0, first.preview.entryURL.indexOf('output/site/')));
+  const navigation = await fetch(first.preview.entryURL, { headers: { 'sec-fetch-dest': 'iframe', 'if-none-match': response.headers.get('etag')! } });
+
+  expect(navigation.headers.get('content-security-policy')).toEqual(response.headers.get('content-security-policy'));
+  expect(navigation.headers.get('cache-control')).toBe('no-store');
+  expect(navigation.headers.has('etag')).toBe(false);
+  expect(navigation.headers.get('vary')).toContain('Sec-Fetch-Dest');
+  const entry = await navigation.text();
+
+  expect(entry.startsWith(html)).toBe(true);
+  expect(entry).toContain('artis.capture.v1');
+  const module = await fetch(first.preview.entryURL + '?__artis_capture=v1');
+
+  expect(module.headers.get('content-type')).toContain('javascript');
+  expect(await module.text()).toContain('snapdom');
   const cssURL = new URL('style.css', first.preview.entryURL);
   const css = await fetch(cssURL, { headers: { origin: 'null' } });
 
@@ -87,6 +101,7 @@ it('serves immutable relative files from objects with a document-scoped capabili
 
   invalid.pathname = invalid.pathname.replace(/document-previews\/[\w-]+/, 'document-previews/' + 'x'.repeat(43));
   expect((await fetch(invalid)).status).toBe(401);
+  expect((await fetch(invalid.href + '?__artis_capture=v1')).status).toBe(401);
   await writeFile(path.join(folder, 'style.css'), 'body{color:blue}');
   await workspace.check();
   await transport.fetch(route + '/accept', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });

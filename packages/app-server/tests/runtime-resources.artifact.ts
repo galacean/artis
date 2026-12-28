@@ -1,10 +1,18 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { expect, it } from 'vitest';
-import { mkdtemp, readdir, writeFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, writeFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { copyRuntimeResources } from '../scripts/copy-runtime-resources.mjs';
+
+it('ships the iframe capture resources without loading the browser SDK at runtime', async () => {
+  const { captureAssets } = await import('@galacean/artis/capture');
+  const directory = path.resolve(import.meta.dirname, '../dist/capture');
+
+  expect(await readFile(path.join(directory, 'bridge.js'))).toEqual(await readFile(captureAssets.bridge));
+  expect(await readFile(path.join(directory, 'renderer.mjs'))).toEqual(await readFile(captureAssets.renderer));
+});
 
 it('ships the current Skill files and removes obsolete files on a rebuild', async () => {
   const source = path.resolve(import.meta.dirname, '../../../skills');

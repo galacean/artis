@@ -42,6 +42,10 @@ export type ScreenshotOptions = {
   cardPixelRatio?: number;
   /** Styles applied only during HTML Card rasterization, without writing to the card document. */
   cardCaptureStyle?: string;
+  /** Use 'viewport' to capture only the visible area of a card. Defaults to the element layout. */
+  cardCaptureMode?: 'viewport';
+  /** By default a failed card capture fails the group. Use 'placeholder' to mark the missing card in place. */
+  onCardCaptureFailure?: 'fail' | 'placeholder';
 }
 
 /** A PNG file generated from a group of elements or the reason for the failure of the group. */
@@ -51,8 +55,11 @@ export type ImageExportResult = { itemIds: readonly string[] } & (
   | { ok: false; reason: 'capture-failed'; error: unknown }
 )
 
-/** Create options for local screenshot scenarios. */
-export type ScreenshotSceneOptions = Pick<ScreenshotOptions, 'sceneSize' | 'cardPixelRatio' | 'cardCaptureStyle'>
+/** Options for creating a screenshot scene from selected items. */
+export type ScreenshotSceneOptions = Pick<ScreenshotOptions, 'sceneSize'> & CardScreenshotOptions
+
+/** Options shared by single-card and group captures. */
+export type CardScreenshotOptions = Pick<ScreenshotOptions, 'cardPixelRatio' | 'cardCaptureStyle' | 'cardCaptureMode' | 'onCardCaptureFailure'>
 
 /** Options for rendering an existing JSONScene. */
 export type ScreenshotRenderOptions = Pick<

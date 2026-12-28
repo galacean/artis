@@ -9,6 +9,8 @@ import { OfficialStateId } from '@galacean/artis';
 import { translate as t, useLocale } from '../../shared/i18n/react';
 import { Icon } from '../../components/icon';
 import { useCanvasEscapeVersion } from './canvas-escape-manager';
+import { ToolbarButton } from '../../components/ui';
+import { useAnnotations } from '../annotations/session';
 
 type ArtisCanvasLeftToolbarProps = {
   locked: boolean;
@@ -82,10 +84,12 @@ export function CanvasLeftToolbar (props: ArtisCanvasLeftToolbarProps): React.JS
 
   const isMove = props.currentStateId === MOVE_STATE_ID;
   const isHand = props.currentStateId === HAND_STATE_ID;
+  const marks = useAnnotations();
   const isCreate = props.currentStateId === ITEM_CREATE_STATE_ID;
   const activeCreateType = isCreate ? (props.itemCreateType ?? ItemCreateType.NONE) : undefined;
 
   const selectTool = (tool: 'move' | 'hand'): void => {
+    marks?.leave();
     if (tool === 'move') {
       props.onSetMoveTool();
     } else {
@@ -160,6 +164,7 @@ export function CanvasLeftToolbar (props: ArtisCanvasLeftToolbarProps): React.JS
         aria-label={t('canvas:canvasLeftToolbar.intelligentDrawingBoard')}
         disabled={props.disabled}
         onClick={() => {
+          marks?.leave();
           props.onStartCreate(ItemCreateType.FRAME);
         }}
       >
@@ -176,12 +181,23 @@ export function CanvasLeftToolbar (props: ArtisCanvasLeftToolbarProps): React.JS
         onClick={() => {
           setToolMenuOpen(false);
           setAddMenuOpen(false);
+          marks?.leave();
           props.onStartCreate(ItemCreateType.RICH_TEXT);
         }}
       >
         <Icon name='text' />
       </button>
 
+      {marks && <ToolbarButton className={TOOL_BUTTON_CLASS} active={marks.active}
+        tooltipPosition='right' label={t('chat:mark.tool')}
+        aria-pressed={marks.active} disabled={props.disabled || marks.sending || (marks.active && !!marks.editor)}
+        onClick={() => {
+          setToolMenuOpen(false);
+          setAddMenuOpen(false);
+          if (marks.active) { marks.leave(); } else { marks.enter(); }
+        }}>
+        <Icon name='comment' />
+      </ToolbarButton>}
       <span className='canvas-left-toolbar-separator' />
 
       <div

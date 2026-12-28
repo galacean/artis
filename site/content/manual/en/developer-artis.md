@@ -135,7 +135,50 @@ When `contextRecovery` is configured, Artis handles WebGL context loss and recov
 
 The host provides `assetImportProvider` for local image, video, and Effect imports. Use `artis.screenshot.generateByItemIds()` for partial screenshots. HTML Cards are rasterized at their current size before being combined with other elements.
 
+### Card screenshots
+
+Use the scene export for artwork with rotation and cropping. To annotate a button in a scrolled page, capture the visible card in local coordinates.
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` returns a PNG data URL before scene transforms. The default `fail` policy returns `undefined` for an unrenderable group. Other groups in a batch can still succeed. Choose `placeholder` for a missing-image symbol at the original position. The SDK applies `cardCaptureStyle` only during capture.
+
+Isolated SDK HTML documents need scripts and Blob modules. Ship the ESM build with its `dist/capture/` assets for on-demand loading. Node hosts serving HTTP previews can import `captureAssets` from `@galacean/artis/capture`. Append the contents of `bridge` as an inline script to the iframe entry response and serve `renderer` as a JavaScript module at the entry URL with `?__artis_capture=v1`. Keep both resources under the preview's access control and CSP. An isolated third-party frame must cooperate to provide its pixels.
+
 For UMD deployments, load the GE runtime first, then plugins in dependency order, and Artis last. `editor-gizmo` depends on the GUI, rich-text, and multimedia plugins. See the [package UMD reference](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn) for global names and a complete script example. Self-host CDN assets in production.
+
+### Annotating objects in an Artis App viewer
+
+Use the optional `DocumentContext.annotation` in a trusted reader's mount function. A slide deck can respond to a canvas click and offer its own button. Calling `request()` opens an editable draft. Only the user can send it.
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+Register one surface per card. Keep object IDs stable within a document revision. The coordinates in `hitTest([x, y], signal)` range from `[0, 0]` at the top left of the visible card to `[1, 1]` at the bottom right. The optional `rect` uses the same units for left, top, width and height. The handler can return a promise. After 350 ms the app falls back to a regular canvas mark. Include only shareable data in `metadata`.
+
+Use `controls` in the hit result to offer a color picker, range slider, dropdown or toggle. Handle `preview`, `preview-original` and `reset` in `applyControl(id, value, phase)`. Keep previews separate from saved work. The message contains the previous and proposed values for changed fields.
 
 ## Integration Checklist
 

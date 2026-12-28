@@ -135,7 +135,50 @@ artis.command.executePlan([
 
 호스트는 로컬 이미지, 비디오 및 Effect 가져오기를 위해 `assetImportProvider`를 제공합니다. 부분 스크린샷에는 `artis.screenshot.generateByItemIds()`를 사용하세요. HTML Cards는 다른 요소와 결합되기 전에 현재 크기로 래스터화됩니다.
 
+### 카드 캡처
+
+포스터를 내보낼 때는 캔버스의 회전과 자르기를 반영하고, 웹 버튼에 주석을 달 때는 클릭 시 카드에 보이는 영역을 사용합니다. 두 경우 모두 `artis.screenshot` 으로 캡처합니다.
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` 는 장면 변환 전의 PNG 데이터 URL을 반환합니다. 기본 정책 `fail` 에서는 카드 캡처가 실패한 그룹이 `undefined` 를 반환하고 다른 그룹은 계속 내보낼 수 있습니다. `placeholder` 는 원래 위치에 누락 표시를 그립니다. `cardCaptureStyle` 은 캡처 중에만 적용됩니다.
+
+SDK가 만든 격리 HTML 카드에는 스크립트와 Blob 모듈을 허용하세요. ESM에서는 첫 캡처 시 로드하는 `dist/capture/` 를 유지하세요. 자체 HTTP 미리보기를 제공하는 Node 호스트는 `@galacean/artis/capture` 에서 `captureAssets` 를 가져와 iframe 진입 응답 끝에 `bridge` 내용을 인라인 스크립트로 추가합니다. 같은 주소의 `?__artis_capture=v1` 요청에는 `renderer` 를 JavaScript 모듈로 제공합니다. 두 파일 모두 미리보기의 접근 제어와 CSP를 따릅니다. 격리된 외부 페이지에는 캡처 스크립트가 필요합니다.
+
 UMD 배포의 경우 GE 런타임을 먼저 로드한 다음 의존성 순서대로 플러그인을 로드하고, Artis를 마지막에 로드하세요. `editor-gizmo`는 GUI, 리치 텍스트 및 멀티미디어 플러그인에 의존합니다. 전역 이름과 전체 스크립트 예제는 [패키지 UMD 참조](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn)를 참조하세요. 프로덕션에서는 CDN 에셋을 자체 호스팅하세요.
+
+### Artis App 뷰어에 주석 연결하기
+
+신뢰할 수 있는 뷰어의 마운트 함수에서 선택적 `DocumentContext.annotation` 을 사용합니다. 캔버스에서 현재 슬라이드를 선택하거나 뷰어 버튼으로 `request()` 를 호출해 편집 가능한 초안을 엽니다. 사용자가 전송해야 작업이 생성됩니다.
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+카드마다 Surface 하나를 등록하고 같은 문서 버전에서 개체 ID를 유지합니다. `hitTest([x, y], signal)` 의 상대 좌표는 가시 영역의 왼쪽 위 `[0, 0]` 부터 오른쪽 아래 `[1, 1]` 까지입니다. 비동기 응답이 350밀리초 안에 없으면 일반 캔버스 주석으로 전환합니다. 선택 사항인 `rect` 의 왼쪽, 위쪽, 너비, 높이도 같은 단위입니다. `metadata` 에는 사용자가 공유할 정보만 넣으세요.
+
+결과의 `controls` 로 색상, 범위, 목록, 스위치를 정의합니다. `applyControl(id, value, phase)` 에서 `preview`, `preview-original`, `reset` 을 처리해 미리 보기, 원본 비교, 복원을 지원하세요. 미리보기는 작품에 저장하지 않습니다. 메시지에는 변경된 항목의 이전 값과 제안 값이 담깁니다.
 
 ## 통합 체크리스트
 

@@ -53,6 +53,7 @@ export type CardRasterizeOptions = {
   height: number;
   pixelRatio?: number;
   captureStyle?: string;
+  captureMode?: 'viewport';
   snapdomOptions?: SnapdomOptions;
 }
 

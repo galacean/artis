@@ -17,6 +17,7 @@ export type DocumentContext = {
   document: DocumentDescriptor;
   resources: DocumentResources;
   signal: AbortSignal;
+  annotation?: import('./annotation.js').ViewerAnnotations;
   /** Only for this presentation; not written into the document or renderer preferences. */
   locale?: string;
   config?: Readonly<import('@galacean/artis-app-protocol').PluginValues>;

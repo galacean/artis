@@ -135,7 +135,50 @@ ID ทางธุรกิจอาจแตกต่างจาก ID รั�
 
 โฮสต์จัดเตรียม `assetImportProvider` สำหรับการนำเข้าภาพ วิดีโอ และ Effect ในเครื่อง ใช้ `artis.screenshot.generateByItemIds()` สำหรับภาพหน้าจอบางส่วน HTML Cards จะถูกแรสเตอร์ที่ขนาดปัจจุบันก่อนรวมกับองค์ประกอบอื่น
 
+### การจับภาพการ์ด
+
+การส่งออกโปสเตอร์มักต้องคงการหมุนและการครอบตัดบนผืนงาน ส่วนการทำเครื่องหมายบนปุ่มเว็บต้องใช้พื้นที่การ์ดที่มองเห็นขณะคลิก ทั้งสองแบบใช้ `artis.screenshot` ได้
+
+```ts
+const card = await artis.screenshot.captureCard(id, {
+  cardCaptureMode: 'viewport',
+  cardPixelRatio: 2,
+});
+
+const preview = await artis.screenshot.generateByItemIds(ids, {
+  cardCaptureMode: 'viewport',
+  onCardCaptureFailure: 'placeholder',
+});
+```
+
+`captureCard` คืนค่า URL ข้อมูล PNG ก่อนใช้การแปลงของฉาก ภายใต้นโยบายเริ่มต้น `fail` หากจับภาพการ์ดไม่ได้ กลุ่มนั้นจะคืนค่า `undefined` แต่กลุ่มอื่นยังส่งออกต่อได้ ส่วน `placeholder` จะแสดงสัญลักษณ์ภาพที่หายไป ณ ตำแหน่งเดิม สไตล์ `cardCaptureStyle` มีผลเฉพาะขณะจับภาพ
+
+การ์ด HTML ที่ SDK สร้างในสภาพแวดล้อมแยกต้องอนุญาตสคริปต์และโมดูล Blob เมื่อใช้ ESM ให้เก็บ `dist/capture/` ไว้เพื่อโหลดเมื่อจับภาพครั้งแรก โฮสต์ Node ที่ให้บริการตัวอย่างผ่าน HTTP เองสามารถนำเข้า `captureAssets` จาก `@galacean/artis/capture` ได้ เพิ่มเนื้อหาของ `bridge` เป็นสคริปต์แบบอินไลน์ท้ายการตอบกลับแรกของ iframe และให้บริการ `renderer` เป็นโมดูล JavaScript ที่ URL เดิมพร้อม `?__artis_capture=v1` ใช้การควบคุมการเข้าถึงและ CSP เดียวกับตัวอย่างสำหรับทั้งสองไฟล์ หน้าเว็บภายนอกที่ทำงานแบบแยกต้องติดตั้งสคริปต์จับภาพเอง
+
 สำหรับการติดตั้งแบบ UMD ให้โหลด GE runtime ก่อน จากนั้นโหลดปลั๊กอินตามลำดับการพึ่งพา และโหลด Artis เป็นลำดับสุดท้าย `editor-gizmo` ขึ้นอยู่กับปลั๊กอิน GUI, rich-text และ multimedia ดู [เอกสารอ้างอิง UMD ของแพ็กเกจ](https://github.com/galacean/artis/blob/HEAD/packages/artis/README.md#load-the-umd-build-from-a-cdn) สำหรับชื่อโกลบอลและตัวอย่างสคริปต์ที่สมบูรณ์ ให้โฮสต์แอสเซ็ต CDN ด้วยตนเองในสภาพแวดล้อมการผลิต
+
+### การเพิ่มหมายเหตุในตัวแสดงผลของ Artis App
+
+ใช้พร็อพเพอร์ตีเสริม `DocumentContext.annotation` ในฟังก์ชันเมานต์ของตัวแสดงผลที่เชื่อถือได้ ผู้ใช้เลือกสไลด์ปัจจุบันได้จากผืนงานหรือปุ่มในตัวแสดงผล การเรียก `request()` เปิดฉบับร่างที่แก้ไขได้ งานจะถูกสร้างเมื่อผู้ใช้กดส่ง
+
+```ts
+const current = () => ({
+  id: pages[index],
+  label: title,
+  role: 'slide',
+  metadata: { page: index + 1, source: pages[index] },
+});
+const surface = context.annotation?.registerSurface({
+  id: 'slides.page',
+  hitTest: () => current(),
+});
+button.onclick = () => surface?.request({ target: current() });
+return () => surface?.dispose();
+```
+
+ลงทะเบียนหนึ่ง Surface ต่อการ์ดและใช้ ID วัตถุเดิมภายในเอกสารรุ่นเดียวกัน `hitTest([x, y], signal)` รับพิกัดสัมพัทธ์จากมุมซ้ายบน `[0, 0]` ถึงมุมขวาล่าง `[1, 1]` ของพื้นที่ที่มองเห็น ตอบกลับแบบอะซิงโครนัสได้ เมื่อครบ 350 มิลลิวินาที Artis จะใช้เครื่องหมายปกติบนผืนงาน ฟิลด์เสริม `rect` ระบุระยะจากซ้าย ระยะจากบน ความกว้าง และความสูงด้วยหน่วยเดียวกัน ใส่ใน `metadata` เฉพาะข้อมูลที่ผู้ใช้ยินดีแชร์
+
+ใช้ `controls` ในผลลัพธ์เพื่อกำหนดตัวเลือกสี แถบเลื่อน รายการตัวเลือก และสวิตช์ จัดการ `preview`, `preview-original` และ `reset` ใน `applyControl(id, value, phase)` เพื่อแสดงตัวอย่าง เปรียบเทียบกับต้นฉบับ และคืนค่า อย่าบันทึกตัวอย่างชั่วคราวลงในผลงาน ข้อความจะมีค่าเดิมและค่าที่เสนอของฟิลด์ที่แก้ไข
 
 ## รายการตรวจสอบการผสานรวม
 

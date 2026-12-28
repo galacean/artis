@@ -9,6 +9,7 @@ import {
 } from '@galacean/artis-plugins/ui-design/web';
 import type { UIDesignCardReference } from '@galacean/artis-plugins/ui-design/web';
 import { cards } from './ui-design-card';
+import { AnnotationSurfaceRegistry } from '../annotations/surface';
 
 const {
   attachUIArtifactCard,
@@ -29,6 +30,12 @@ const {
   uiArtifactCacheKey,
   withUIArtifactAttachLock,
 } = cards!;
+
+const surfaces = new AnnotationSurfaceRegistry();
+const host = {
+  artis: () => undefined,
+  annotations: (id: string) => surfaces.forItem(id, 'Annotate'),
+};
 
 const reference = {
   id: 'artifact-a',
@@ -135,7 +142,7 @@ describe('UI design artifact canvas cards', () => {
   });
 
   it('enables double-click interaction for HTML prototypes without enabling design-system editing', () => {
-    const types = createUIDesignCardTypes('project-a', new Map());
+    const types = createUIDesignCardTypes('project-a', new Map(), host);
 
     expect(types.find(type => type.type === UI_HTML_CARD_TYPE)?.editable).toBe(true);
     expect(types.find(type => type.type === UI_HTML_CARD_TYPE)?.focusMode).toBe('fit');
@@ -400,7 +407,7 @@ describe('UI design artifact canvas cards', () => {
   });
 
   it('registers reference-backed HTML and design-system card types', () => {
-    const types = createUIDesignCardTypes('project-a', new Map());
+    const types = createUIDesignCardTypes('project-a', new Map(), host);
 
     expect(types.map(config => config.type)).toEqual([UI_HTML_CARD_TYPE, UI_DESIGN_SYSTEM_CARD_TYPE]);
     expect(types.every(config => config.autoScale === false && config.autoHeight === false)).toBe(true);
