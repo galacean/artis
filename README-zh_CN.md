@@ -109,7 +109,7 @@ await canvas.run({
 
 例如，给报名页添加 PDF 预览时，App Client 的 [`/renderer`](./packages/app-client/README-zh_CN.md#在浏览器中预览文档) 负责挂载，Document Renderers 提供 PDF 阅读器。只想用本机 Agent 创作时，Connect 已包含 [daemon](./apps/daemon/README-zh_CN.md)，无需单独安装服务端。
 
-[服务架构与扩展](./docs/app-services-zh_CN.md) · [发布分组与版本](./docs/publish-guide-zh_CN.md) · [主题编辑示例](./web-packages/design-system/README-zh_CN.md)
+[服务架构与扩展](./docs/app-services-zh_CN.md) · [包版本管理](./docs/developing-zh_CN.md#包版本管理) · [主题编辑示例](./web-packages/design-system/README-zh_CN.md)
 
 ## 开发与贡献
 

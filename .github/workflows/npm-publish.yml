@@ -1,0 +1,133 @@
+name: Publish npm packages
+run-name: npm ${{ inputs.mode }} · ${{ inputs.scope }} · ${{ inputs.tag }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Dry Run prepares downloadable archives. Publish on main previews first, then waits for approval.
+        type: choice
+        options: ['Dry Run', 'Publish']
+        default: 'Dry Run'
+        required: true
+      scope:
+        description: >-
+          all, canvas-sdk, design-sdk, document-sdk, app-service-sdk, cli, or comma-separated package names.
+          Append ... to include dependencies, e.g. @galacean/artis-connect...
+        required: true
+        default: all
+        type: string
+      tag:
+        description: npm dist-tag for new versions only. Use latest for stable versions.
+        required: true
+        type: choice
+        options: [alpha, beta, latest]
+        default: beta
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release-${{ inputs.mode == 'Publish' && 'publish' || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      artifact: ${{ steps.archives.outputs.artifact-id }}
+    steps:
+      - name: Require main for publishing
+        if: inputs.mode == 'Publish' && github.ref != 'refs/heads/main'
+        run: |
+          echo '::error::Select main to publish packages.'
+          exit 1
+
+      - uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.10
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build and verify pending packages in the selected scope
+        id: preview
+        env:
+          RELEASE_MODE: ${{ inputs.mode }}
+          RELEASE_SCOPE: ${{ inputs.scope }}
+          DIST_TAG: ${{ inputs.tag }}
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: node scripts/npm-release.mjs prepare
+
+      - uses: actions/upload-artifact@v4
+        id: archives
+        if: steps.preview.outputs.ready == 'true'
+        with:
+          name: npm-release-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/npm-release/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Link the verified archives
+        if: steps.archives.outputs.artifact-id != ''
+        env:
+          ARCHIVES_URL: ${{ steps.archives.outputs.artifact-url }}
+        run: echo "[Download verified packages and release.json]($ARCHIVES_URL) (available for 3 days)" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: prepare
+    if: inputs.mode == 'Publish' && github.ref == 'refs/heads/main' && needs.prepare.outputs.artifact != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    steps:
+      - name: Verify approval for this run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e 'any(.[]; .state == "approved" and any(.environments[]; .name == "npm"))' ||
+            { echo '::error::Approval required. Check required reviewers on the npm environment.'; exit 1; }
+
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/*.mjs
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact }}
+          path: ${{ runner.temp }}/npm-release
+          merge-multiple: true
+
+      - name: Publish via npm OIDC and tag each successful release
+        id: publish
+        env:
+          DIST_TAG: ${{ inputs.tag }}
+          NPM_CONFIG_USERCONFIG: /dev/null
+        run: node scripts/npm-release.mjs upload
+
+      - name: Explain how to recover a partial release
+        if: failure() && steps.publish.outcome == 'failure'
+        run: |
+          echo 'Check npm and the Git tags before retrying. If main is unchanged, use **Re-run failed jobs** within 3 days to reuse the verified archives and repair missing tags. A new workflow run skips published versions.' >> "$GITHUB_STEP_SUMMARY"

@@ -16,7 +16,7 @@
 | 工作区文件与冲突 | `pnpm --filter @galacean/artis-workspace test` |
 | 沙箱执行和恢复 | `pnpm --filter @galacean/artis-sandbox-opensandbox test` |
 
-改动服务地址、代理或 daemon 引用时加跑 `pnpm lint`。改动包依赖时运行 `pnpm publish:list`。改动 CLI、Skill 或随包资源时运行[产物测试](developing-zh_CN.md#源码和发布产物各自怎样验证)。
+改动服务地址、代理或 daemon 引用时加跑 `pnpm lint`。改动包依赖时运行 `node --test scripts/tests/release-packages.test.mjs`。改动 CLI、Skill 或随包资源时运行[产物测试](developing-zh_CN.md#源码和发布产物各自怎样验证)。
 
 ## 工作区按需取用与唤醒
 

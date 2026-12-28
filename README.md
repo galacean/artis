@@ -109,7 +109,7 @@ Start with `@galacean/artis` for an embedded canvas. Add the Agent SDK to let yo
 
 For example, to display a PDF in a signup page, use [`/renderer`](./packages/app-client/README.md#preview-documents-in-a-browser) from App Client to mount the PDF reader from Document Renderers. To create work with a local agent, Connect includes the [daemon](./apps/daemon/README.md) so you can skip a separate server installation.
 
-[Service architecture and extensions](./docs/app-services.md) · [Release groups and versions](./docs/publish-guide.md) · [Theme editor demo](./web-packages/design-system/README.md)
+[Service architecture and extensions](./docs/app-services.md) · [Package versions](./docs/developing.md#package-versions) · [Theme editor demo](./web-packages/design-system/README.md)
 
 ## Develop and contribute
 

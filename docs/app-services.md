@@ -92,11 +92,11 @@ Run `pnpm lint` from the repository root after changing connections, routes or h
 
 The [ESLint rules](../eslint.config.mjs) check service addresses in `site/src`, `apps/*/src` and `packages/*/src`. Tests can use local addresses and API paths. The restriction on importing the daemon also applies to tests in shared package source directories.
 
-Run `pnpm publish:list` to check [release groups](publish-guide.md#select-packages-and-versions) and package dependencies after changing them. After changing pairing or proxy paths, use [browser checks](app-service-integration.md#browser-checks) to verify where requests go.
+Run `node --test scripts/tests/release-packages.test.mjs` after changing the package list or dependencies. After changing pairing or proxy paths, use [browser checks](app-service-integration.md#browser-checks) to verify where requests go.
 
 ### Package distribution
 
-The Connect CLI bundles the local daemon. Users can pair immediately after installation, while contributors can still run the daemon from source. The OpenSandbox adapter ships with its backend. Local process management stays in the repository. For a custom backend, use the [App Server extension points](../packages/app-server/README.md#extension-points). See the [release guide](publish-guide.md) for the package list.
+The Connect CLI bundles the local daemon. Users can pair immediately after installation, while contributors can still run the daemon from source. The OpenSandbox adapter ships with its backend. Local process management stays in the repository. For a custom backend, use the [App Server extension points](../packages/app-server/README.md#extension-points). See the [public package list](../scripts/release-packages.mjs).
 
 ## What a host supplies
 

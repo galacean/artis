@@ -2,7 +2,6 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
@@ -14,6 +13,10 @@ export const groups = {
   'app-service-sdk': ['@galacean/artis-app-protocol', '@galacean/artis-app-client', '@galacean/artis-app-server', '@galacean/artis-workspace', '@galacean/artis-plugins'],
   cli: ['@galacean/artis-connect'],
 };
+
+export function archiveName({ name, version }) {
+  return name.replace(/^@/, '').replace('/', '-') + '-' + version + '.tgz';
+}
 
 export function workspaces() {
   const list = execFileSync(pnpm, ['-r', 'list', '--depth', '-1', '--json'], { cwd: root, encoding: 'utf8' });
@@ -50,8 +53,12 @@ export function checkPackages(packages) {
   return byName;
 }
 
-// Resolve selectors to literal names so pnpm never publishes a private build dependency.
-export function selectPackages(packages, { group, filter = [] }) {
+// Only public runtime dependencies belong in an expanded release scope.
+export function selectPackages(packages, { group, filter = [], scope }) {
+  if (scope !== undefined && scope !== 'all') {
+    if (Object.hasOwn(groups, scope)) group = scope;
+    else filter = scope.split(',').map(name => name.trim());
+  }
   const byName = checkPackages(packages);
   const selected = new Set();
   const expanded = new Set();
@@ -68,7 +75,7 @@ export function selectPackages(packages, { group, filter = [] }) {
     }
   }
   if (group !== undefined && !Object.hasOwn(groups, group)) throw new Error('Unknown release group: ' + group);
-  if (group && filter.length) throw new Error('Use either --group or --filter.');
+  if (group && filter.length) throw new Error('Choose a release group or individual packages.');
   const selectors = group ? groups[group] : filter.length ? filter : Object.values(groups).flat();
 
   for (const selector of selectors) add(selector.replace(/\.\.\.$/, ''), selector.endsWith('...'));
@@ -77,20 +84,46 @@ export function selectPackages(packages, { group, filter = [] }) {
   return [...selected];
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: {
-    group: { type: 'string' }, filter: { type: 'string', multiple: true }, tag: { type: 'string' },
-    publish: { type: 'boolean' }, list: { type: 'boolean' }, 'dry-run': { type: 'boolean' }, 'no-git-checks': { type: 'boolean' },
-  } });
-  const names = selectPackages(workspaces(), values);
+export const registry = 'https://registry.npmjs.org';
 
-  console.info(names.join('\n'));
-  if (!values.list && (values.publish || values['dry-run'])) {
-    execFileSync(pnpm, [
-      '-r', ...names.flatMap(name => ['--filter', name]), 'publish',
-      ...(values.tag ? ['--tag', values.tag] : []),
-      ...(values['dry-run'] ? ['--dry-run', '--report-summary'] : []),
-      ...(values['no-git-checks'] ? ['--no-git-checks'] : []),
-    ], { cwd: root, stdio: 'inherit' });
+export async function registryPackage(name) {
+  const response = await fetch(registry + '/' + name.replace('/', '%2f'), {
+    headers: { Accept: 'application/vnd.npm.install-v1+json' },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (response.status === 404) return undefined;
+  if (!response.ok) throw new Error('Cannot check ' + name + ' on npm (HTTP ' + response.status + ').');
+  const data = await response.json();
+  if (data.name !== name || !data.versions || !data['dist-tags']) throw new Error('Invalid npm metadata for ' + name);
+  return data;
+}
+
+// pnpm pack supplies the order. Check only versions needed for this selection,
+// including exact runtime dependencies that will not be part of the upload.
+export async function releasePlan(packages, names, tag, lookup = registryPackage) {
+  const local = new Map(packages.map(pkg => [pkg.name, pkg]));
+  const metadata = new Map();
+  const plan = [];
+  async function get(name) {
+    if (!metadata.has(name)) metadata.set(name, await lookup(name));
+    return metadata.get(name);
   }
+
+  for (const name of names) {
+    const pkg = local.get(name);
+    const data = await get(name);
+    const version = pkg.version;
+    const skip = !!data?.versions[version];
+    plan.push({ name, version, current: data?.['dist-tags'][tag], firstPublish: !data, skip });
+    if (skip) continue;
+    if (tag === 'latest' && version.includes('-')) throw new Error('Cannot publish a prerelease to latest: ' + name);
+    for (const dep of Object.keys({ ...pkg.dependencies, ...pkg.optionalDependencies })) {
+      if (!local.has(dep) || names.includes(dep)) continue;
+      const required = local.get(dep).version;
+      if (!(await get(dep))?.versions[required]) {
+        throw new Error(name + ' needs ' + dep + '@' + required + '. Include it with ' + name + '...');
+      }
+    }
+  }
+  return plan;
 }
