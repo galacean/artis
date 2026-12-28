@@ -24,12 +24,12 @@ Artis 為 AI Native 創意產品提供可編輯畫布，Agent SDK 將畫布上�
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | 解析 `DESIGN.md`，生成設計主題 |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | 在 React 中預覽和編輯主題 |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | 在 React 中編輯幻燈片和 SVG 元素 |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | 為文件卡片提供 PDF、網頁、表格和 3D 模型等閱讀器 |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | 為文件卡片提供 PDF、網頁、表格和 3D 模型等閱讀器 |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | 對齊客戶端與服務端的請求、事件和檔案格式 |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | 連線專案服務、訂閱事件，用 `/renderer` 掛載文件 |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | 提供專案、協作和任務服務，接入自己的 Agent |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | 宣告、檢查工作區檔案並交付作品，提供 `artis-workspace` 命令 |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | 按需啟用 UI 設計、媒體生成和 SVG 幻燈片，註冊工具、創作模式和閱讀器 |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | 連線專案服務、訂閱事件，用 `/renderer` 掛載文件 |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | 提供專案、協作和任務服務，接入自己的 Agent |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | 宣告、檢查工作區檔案並交付作品，提供 `artis-workspace` 命令 |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | 按需啟用 UI 設計、媒體生成和 SVG 幻燈片，註冊工具、創作模式和閱讀器 |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | 啟動本機服務並把網頁配對到自己的 Agent |
 
 ## 系統關係

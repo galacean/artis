@@ -57,8 +57,6 @@ jobs:
 
       - name: Build the website and App from the verified packages
         if: env.PAGES_URL != ''
-        env:
-          ARTIS_PAGES_DATA_BASE_URL: ${{ inputs.pages_url && vars.ARTIS_PAGES_DATA_BASE_URL || '' }}
         run: pnpm build:pages --reuse-build --url "$PAGES_URL"
 
       - name: Check Pages navigation and local CLI pairing

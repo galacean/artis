@@ -24,12 +24,12 @@ Artis는 AI 네이티브 크리에이티브 제품을 위한 편집 가능한 �
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | `DESIGN.md`를 해석해 디자인 테마 생성 |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | React에서 테마 미리 보기와 편집 |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | React에서 슬라이드와 SVG 요소 편집 |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | 문서 카드에 PDF, 웹페이지, 스프레드시트, 3D 모델 뷰어 제공 |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | 문서 카드에 PDF, 웹페이지, 스프레드시트, 3D 모델 뷰어 제공 |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | 클라이언트와 서버의 요청, 이벤트, 파일 형식 공유 |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | 프로젝트 서비스 연결, 이벤트 구독, `/renderer`로 문서 표시 |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | 프로젝트, 협업, 작업 서비스를 제공하고 자체 에이전트 연결 |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | 작업 공간 파일 선언·검사와 작품 전달, `artis-workspace` 명령 제공 |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | 필요한 UI 디자인, 미디어 생성, SVG 슬라이드를 활성화하고 도구, 창작 모드, 뷰어 등록 |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | 프로젝트 서비스 연결, 이벤트 구독, `/renderer`로 문서 표시 |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | 프로젝트, 협업, 작업 서비스를 제공하고 자체 에이전트 연결 |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | 작업 공간 파일 선언·검사와 작품 전달, `artis-workspace` 명령 제공 |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | 필요한 UI 디자인, 미디어 생성, SVG 슬라이드를 활성화하고 도구, 창작 모드, 뷰어 등록 |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | 로컬 서비스를 시작하고 웹페이지를 자체 에이전트와 페어링 |
 
 ## 시스템 관계

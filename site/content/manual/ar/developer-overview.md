@@ -24,12 +24,12 @@
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | تحليل `DESIGN.md` وإنشاء سمات التصميم |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | معاينة السمات وتحريرها في React |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | تحرير الشرائح وعناصر SVG في React |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | توفير قارئات PDF وصفحات الويب والجداول والنماذج ثلاثية الأبعاد لبطاقات المستندات |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | توفير قارئات PDF وصفحات الويب والجداول والنماذج ثلاثية الأبعاد لبطاقات المستندات |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | مشاركة الطلبات والأحداث وصيغ الملفات بين العميل والخادم |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | الاتصال بخدمة المشاريع والاشتراك في الأحداث وعرض المستندات عبر `/renderer` |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | توفير خدمات المشاريع والتعاون والمهام وربط وكيلك |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | التصريح بملفات مساحة العمل والتحقق منها وتسليم الأعمال؛ يوفر أمر `artis-workspace` |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | تفعيل تصميم UI وتوليد الوسائط وشرائح SVG حسب الحاجة؛ وتسجيل الأدوات والأوضاع والقارئات |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | الاتصال بخدمة المشاريع والاشتراك في الأحداث وعرض المستندات عبر `/renderer` |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | توفير خدمات المشاريع والتعاون والمهام وربط وكيلك |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | التصريح بملفات مساحة العمل والتحقق منها وتسليم الأعمال؛ يوفر أمر `artis-workspace` |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | تفعيل تصميم UI وتوليد الوسائط وشرائح SVG حسب الحاجة؛ وتسجيل الأدوات والأوضاع والقارئات |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | بدء الخدمة المحلية وإقران صفحة الويب بوكيلك |
 
 ## علاقات النظام

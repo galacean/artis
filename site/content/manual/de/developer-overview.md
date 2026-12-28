@@ -24,12 +24,12 @@ Beginnen Sie für eine eingebettete Canvas mit `@galacean/artis`. Ergänzen Sie 
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | `DESIGN.md` parsen und Designthemen erzeugen |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | Themen in React anzeigen und bearbeiten |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | Folien und SVG-Elemente in React bearbeiten |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | Viewer für PDF, Webseiten, Tabellen und 3D-Modelle in Dokumentkarten bereitstellen |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | Viewer für PDF, Webseiten, Tabellen und 3D-Modelle in Dokumentkarten bereitstellen |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | Anfragen, Ereignisse und Dateiformate zwischen Client und Server abstimmen |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | Projektdienst verbinden, Ereignisse abonnieren und Dokumente über `/renderer` einbinden |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | Projekt-, Kollaborations- und Aufgabendienste mit eigenem Agenten bereitstellen |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | Arbeitsbereichsdateien deklarieren und prüfen, Werke ausliefern; CLI `artis-workspace` |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | UI-Design, Mediengenerierung und SVG-Folien nach Bedarf aktivieren; Werkzeuge, Modi und Viewer registrieren |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | Projektdienst verbinden, Ereignisse abonnieren und Dokumente über `/renderer` einbinden |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | Projekt-, Kollaborations- und Aufgabendienste mit eigenem Agenten bereitstellen |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | Arbeitsbereichsdateien deklarieren und prüfen, Werke ausliefern; CLI `artis-workspace` |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | UI-Design, Mediengenerierung und SVG-Folien nach Bedarf aktivieren; Werkzeuge, Modi und Viewer registrieren |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | Lokalen Dienst starten und die Webseite mit dem eigenen Agenten koppeln |
 
 ## Systembeziehungen

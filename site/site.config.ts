@@ -16,9 +16,7 @@ function optionalURL(value: unknown): string | undefined {
 
 const mode = import.meta.env.DEV ? 'development' : 'production';
 const defaultAppURL = import.meta.env.DEV ? __ARTIS_DEV_APP_URL__ : `${import.meta.env.BASE_URL}app/`;
-const dataBaseURL = optionalURL(import.meta.env.VITE_SITE_DATA_BASE_URL)
-  ?? optionalURL(dataBaseURLs?.[mode])
-  ?? import.meta.env.BASE_URL;
+const dataBaseURL = optionalURL(dataBaseURLs?.[mode]) ?? import.meta.env.BASE_URL;
 
 export const artisAppHref = optionalURL(import.meta.env.VITE_ARTIS_APP_URL) ?? defaultAppURL;
 

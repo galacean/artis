@@ -24,12 +24,12 @@ Artis มอบแคนวาสที่แก้ไขได้สำหร�
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | อ่าน `DESIGN.md` และสร้างธีมการออกแบบ |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | ดูตัวอย่างและแก้ไขธีมใน React |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | แก้ไขสไลด์และองค์ประกอบ SVG ใน React |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | ตัวอ่าน PDF เว็บเพจ ตาราง และโมเดล 3D สำหรับการ์ดเอกสาร |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | ตัวอ่าน PDF เว็บเพจ ตาราง และโมเดล 3D สำหรับการ์ดเอกสาร |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | ใช้รูปแบบคำขอ เหตุการณ์ และไฟล์ร่วมกันระหว่างไคลเอนต์กับเซิร์ฟเวอร์ |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | เชื่อมบริการโปรเจกต์ สมัครรับเหตุการณ์ และแสดงเอกสารด้วย `/renderer` |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | บริการโปรเจกต์ การทำงานร่วมกัน และงาน พร้อมเชื่อมเอเจนต์ของคุณ |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | ประกาศและตรวจสอบไฟล์พื้นที่ทำงานเพื่อส่งมอบผลงาน มีคำสั่ง `artis-workspace` |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | เปิดออกแบบ UI สร้างสื่อ และสไลด์ SVG ตามต้องการ พร้อมลงทะเบียนเครื่องมือ โหมด และตัวอ่าน |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | เชื่อมบริการโปรเจกต์ สมัครรับเหตุการณ์ และแสดงเอกสารด้วย `/renderer` |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | บริการโปรเจกต์ การทำงานร่วมกัน และงาน พร้อมเชื่อมเอเจนต์ของคุณ |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | ประกาศและตรวจสอบไฟล์พื้นที่ทำงานเพื่อส่งมอบผลงาน มีคำสั่ง `artis-workspace` |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | เปิดออกแบบ UI สร้างสื่อ และสไลด์ SVG ตามต้องการ พร้อมลงทะเบียนเครื่องมือ โหมด และตัวอ่าน |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | เริ่มบริการในเครื่องและจับคู่เว็บเพจกับเอเจนต์ของคุณ |
 
 ## ความสัมพันธ์ของระบบ

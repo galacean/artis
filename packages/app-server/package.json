@@ -1,5 +1,6 @@
 {
   "name": "@galacean/artis-app-server",
+  "version": "1.0.0",
   "type": "module",
   "repository": {
     "type": "git",
@@ -41,7 +42,6 @@
     "@galacean/artis": "workspace:*",
     "tsx": "catalog:"
   },
-  "version": "0.0.1",
   "description": "Reusable Artis application service with injected execution, workspace and access policies.",
   "license": "MIT",
   "files": [

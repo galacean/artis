@@ -5,7 +5,7 @@
     "manual": "/:locale/manual/",
     "api": "/:locale/api/"
   },
-  "sourceLocale": "zh-CN",
+  "sourceLocale": "en",
   "defaultLocale": "zh-CN",
   "locales": ["zh-CN", "en", "zh-TW", "ja", "ko", "de", "pt", "es", "fr", "tr", "ar", "ru", "uk", "th"],
   "pages": [{
@@ -108,77 +108,11 @@
         "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
       },
       {
-        "key": "document-renderers",
-        "name": "@galacean/artis-document-renderers",
-        "directory": "packages/document-renderers",
-        "tsconfig": "tsconfig.build.json",
-        "entries": [
-          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
-          { "key": "vite", "source": "src/vite.ts", "types": "dist/vite.d.ts" },
-          { "key": "html-preview", "source": "src/html-preview.ts", "types": "dist/html-preview.d.ts" }
-        ],
-        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
-      },
-      {
         "key": "app-protocol",
         "name": "@galacean/artis-app-protocol",
         "directory": "packages/app-protocol",
         "tsconfig": "tsconfig.build.json",
         "entries": [{ "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" }],
-        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
-      },
-      {
-        "key": "app-client",
-        "name": "@galacean/artis-app-client",
-        "directory": "packages/app-client",
-        "tsconfig": "tsconfig.build.json",
-        "entries": [
-          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
-          { "key": "renderer", "source": "src/renderer/index.ts", "types": "dist/renderer/index.d.ts" }
-        ],
-        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
-      },
-      {
-        "key": "app-server",
-        "name": "@galacean/artis-app-server",
-        "directory": "packages/app-server",
-        "tsconfig": "tsconfig.build.json",
-        "entries": [
-          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
-          { "key": "runtime", "source": "src/runtime.ts", "types": "dist/runtime.d.ts" },
-          { "key": "tools", "source": "src/tools.ts", "types": "dist/tools.d.ts" },
-          { "key": "workspace", "source": "src/workspace.ts", "types": "dist/workspace.d.ts" },
-          { "key": "plugin", "source": "src/plugin.ts", "types": "dist/plugin.d.ts" },
-          { "key": "testing", "source": "src/testing.ts", "types": "dist/testing.d.ts" }
-        ],
-        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
-      },
-      {
-        "key": "plugins",
-        "name": "@galacean/artis-plugins",
-        "directory": "packages/plugins",
-        "tsconfig": "tsconfig.build.json",
-        "entries": [
-          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
-          { "key": "server", "source": "src/server.ts", "types": "dist/server.d.ts" },
-          { "key": "web", "source": "src/web.ts", "types": "dist/web.d.ts" },
-          { "key": "ui-design/web", "source": "src/ui-design/web.ts", "types": "dist/ui-design/web.d.ts" },
-          { "key": "ui-design/components", "source": "src/ui-design/components.ts", "types": "dist/ui-design/components.d.ts" },
-          { "key": "ui-design/protocol", "source": "src/ui-design/protocol.ts", "types": "dist/ui-design/protocol.d.ts" }
-        ],
-        "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
-      },
-      {
-        "key": "workspace",
-        "name": "@galacean/artis-workspace",
-        "directory": "packages/workspace",
-        "tsconfig": "tsconfig.build.json",
-        "entries": [
-          { "key": "root", "source": "src/index.ts", "types": "dist/index.d.ts" },
-          { "key": "node", "source": "src/node/index.ts", "types": "dist/node/index.d.ts" },
-          { "key": "client", "source": "src/client.ts", "types": "dist/client.d.ts" },
-          { "key": "rules", "source": "src/node/declarations.ts", "types": "dist/node/declarations.d.ts" }
-        ],
         "readme": { "files": { "en": "README.md", "zh-CN": "README-zh_CN.md" } }
       }
     ]
@@ -198,6 +132,6 @@
   },
   "translationDirectory": "tmp/docs-tools",
   "dataBaseUrls": {
-    "production": ""
+    "production": "https://mdn.alipayobjects.com/rms/uri/file/as/4a112644/"
   }
 }

@@ -24,12 +24,12 @@ Yalnızca tuvali gömmek için `@galacean/artis` ile başlayın. Kendi ajanını
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | `DESIGN.md` dosyasını ayrıştırıp tasarım temaları üretme |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | React içinde temaları önizleme ve düzenleme |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | React içinde slaytları ve SVG öğelerini düzenleme |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | Belge kartları için PDF, web sayfası, tablo ve 3D model görüntüleyicileri sağlama |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | Belge kartları için PDF, web sayfası, tablo ve 3D model görüntüleyicileri sağlama |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | İstemci ve sunucu arasında istekleri, olayları ve dosya biçimlerini eşleme |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | Proje servisine bağlanma, olaylara abone olma, `/renderer` ile belgeleri bağlama |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | Proje, iş birliği ve görev servisleri sağlama ve kendi ajanınızı bağlama |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | Çalışma alanı dosyalarını tanımlama, doğrulama ve eser teslimi; `artis-workspace` komutu |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | UI tasarımı, medya üretimi ve SVG slaytlarını etkinleştirme; araç, mod ve görüntüleyici kaydı |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | Proje servisine bağlanma, olaylara abone olma, `/renderer` ile belgeleri bağlama |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | Proje, iş birliği ve görev servisleri sağlama ve kendi ajanınızı bağlama |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | Çalışma alanı dosyalarını tanımlama, doğrulama ve eser teslimi; `artis-workspace` komutu |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | UI tasarımı, medya üretimi ve SVG slaytlarını etkinleştirme; araç, mod ve görüntüleyici kaydı |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | Yerel servisi başlatıp web sayfasını kendi ajanınızla eşleştirme |
 
 ## Sistem İlişkileri
