@@ -1,0 +1,63 @@
+docs/developing.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 17,169-176,179
+  s_a4591f6dfb7fde::t_4c710465b6dbb2 177-178
+  s_a4591f6dfb7fde::t_1790f5db699451 180
+packages/artis/scripts/audit-tarball-consumer.mjs
+  s_a4591f6dfb7fde::t_02978d357cedf6 20-25
+package.json
+  s_a4591f6dfb7fde::t_02978d357cedf6 43-45
+docs/app-service-integration-zh_CN.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 19
+docs/app-service-integration.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 19
+scripts/npm-release.mjs
+  s_a4591f6dfb7fde::t_2ec3a71bfc0e6b 1-35,45-56,59-194
+  s_a4591f6dfb7fde::t_f39dc9895d2676 36-44,57-58
+README.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 112
+README-zh_CN.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 112
+scripts/release-packages.mjs
+  s_a4591f6dfb7fde::t_02978d357cedf6 17-20,56-61,78,87-110,112-126,128
+docs/app-services.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 95,99
+docs/app-services-zh_CN.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 97,101
+scripts/verify-connect-package.mjs
+  s_a4591f6dfb7fde::t_2ec3a71bfc0e6b 14-17,19,22-29,31-35,37,43,72-73,79-85,156-158
+  s_a4591f6dfb7fde::t_02978d357cedf6 5,9,18,20-21,36,38-42,44-46,50,86,95,155
+docs/developing-zh_CN.md
+  s_a4591f6dfb7fde::t_02978d357cedf6 17,170-177,180
+  s_a4591f6dfb7fde::t_4c710465b6dbb2 178-179
+  s_a4591f6dfb7fde::t_e0a3bfa656bea7 181
+scripts/tests/npm-release.test.mjs
+  s_a4591f6dfb7fde::t_65e28874a23b53 34
+  s_a4591f6dfb7fde::t_f39dc9895d2676 1-33,35-153
+.github/workflows/npm-publish.yml
+  s_a4591f6dfb7fde::t_2ec3a71bfc0e6b 1-133
+scripts/tests/release-packages.test.mjs
+  s_a4591f6dfb7fde::t_02978d357cedf6 3,34-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "70c7440a66a39f98589985dcba5c9cc3a1a15a3b",
+  "prompts": {},
+  "sessions": {
+    "s_a4591f6dfb7fde": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac3b-7c71-7d52-9890-3255f7b5a22e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_02978d357cedf6": 52,
+    "t_2ec3a71bfc0e6b": 52,
+    "t_4c710465b6dbb2": 52,
+    "t_65e28874a23b53": 52,
+    "t_f39dc9895d2676": 52
+  }
+}
