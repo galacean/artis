@@ -16,7 +16,7 @@ Run checks from the repository root. See [Validation](developing.md#validation) 
 | Workspace files and conflicts | `pnpm --filter @galacean/artis-workspace test` |
 | Sandbox execution and recovery | `pnpm --filter @galacean/artis-sandbox-opensandbox test` |
 
-Run `pnpm lint` for service addresses, proxies or daemon imports. Run `pnpm publish:list` for package dependencies. For CLI, skill or bundled resource changes, include [artifact tests](developing.md#source-and-artifact-tests).
+Run `pnpm lint` for service addresses, proxies or daemon imports. Run `node --test scripts/tests/release-packages.test.mjs` for package dependencies. For CLI, skill or bundled resource changes, include [artifact tests](developing.md#source-and-artifact-tests).
 
 ## Workspace delivery and wake-up
 

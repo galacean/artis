@@ -47,7 +47,6 @@ dist-ssr
 tmp
 
 .pnpm-store
-/pnpm-publish-summary.json
 
 AGENTS.md
 settings.local.json
