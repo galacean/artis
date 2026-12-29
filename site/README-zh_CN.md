@@ -32,18 +32,18 @@ pnpm dev:site
 
 网站默认从站点路径下的 `data/` 目录读取文档数据。例如，网站部署在 `/artis/` 时，数据路径为 `/artis/data/`。使用 `SITE_BASE_PATH` 设置站点路径，`VITE_SITE_ORIGIN` 设置规范网址的来源。
 
-如果单独部署数据，将 `site/dist/` 发布到网站，将 `site/data/` 发布到数据服务。在 `docs.config.json` 中将 `dataBaseUrls.production` 设为 `data/` 之前的地址前缀。`VITE_SITE_DATA_BASE_URL` 优先于该配置。两者留空或仅含空格时，网站使用默认路径。
+如果单独部署数据，将 `site/dist/` 发布到网站，将 `site/data/` 发布到 CDN，并在 `docs.config.json` 中将 `dataBaseUrls.production` 设为 `data/` 之前的地址前缀。留空或仅含空格时，网站回退到站点路径下的 `data/`。
 
 ## GitHub Pages
 
-完整多语言站点的静态路由数量已超过 `make build-site` 的 10,000 条上限，请用 `pnpm build:pages` 联合构建网站、文档数据和 Studio。配对后，浏览器直接向用户电脑上的 App Service 请求项目数据。项目、Agent 进程和模型凭据都留在用户电脑上。
+完整多语言站点的静态路由数量已超过 `make build-site` 的 10,000 条上限，请用 `make build-pages`（或 `pnpm build:pages`）联合构建网站和 Studio。配对后，浏览器直接向用户电脑上的 App Service 请求项目数据。项目、Agent 进程和模型凭据都留在用户电脑上。
 
 ### 构建与预览
 
 在仓库根目录执行以下命令。部署到自己的仓库或域名时，把示例地址换成包含部署子路径的完整网址。构建、预览和[浏览器验收](../docs/app-service-integration-zh_CN.md#pages-发布物)使用同一个 `--url`。
 
 ```sh
-pnpm build:pages --url https://galacean.github.io/artis/
+PAGES_URL=https://galacean.github.io/artis/ make build-pages
 pnpm preview:pages --url https://galacean.github.io/artis/
 ```
 
@@ -52,25 +52,19 @@ pnpm preview:pages --url https://galacean.github.io/artis/
 | 内容 | 路径 |
 | --- | --- |
 | 首页与手册 | `/artis/zh-CN/`、`/artis/en/` 及各自的 `manual/` 子目录 |
-| 文档数据 | `/artis/data/` |
+| 文档数据 | 由 `dataBaseUrls.production` 指定的 CDN（未配置时为 `/artis/data/`） |
 | Studio 与已保存项目 | `/artis/app/`、`/artis/app/?project=<id>` |
 | 任务追踪 | `/artis/app/session-trace.html` |
 
 Studio 在 App 内切换语言。项目链接把 ID 放在查询参数中，刷新时浏览器仍然加载同一个 `app/index.html`。
 
-[构建脚本](../scripts/build-pages.mjs)把网站、文档数据和 Studio 一起放入 `.pages/`。脚本通过临时配置从当前源码生成手册、API 参考、包 README 和搜索索引，无需历史 Git 标签或外部文档 CDN。[静态路由脚本](../scripts/pages-routes.mjs)使用 docs-tools 的内部接口，负责检查路由数量和产物大小，升级工具时需要核对这些接口。
+[构建脚本](../scripts/build-pages.mjs)把网站和 Studio 放入 `.pages/`。脚本通过临时配置从当前源码生成手册、API 参考、包 README 和搜索索引以产出静态路由，无需历史 Git 标签。若 `docs.config.json` 中已配置 `dataBaseUrls.production`，浏览器直接从该 CDN 拉取文档数据，`.pages/` 不会重复打包 `data/`；未配置时自动将 `data/` 一并复制到 `.pages/data/`。[静态路由脚本](../scripts/pages-routes.mjs)使用 docs-tools 的内部接口，负责检查路由数量和产物大小，升级工具时需要核对这些接口。
 
-部署地址决定网站的 `SITE_BASE_PATH` 和 Studio 的 `ARTIS_APP_BASE_PATH`。构建会覆盖本机的 `VITE_ARTIS_APP_URL` 和 `VITE_SITE_DATA_BASE_URL`，并设置 `VITE_ARTIS_CONNECT_REQUIRED=true`，让 Studio 在配对成功后才访问项目接口。
+部署地址决定网站的 `SITE_BASE_PATH` 和 Studio 的 `ARTIS_APP_BASE_PATH`。构建会设置 `VITE_ARTIS_APP_URL` 与 `VITE_ARTIS_CONNECT_REQUIRED=true`，让 Studio 在配对成功后才访问项目接口。
 
 ### 使用独立的文档 CDN
 
-Pages 默认从部署路径下的 `data/` 读取文档，与独立生产站点的 CDN 配置分开。要使用已翻译的数据，在 GitHub Actions 仓库变量中设置 `ARTIS_PAGES_DATA_BASE_URL` 后重新构建。也可以在本地测试。
-
-```sh
-ARTIS_PAGES_DATA_BASE_URL=https://cdn.example.com/artis/ pnpm build:pages --url https://galacean.github.io/artis/
-```
-
-示例中的 API 清单地址为 `https://cdn.example.com/artis/data/api/manifest.json`。该前缀同时用于手册、API、包 README 和搜索索引。CDN 需允许浏览器跨域读取，包含与本次发布的包、版本和路由匹配的完整数据。API 译文不随 Git 托管，发布前应先应用译文并重建搜索索引。清空变量并重新构建即可恢复站内数据。
+将 `make site-data` 生成的 `site/data/` 发布到 CDN，并在 `site/docs.config.json` 的 `dataBaseUrls.production` 中填入 `data/` 之前的地址前缀（例如 `https://cdn.example.com/artis/`，对应 API 清单地址 `https://cdn.example.com/artis/data/api/manifest.json`）。该前缀同时用于手册、API、包 README 和搜索索引。CDN 需允许浏览器跨域读取，包含与本次发布的包、版本和路由匹配的完整数据。API 译文不随 Git 托管，发布前应先应用译文并重建搜索索引。清空 `dataBaseUrls.production` 并重新构建即可恢复站内数据。
 
 ### 部署与上线检查
 

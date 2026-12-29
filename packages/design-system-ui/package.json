@@ -1,7 +1,7 @@
 {
   "name": "@galacean/design-system-ui",
   "description": "React UI components for DESIGN.md preview and theme editing.",
-  "version": "0.2.29-beta.html-dom-20261026",
+  "version": "1.0.0",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

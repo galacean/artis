@@ -6,7 +6,7 @@ TOKEN_ENV_FILE ?= .env
 export YUQUE_EXTERNAL_TOKEN
 
 # Declare that targets in this file are command entry points, not matching disk files.
-.PHONY: sync-skills manual-sync api-docs package-readmes search-index site-data static-routes build-site version stop-dev
+.PHONY: site-data build-site build-pages version stop-dev
 
 # Sync docs-tools built-in skills to the current repository.
 sync-skills:
@@ -46,8 +46,13 @@ build-site:
 	pnpm --filter site build
 	$(MAKE) static-routes
 
+# Build the combined GitHub Pages artifact (website, docs data, and Artis App).
+build-pages:
+	pnpm build:pages $(if $(PAGES_URL),--url "$(PAGES_URL)")
+
 # Update package version numbers in the repository.
 version:
+	pnpm build
 	pnpm exec update-version
 
 # Run the repository script to stop detected local development services.

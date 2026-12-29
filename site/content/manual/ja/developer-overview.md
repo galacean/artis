@@ -24,12 +24,12 @@ Artisは、AIネイティブなクリエイティブ製品向けの編集可能�
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | `DESIGN.md` を解析してデザインテーマを生成 |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | React でテーマをプレビュー、編集 |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | React でスライドと SVG 要素を編集 |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | 文書カードに PDF、Web ページ、表計算、3D モデルなどのビューアーを提供 |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | 文書カードに PDF、Web ページ、表計算、3D モデルなどのビューアーを提供 |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | クライアントとサーバー間のリクエスト、イベント、ファイル形式を共有 |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | プロジェクトサービスへの接続、イベント購読、`/renderer` による文書表示 |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | プロジェクト、共同編集、タスクのサービスに独自エージェントを接続 |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | ワークスペースのファイルを宣言・検証して成果物を納品。`artis-workspace` コマンドを提供 |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | UI デザイン、メディア生成、SVG スライドを必要に応じて有効化し、ツール、モード、ビューアーを登録 |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | プロジェクトサービスへの接続、イベント購読、`/renderer` による文書表示 |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | プロジェクト、共同編集、タスクのサービスに独自エージェントを接続 |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | ワークスペースのファイルを宣言・検証して成果物を納品。`artis-workspace` コマンドを提供 |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | UI デザイン、メディア生成、SVG スライドを必要に応じて有効化し、ツール、モード、ビューアーを登録 |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | ローカルサービスを起動し、Web ページを独自エージェントとペアリング |
 
 ## システムの関係

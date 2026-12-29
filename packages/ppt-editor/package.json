@@ -1,6 +1,6 @@
 {
   "name": "@galacean/ppt-editor",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Reusable PPT SVG element editor and editing helpers.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

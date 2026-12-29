@@ -24,12 +24,12 @@ Start with `@galacean/artis` for an embedded canvas. Add the Agent SDK to let yo
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | Parse `DESIGN.md` and generate themes |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | Preview and edit themes in React |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | Edit slides and SVG elements in React |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | Preview PDFs, webpages, spreadsheets and 3D models in document cards |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | Preview PDFs, webpages, spreadsheets and 3D models in document cards |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | Share request, event and document formats across clients and servers |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | Connect to projects, stream events and mount documents with `/renderer` |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | Host projects, collaboration and tasks with your own agents |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | Declare and check file-based works using the workspace API or `artis-workspace` command |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | Add optional UI Design, Media Generation and SVG Slides tools, composer modes and readers |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | Connect to projects, stream events and mount documents with `/renderer` |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | Host projects, collaboration and tasks with your own agents |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | Declare and check file-based works using the workspace API or `artis-workspace` command |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | Add optional UI Design, Media Generation and SVG Slides tools, composer modes and readers |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | Start the local service and pair a website with your agent |
 
 ## System Relationships

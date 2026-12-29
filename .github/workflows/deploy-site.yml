@@ -9,32 +9,39 @@ permissions:
   contents: read
 
 jobs:
-  configure:
+  build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 25
     permissions:
+      contents: read
       pages: read
-    outputs:
-      url: ${{ steps.pages.outputs.base_url }}
-    steps:
-      - uses: actions/configure-pages@v5
-        id: pages
-
-  verify:
-    needs: configure
-    # Keep source checks running even if this repository has no Pages site yet.
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     concurrency:
-      group: pages-build-${{ github.ref }}
+      group: site-build-${{ github.ref }}
       cancel-in-progress: true
-    uses: ./.github/workflows/ci.yml
-    with:
-      pages_url: ${{ needs.configure.outputs.url }}
-
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.10
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        id: pages
+      - name: Build website and App for GitHub Pages
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          ARTIS_CONNECT_TAG: ${{ vars.ARTIS_CONNECT_TAG }}
+        run: make build-pages
+      - run: pnpm --filter site test
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: .pages
   deploy:
-    needs: [configure, verify]
-    if: needs.configure.outputs.url != ''
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -47,5 +54,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment

@@ -6,7 +6,6 @@ import docsConfig from '../docs.config.json';
 describe('site runtime configuration', () => {
   beforeEach(() => {
     vi.stubEnv('VITE_ARTIS_APP_URL', undefined);
-    vi.stubEnv('VITE_SITE_DATA_BASE_URL', undefined);
     vi.resetModules();
   });
 
@@ -41,11 +40,15 @@ describe('site runtime configuration', () => {
   });
 
   it.each([
-    { development: true, baseURL: '/' },
-    { development: true, baseURL: '/artis/' },
-    { development: false, baseURL: '/artis/' },
+    { development: true, baseURL: '/', expectedDataBaseURL: '/' },
+    { development: true, baseURL: '/artis/', expectedDataBaseURL: '/artis/' },
+    {
+      development: false,
+      baseURL: '/artis/',
+      expectedDataBaseURL: docsConfig.dataBaseUrls.production.trim() || '/artis/',
+    },
   ])('resolves data and brand URLs with $development development and base $baseURL', async ({
-    development, baseURL,
+    development, baseURL, expectedDataBaseURL,
   }) => {
     vi.stubEnv('DEV', development);
     vi.stubEnv('BASE_URL', baseURL);
@@ -53,7 +56,7 @@ describe('site runtime configuration', () => {
     const { default: environmentConfig } = await import('../site.config');
 
     expect(environmentConfig.baseURL).toBe(baseURL);
-    expect(environmentConfig.dataBaseURL).toBe(baseURL);
+    expect(environmentConfig.dataBaseURL).toBe(expectedDataBaseURL);
     expect(environmentConfig.manual).toBe(true);
     expect(environmentConfig.brandMarkURLs).toEqual({
       light: `${baseURL}artis-logo.svg`,
@@ -74,35 +77,38 @@ describe('site runtime configuration', () => {
   });
 
   it.each([
-    { production: '', override: '  ', expected: '/artis/' },
-    { production: '  ', override: undefined, expected: '/artis/' },
-    { production: ' https://cdn.example/docs/ ', override: '  ', expected: 'https://cdn.example/docs/' },
-    { production: 'https://cdn.example/docs/', override: ' /preview/ ', expected: '/preview/' },
-  ])('resolves production data from "$production" with override "$override"', async ({ production, override, expected }) => {
+    { production: '', expected: '/artis/' },
+    { production: '  ', expected: '/artis/' },
+    { production: ' https://cdn.example/docs/ ', expected: 'https://cdn.example/docs/' },
+  ])('resolves production data from "$production"', async ({ production, expected }) => {
     vi.doMock('../docs.config.json', () => ({
       default: { ...docsConfig, dataBaseUrls: { production } },
     }));
     vi.stubEnv('DEV', false);
     vi.stubEnv('BASE_URL', '/artis/');
-    vi.stubEnv('VITE_SITE_DATA_BASE_URL', override);
     const { default: config } = await import('../site.config');
 
     expect(config.dataBaseURL).toBe(expected);
   });
 
-  it('serves Pages data and the App below the configured project path', async () => {
+  it('serves Pages data and the App below the configured project path when CDN is unset', async () => {
+    vi.doMock('../docs.config.json', () => ({
+      default: { ...docsConfig, dataBaseUrls: { production: '' } },
+    }));
     vi.stubEnv('BASE_URL', '/artis/');
     vi.stubEnv('DEV', false);
-    vi.stubEnv('VITE_SITE_DATA_BASE_URL', '/artis/');
     const { default: config, artisAppHref } = await import('../site.config');
 
     expect(config.dataBaseURL).toBe('/artis/');
     expect(artisAppHref).toBe('/artis/app/');
   });
 
-  it('allows standalone deployments to override App and data independently', async () => {
+  it('allows standalone deployments to override App URL independently of CDN data', async () => {
+    vi.doMock('../docs.config.json', () => ({
+      default: { ...docsConfig, dataBaseUrls: { production: 'https://cdn.example/docs/' } },
+    }));
+    vi.stubEnv('DEV', false);
     vi.stubEnv('VITE_ARTIS_APP_URL', ' https://app.example/studio/ ');
-    vi.stubEnv('VITE_SITE_DATA_BASE_URL', 'https://cdn.example/docs/');
     const { default: config, artisAppHref } = await import('../site.config');
 
     expect(artisAppHref).toBe('https://app.example/studio/');

@@ -25,7 +25,6 @@ export async function pagesDocsConfig(config, directory = root) {
     pkg.source = { repository: result.api.repository, versions: [manifest.version], sourceLocale: result.sourceLocale, sourceLinkTemplate: result.api.sourceLinkTemplate };
   }
   result.api.versions = [...new Set(result.api.packages.flatMap(pkg => pkg.source.versions))];
-  result.dataBaseUrls = {};
   return result;
 }
 
@@ -35,26 +34,15 @@ function run(command, args, env) {
   if (result.status !== 0) throw new Error(`${command} ${args.join(' ')} failed (${result.status ?? result.signal}).`);
 }
 
-// Pages is self-contained unless this deployment explicitly chooses a public data host.
-function pagesDataPrefix(value, base) {
-  const prefix = value?.trim();
-  if (!prefix) return base;
-  const url = URL.parse(prefix);
-  if (!url || url.protocol !== 'https:' || url.username || url.password || /[?#]/.test(prefix)) {
-    throw new Error('ARTIS_PAGES_DATA_BASE_URL must be a public HTTPS prefix without credentials, query or fragment.');
-  }
-  return url.href.endsWith('/') ? url.href : url.href + '/';
-}
-
-export function pagesSiteEnvironment(url, dataBaseURL) {
+export function pagesSiteEnvironment(url) {
   const { base, origin, appBase } = pagesLayout(url);
 
-  return { SITE_BASE_PATH: base, VITE_SITE_ORIGIN: origin, VITE_SITE_DATA_BASE_URL: pagesDataPrefix(dataBaseURL, base), VITE_ARTIS_APP_URL: appBase };
+  return { SITE_BASE_PATH: base, VITE_SITE_ORIGIN: origin, VITE_ARTIS_APP_URL: appBase };
 }
 
 export async function buildPages(url, { reuseBuild = false } = {}) {
   const { base, origin, appBase } = pagesLayout(url);
-  const env = pagesSiteEnvironment(url, process.env.ARTIS_PAGES_DATA_BASE_URL);
+  const env = pagesSiteEnvironment(url);
   const scratchRoot = path.join(root, '.aa');
   await mkdir(scratchRoot, { recursive: true });
   const temporary = await mkdtemp(path.join(scratchRoot, 'pages-build-'));
@@ -66,9 +54,6 @@ export async function buildPages(url, { reuseBuild = false } = {}) {
     // Local snapshots bind a version to one commit and package set. Pages always
     // documents this checkout, without overwriting the developer's API history.
     const config = await pagesDocsConfig(JSON.parse(await readFile(path.join(root, 'site/docs.config.json'), 'utf8')));
-    // Keep the standalone CDN and the generator's temporary paths out of the browser bundle.
-    const siteConfig = path.join(temporary, 'site.config.json');
-    await writeFile(siteConfig, JSON.stringify(config));
     const relativeData = path.relative(root, data).split(path.sep).join('/');
     config.api.dataDirectory = relativeData + '/api';
     config.manual.dataDirectory = relativeData + '/manual';
@@ -77,14 +62,16 @@ export async function buildPages(url, { reuseBuild = false } = {}) {
     for (const args of [['manual', 'sync'], ['api', 'generate'], ['package-readmes', 'build'], ['search', 'build']]) {
       run(pnpm, ['exec', 'galacean-docs', ...args, '--config', configFile, ...(args[0] === 'api' ? ['--force'] : [])], env);
     }
-    run(pnpm, ['--filter', 'site', 'build'], { ...env, ARTIS_PAGES_DOCS_CONFIG: siteConfig });
+    run(pnpm, ['--filter', 'site', 'build'], env);
     const require = createRequire(import.meta.url);
     const toolsRequire = createRequire(require.resolve('@galacean/docs-tools/package.json'));
     run(process.execPath, [toolsRequire.resolve('tsx/cli'), 'scripts/pages-routes.mjs', configFile], env);
     run(pnpm, ['--filter', '@galacean/artis-agent-web', 'build'], { ARTIS_APP_BASE_PATH: appBase, VITE_ARTIS_CONNECT_REQUIRED: 'true', VITE_ARTIS_SERVER_URL: '' });
     await rm(output, { recursive: true, force: true });
     await cp(path.join(root, 'site/dist'), output, { recursive: true });
-    await cp(data, path.join(output, 'data'), { recursive: true });
+    if (!config.dataBaseUrls?.production?.trim()) {
+      await cp(data, path.join(output, 'data'), { recursive: true });
+    }
     await cp(path.join(root, 'apps/web/dist'), path.join(output, 'app'), { recursive: true });
     await writeFile(path.join(output, '.nojekyll'), '');
     console.info(`Pages artifact: ${output}\nLanding: ${origin}${base}\nArtis App: ${origin}${appBase}`);

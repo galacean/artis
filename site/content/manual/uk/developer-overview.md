@@ -24,12 +24,12 @@ Artis надає редаговане полотно для AI-нативних 
 | `design-sdk` | [`@galacean/design-system`](../../api/design-system/) | Розбір `DESIGN.md` і створення тем оформлення |
 |  | [`@galacean/design-system-ui`](../../api/design-system-ui/) | Перегляд і редагування тем у React |
 |  | [`@galacean/ppt-editor`](../../api/ppt-editor/) | Редагування слайдів та SVG-елементів у React |
-| `document-sdk` | [`@galacean/artis-document-renderers`](../../api/document-renderers/) | Переглядачі PDF, вебсторінок, таблиць і 3D-моделей у картках документів |
+| `document-sdk` | [`@galacean/artis-document-renderers`](https://github.com/galacean/artis/tree/main/packages/document-renderers) | Переглядачі PDF, вебсторінок, таблиць і 3D-моделей у картках документів |
 | `app-service-sdk` | [`@galacean/artis-app-protocol`](../../api/app-protocol/) | Спільні формати запитів, подій і файлів для клієнта та сервера |
-|  | [`@galacean/artis-app-client`](../../api/app-client/) | Підключення до сервісу проєктів, підписка на події, відображення документів через `/renderer` |
-|  | [`@galacean/artis-app-server`](../../api/app-server/) | Сервіси проєктів, співпраці й завдань із підключенням власного агента |
-|  | [`@galacean/artis-workspace`](../../api/workspace/) | Оголошення та перевірка файлів робочого простору й передавання робіт; команда `artis-workspace` |
-|  | [`@galacean/artis-plugins`](../../api/plugins/) | Увімкнення UI-дизайну, генерації медіа та SVG-слайдів; реєстрація інструментів, режимів і переглядачів |
+|  | [`@galacean/artis-app-client`](https://github.com/galacean/artis/tree/main/packages/app-client) | Підключення до сервісу проєктів, підписка на події, відображення документів через `/renderer` |
+|  | [`@galacean/artis-app-server`](https://github.com/galacean/artis/tree/main/packages/app-server) | Сервіси проєктів, співпраці й завдань із підключенням власного агента |
+|  | [`@galacean/artis-workspace`](https://github.com/galacean/artis/tree/main/packages/workspace) | Оголошення та перевірка файлів робочого простору й передавання робіт; команда `artis-workspace` |
+|  | [`@galacean/artis-plugins`](https://github.com/galacean/artis/tree/main/packages/plugins) | Увімкнення UI-дизайну, генерації медіа та SVG-слайдів; реєстрація інструментів, режимів і переглядачів |
 | `cli` | [`@galacean/artis-connect`](../artis-connect/) | Запуск локального сервісу й сполучення вебсторінки з власним агентом |
 
 ## Системні зв'язки

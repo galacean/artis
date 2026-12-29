@@ -1,6 +1,6 @@
 {
   "name": "@galacean/artis-connect",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Connect the Artis web app to your local App Service and AI agents.",
   "license": "MIT",
   "type": "module",
@@ -13,9 +13,18 @@
   "bugs": {
     "url": "https://github.com/galacean/artis/issues"
   },
-  "bin": { "artis-connect": "./bin/artis-connect.mjs" },
-  "files": ["bin", "dist", "README.md", "README-zh_CN.md"],
-  "engines": { "node": ">=24.0.0" },
+  "bin": {
+    "artis-connect": "./bin/artis-connect.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "README-zh_CN.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "prebuild": "rimraf dist",
     "build": "tsc -p tsconfig.build.json --noEmit && vite build",

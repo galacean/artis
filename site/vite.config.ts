@@ -5,7 +5,6 @@ import { siteConfig } from '../scripts/service-config.mjs';
 
 export default defineConfig(({ command }) => {
   const dev = command === 'serve' ? siteConfig() : undefined;
-  const pagesConfig = command === 'build' && process.env.ARTIS_PAGES_DOCS_CONFIG;
 
   return {
     define: { __ARTIS_DEV_APP_URL__: JSON.stringify(dev ? dev.connectAppURL + '/' : '') },
@@ -14,7 +13,6 @@ export default defineConfig(({ command }) => {
     resolve: {
       tsconfigPaths: true,
       dedupe: ['react', 'react-dom', 'highlight.js'],
-      alias: pagesConfig ? [{ find: /^(?:\.\.?\/)+docs\.config\.json$/, replacement: pagesConfig }] : [],
     },
     server: { host: true, port: dev?.site, strictPort: true },
     build: {

@@ -5,12 +5,15 @@ import { pagesDocsConfig, pagesLayout, pagesSiteEnvironment } from '../build-pag
 import { groups } from '../release-packages.mjs';
 import { checks } from '../accept.mjs';
 
-test('every public library has API entries and bilingual guides, and the CLI has a manual', async () => {
+test('every documented public library has API entries and bilingual guides, and the CLI has a manual', async () => {
   const read = async path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
   const { api } = JSON.parse(await read('site/docs.config.json'));
-  const libraries = Object.entries(groups).filter(([name]) => name !== 'cli').flatMap(([, packages]) => packages);
-  assert.deepEqual(api.packages.map(pkg => pkg.name).sort(), libraries.sort());
+  const libraries = new Set(Object.entries(groups).filter(([name]) => name !== 'cli').flatMap(([, packages]) => packages));
+  const documentedNames = api.packages.map(pkg => pkg.name);
+  assert(documentedNames.length > 0);
+  assert.equal(new Set(documentedNames).size, documentedNames.length);
   for (const pkg of api.packages) {
+    assert(libraries.has(pkg.name), `Documented API package must be a public library: ${pkg.name}`);
     const manifest = JSON.parse(await read(pkg.directory + '/package.json'));
     const entries = Object.entries(manifest.exports)
       .filter(([, target]) => target.types && (target.import || target.require))
@@ -35,21 +38,9 @@ test('derives App and site paths for project sites, forks and custom domains', (
   assert.equal(pagesLayout('https://artis.example/').appBase, '/app/');
   assert.deepEqual(pagesSiteEnvironment('https://someone.github.io/preview/fork'), {
     SITE_BASE_PATH: '/preview/fork/', VITE_SITE_ORIGIN: 'https://someone.github.io',
-    VITE_ARTIS_APP_URL: '/preview/fork/app/', VITE_SITE_DATA_BASE_URL: '/preview/fork/',
+    VITE_ARTIS_APP_URL: '/preview/fork/app/',
   });
   assert.throws(() => pagesLayout('https://example.com/?token=hidden'));
-});
-
-test('uses only the dedicated Pages override for an external documentation host', () => {
-  const url = 'https://someone.github.io/preview/fork/';
-  const local = pagesSiteEnvironment(url);
-  assert.deepEqual(pagesSiteEnvironment(url, '   '), local);
-  assert.deepEqual(pagesSiteEnvironment(url, ' https://cdn.example/artis '), {
-    ...local, VITE_SITE_DATA_BASE_URL: 'https://cdn.example/artis/',
-  });
-  for (const value of ['/data/', 'http://cdn.example/', 'https://user:password@cdn.example/', 'https://cdn.example/?token=1', 'https://cdn.example/#foo']) {
-    assert.throws(() => pagesSiteEnvironment(url, value), /ARTIS_PAGES_DATA_BASE_URL/);
-  }
 });
 
 test('documents actual workspace versions without mutating release config', async () => {
@@ -57,7 +48,7 @@ test('documents actual workspace versions without mutating release config', asyn
   const copy = structuredClone(original);
   const config = await pagesDocsConfig(original);
   assert.deepEqual(original, copy);
-  assert.deepEqual(config.dataBaseUrls, {});
+  assert.deepEqual(config.dataBaseUrls, original.dataBaseUrls);
   for (const pkg of config.api.packages) {
     const manifest = JSON.parse(await readFile(new URL('../../' + pkg.directory + '/package.json', import.meta.url), 'utf8'));
     assert.deepEqual(pkg.source.versions, [manifest.version]);
