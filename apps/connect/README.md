@@ -17,10 +17,10 @@ Keep the terminal open. Check the site address before allowing local network acc
 
 ## Pair with a hosted Studio
 
-Open Studio and copy the full pairing command. Keep the path and trailing slash in the supplied `--app-url`. Remote sites require HTTPS.
+Open Studio and copy the full pairing command. The stable npm command for the official site is `npx @galacean/artis-connect`. Keep any `@beta` or `@alpha` suffix and the full `--app-url` argument, including quotes. Remote sites require HTTPS.
 
 - For `pnpm app:connect`, install dependencies and run the command from the Artis repository root. It builds missing packages on demand without a global link.
-- Run an `npx` command from any directory with Node.js 24+ and a signed-in agent. npx fetches the npm version selected by the site.
+- Run an `npx` command from any directory with Node.js 24+ and a signed-in agent. Use an empty directory if your project has an older Connect dependency. See the [connection guide](https://github.com/galacean/artis/blob/HEAD/site/content/manual/en/artis-connect.md) for setup, storage and migration.
 
 A public site requires confirmation for a new pairing. If the browser does not open, use the private link printed in the terminal. Each link works once and expires after five minutes. Run the command again for a fresh link.
 

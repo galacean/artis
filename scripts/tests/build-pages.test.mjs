@@ -7,7 +7,7 @@ import { checks } from '../accept.mjs';
 
 test('every documented public library has API entries and bilingual guides, and the CLI has a manual', async () => {
   const read = async path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
-  const { api } = JSON.parse(await read('site/docs.config.json'));
+  const { api, locales } = JSON.parse(await read('site/docs.config.json'));
   const libraries = new Set(Object.entries(groups).filter(([name]) => name !== 'cli').flatMap(([, packages]) => packages));
   const documentedNames = api.packages.map(pkg => pkg.name);
   assert(documentedNames.length > 0);
@@ -23,11 +23,14 @@ test('every documented public library has API entries and bilingual guides, and 
   }
   const navigation = JSON.parse(await read('site/content/manual/navigation.json'));
   assert(navigation.some(page => page.slug === 'artis-connect'));
-  for (const locale of ['en', 'zh-CN']) {
+  for (const locale of locales) {
     const guide = await read('site/content/manual/' + locale + '/artis-connect.md');
     assert.match(guide, /--app-url/);
     assert.match(guide, /pnpm app:connect/);
-    assert.match(guide, /npx/);
+    for (const term of ['npx @galacean/artis-connect', 'npx --version', '--data-dir', 'ARTIS_CONNECT_DATA_DIR', 'https://nodejs.org/en/download',
+      '~/Library/Application Support/Artis', '%LOCALAPPDATA%\\Artis', '~/.local/share/artis', 'XDG_DATA_HOME']) {
+      assert(guide.includes(term), `${locale} Connect guide is missing ${term}`);
+    }
     assert.doesNotMatch(guide, /--app-url\s+https?:\/\//, 'Copy the address from the running App');
   }
 });

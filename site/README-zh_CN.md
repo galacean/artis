@@ -68,15 +68,15 @@ Studio 在 App 内切换语言。项目链接把 ID 放在查询参数中，刷�
 
 ### 部署与上线检查
 
-默认构建供源码验收使用。配对页显示 `pnpm app:connect`，在已安装依赖的仓库根目录运行，无需全局链接。确认 Connect 已发布后，在 GitHub 仓库的 Actions 变量中设置 `ARTIS_CONNECT_TAG`，取值为 `latest`、`beta` 或 `alpha`，再重新构建。清空变量并重新构建即可恢复源码命令。
+默认构建供源码验收使用。配对页显示 `pnpm app:connect`，在已安装依赖的仓库根目录运行，无需全局链接。确认 Connect 已发布后，在 GitHub 仓库的 Settings → Secrets and variables → Actions → Variables 中添加仓库级变量 `ARTIS_CONNECT_TAG`，取值为 `latest`、`beta` 或 `alpha`，再重新构建。清空变量并重新构建即可恢复源码命令。
 
-在本机预览正式版时，可先执行 `export ARTIS_CONNECT_TAG=latest`，再运行构建和验收命令。页面会显示 `npx @galacean/artis-connect@latest` 并带上当前访问地址。切换域名、端口或本机预览不会切换命令类型。发布 npm 包本身不会更新已生成的网站。
+在构建和验收前执行 `export ARTIS_CONNECT_TAG=latest`，官方 App 地址会显示 `npx @galacean/artis-connect`。预览版保留 `@beta` 或 `@alpha`。在本机预览、其他域名、端口或子路径下，命令会附加 `--app-url`。发布 npm 包后还需重新构建网站。
 
 在目标 GitHub 仓库选择 **Settings → Pages → Source → GitHub Actions**，允许部署环境访问 `main`。若在其他仓库开发，先把目标版本同步到 GitHub。推送到 `main` 会自动发布，也可在 Actions 中选择 **Deploy Artis website and App**，在 `main` 上手动运行。
 
 [部署工作流](../.github/workflows/deploy-site.yml) 获取正式站点地址后，调用一次 [CI](../.github/workflows/ci.yml)。CI 用 Node.js 24 构建和测试项目，复用已构建的包生成网站与 App，再用浏览器检查导航和 CLI 配对。验收通过后，部署任务直接发布这次检查过的 `.pages` 产物。只有部署任务拥有 Pages 写入权限。CLI 需要单独发包。
 
-1. 用 HTTPS 打开 Studio，核对配对命令中的 App 地址包含 `/app/`。自定义站点需通过 [Connect](../apps/connect/README-zh_CN.md) 的 `--app-url` 传入完整 App 地址。
+1. 用 HTTPS 打开 Studio，核对正式站点的 npm 命令是否省略了默认地址。自部署站点和源码命令应保留 `--app-url` 及完整 App 地址，包含子路径和末尾斜杠。
 2. 检查浏览器拒绝本机网络权限后能否重试并授权。断线或邀请过期后，页面应重新提供配对入口。具体步骤见[本地调试](../docs/developing-zh_CN.md#本地-connect-调试)和[配对与授权](../docs/app-services-zh_CN.md#connect-配对与授权)。
 3. 刷新已保存项目，打开任务追踪页，检查协作和任务事件流，再分别加载图片、HTML 和 PDF。
 

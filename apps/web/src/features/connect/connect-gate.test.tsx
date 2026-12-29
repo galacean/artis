@@ -8,7 +8,12 @@ import { prepareConnectBootstrap } from './bootstrap';
 import type { ConnectBootstrap } from './bootstrap';
 
 const mounted: (() => void)[] = [];
-const executable = __ARTIS_CONNECT_TAG__ ? `npx @galacean/artis-connect@${__ARTIS_CONNECT_TAG__}` : 'pnpm app:connect';
+const commands = {
+  latest: 'npx @galacean/artis-connect',
+  alpha: 'npx @galacean/artis-connect@alpha',
+  beta: 'npx @galacean/artis-connect@beta',
+};
+const executable = commands[__ARTIS_CONNECT_TAG__ as keyof typeof commands] ?? 'pnpm app:connect';
 
 afterEach(async () => {
   await act(async () => { mounted.splice(0).forEach(cleanup => cleanup()); });
@@ -49,8 +54,8 @@ it.each(['localhost:3150', '127.0.0.1:4173', 'my-site.example'])('uses the build
   const url = `https://${host}/fork/app/`;
 
   expect(connectLaunchCommand(url)).toBe(`pnpm app:connect --app-url ${url}`);
-  for (const tag of ['latest', 'alpha', 'beta']) {
-    expect(connectLaunchCommand(url, tag)).toBe(`npx @galacean/artis-connect@${tag} --app-url ${url}`);
+  for (const [tag, command] of Object.entries(commands)) {
+    expect(connectLaunchCommand(url, tag)).toBe(`${command} --app-url ${url}`);
   }
 });
 
@@ -62,17 +67,30 @@ it('omits query parameters and fragments when pairing across tabs', () => {
   expect(connectLaunchCommand('http://127.0.0.1:4173/artis/app/?example=canvas&prompt=hidden#ticket=hidden'))
     .toBe('pnpm app:connect --app-url http://127.0.0.1:4173/artis/app/');
   expect(connectLaunchCommand('https://example.com/fork/app/?example=canvas&project=private&prompt=secret#ticket=hidden', 'latest'))
-    .toBe('npx @galacean/artis-connect@latest --app-url https://example.com/fork/app/');
+    .toBe('npx @galacean/artis-connect --app-url https://example.com/fork/app/');
   expect(connectLaunchCommand('https://example.com/fork/app/?example=unknown&prompt=secret&tag=latest'))
     .toBe('pnpm app:connect --app-url https://example.com/fork/app/');
 });
 
-it('targets the deployment directory on the official site and custom sites', () => {
-  const official = 'https://galacean.github.io/artis/app/?project=test#ticket=secret';
+it.each(Object.entries(commands))('uses the official CLI destination for %s without forwarding private state', (tag, command) => {
+  const url = 'https://galacean.github.io/artis/app/';
 
-  expect(connectLaunchCommand(official, 'latest')).toBe('npx @galacean/artis-connect@latest --app-url https://galacean.github.io/artis/app/');
+  expect(connectLaunchCommand(url, tag)).toBe(command);
+  expect(connectLaunchCommand(url + 'index.html?project=test#ticket=secret', tag)).toBe(command);
+  expect(connectLaunchCommand(url)).toBe('pnpm app:connect --app-url ' + url);
+});
+
+it.each([
+  'https://galacean.github.io/artis-preview/app/',
+  'https://galacean.github.io:8443/artis/app/',
+  'https://galacean.github.io.example.com/artis/app/',
+])('keeps the full target for a different deployment at %s', url => {
+  expect(connectLaunchCommand(url, 'latest')).toBe('npx @galacean/artis-connect --app-url ' + url);
+});
+
+it('uses the deployment directory for the session trace page', () => {
   expect(connectLaunchCommand('https://example.com/fork/app/session-trace.html?run=1', 'latest'))
-    .toBe('npx @galacean/artis-connect@latest --app-url https://example.com/fork/app/');
+    .toBe('npx @galacean/artis-connect --app-url https://example.com/fork/app/');
 });
 
 it('offers a fresh pairing command when a stored session has expired', async () => {
