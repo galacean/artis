@@ -1,0 +1,28 @@
+CONTRIBUTING.md
+  s_f7c46f6b950ee1::t_e415c6513afbc3 27-32
+CONTRIBUTING-zh_CN.md
+  s_f7c46f6b950ee1::t_e415c6513afbc3 26-28,30-31
+  s_f7c46f6b950ee1::t_0e7e7f2dc494db 29
+.coderabbit.yaml
+  s_f7c46f6b950ee1::t_e415c6513afbc3 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "38edc8230542e5d9072d08a04115f44b3905168b",
+  "prompts": {},
+  "sessions": {
+    "s_f7c46f6b950ee1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b89-9040-7a72-b96f-28ddede2b96b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0e7e7f2dc494db": 15,
+    "t_e415c6513afbc3": 15
+  }
+}
