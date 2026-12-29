@@ -1,0 +1,320 @@
+site/content/manual/en/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/uk/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/ko/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+.github/workflows/deploy-site.yml
+  s_3dbce276835827::t_592ffb9a909273 12,15,17,20,22-37,39-42,44,57
+  s_3dbce276835827::t_837d83feb890b2 38
+site/README-zh_CN.md
+  s_3dbce276835827::t_eeb10c4418cdb8 35,39,46,55,61,63,67
+site/README.md
+  s_3dbce276835827::t_90fa6df5d3c7b4 35,39,46,55,61,63,67
+site/content/manual/de/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/zh-CN/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/docs.config.json
+  s_3dbce276835827::t_99834d8bd1b7a6 8
+site/content/manual/es/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/ar/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/pt/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+scripts/build-pages.mjs
+  s_3dbce276835827::t_503aa7661653c6 37,40,45,65,72-74
+site/tests/site-config.test.ts
+  s_3dbce276835827::t_d045c1bd03d97a 80-83,94-97,106-110
+  s_d2291349af7ed3::t_02ce01ea77f413 43-49,51,59
+site/content/manual/tr/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+scripts/tests/build-pages.test.mjs
+  s_3dbce276835827::t_0302dc164907a1 38,48
+Makefile
+  s_01f14b0984fafe::t_63908fa4605758 9
+  s_3dbce276835827::t_1474d978246ff4 49-51
+  s_01f14b0984fafe::t_5a288979004664 52,55
+site/content/manual/fr/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/site.config.ts
+  s_3dbce276835827::t_2f656fc8d2e845 19
+site/content/manual/th/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/ja/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/zh-TW/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+site/content/manual/ru/developer-overview.md
+  s_01f14b0984fafe::t_e217490f934400 27,29-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "b6ddd2848b6eb8800ef059caf2c2276db66c97a4",
+  "prompts": {},
+  "sessions": {
+    "s_01f14b0984fafe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba71-dabe-77e1-bd33-18b5fb39edcf",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    },
+    "s_3dbce276835827": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "6b6097e7-60a4-4ee4-b151-8a3a89e803b8",
+        "model": "copilot/gemini-4-neon"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    },
+    "s_d2291349af7ed3": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "b698d731-b809-4798-9d83-865433dab768",
+        "model": "copilot/gemini-4-neon"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0088edfeeba875": 19,
+    "t_01381dcaec1bfd": 19,
+    "t_02ce01ea77f413": 1,
+    "t_02d163fbd90d26": 3,
+    "t_0302dc164907a1": 3,
+    "t_073dd764464364": 19,
+    "t_07ea84f5c4f2d0": 19,
+    "t_0c356b3faf3ce5": 11,
+    "t_0f8166fef377fe": 19,
+    "t_12297716625e54": 4,
+    "t_1474d978246ff4": 2,
+    "t_156db5481075bb": 19,
+    "t_1570deced422b7": 7,
+    "t_162e210fecb51e": 6,
+    "t_1632bf38684bc5": 1,
+    "t_16ba6fa41a9f7b": 19,
+    "t_1784e86e3cf333": 19,
+    "t_17d95613b5fb9c": 5,
+    "t_180174b23f1fb3": 19,
+    "t_1a769da28ea0f5": 19,
+    "t_1befe2630558d0": 6,
+    "t_1cb8f18d5a34f9": 19,
+    "t_1e3cfc6aa2d19b": 3,
+    "t_1eeaf77b057896": 6,
+    "t_1f0a2f5c37b7ba": 5,
+    "t_1fefa3d3e9eedf": 11,
+    "t_2011dd9e44ea0c": 3,
+    "t_210506a682f03d": 3,
+    "t_2180fc1bb87d18": 19,
+    "t_2369097f5df2bf": 3,
+    "t_245fc13dbc4243": 19,
+    "t_251bfb3ccbe146": 6,
+    "t_26930e7ee60ddf": 8,
+    "t_272efc42c98d07": 5,
+    "t_295c407926db8f": 19,
+    "t_2c74f769e537cc": 19,
+    "t_2dc5809241a73f": 8,
+    "t_2dea01df8480ad": 19,
+    "t_2f656fc8d2e845": 3,
+    "t_2fb858bbc4743a": 19,
+    "t_3017a6a1beca99": 8,
+    "t_30a8f17e904e69": 19,
+    "t_32638746f22334": 19,
+    "t_3271c867a03d3b": 19,
+    "t_341f8e4f82a496": 5,
+    "t_393f4914ec085c": 19,
+    "t_3aab936088878f": 8,
+    "t_3b54497b03c85e": 6,
+    "t_3b5d8d07d2c7f5": 19,
+    "t_3b77215ea67051": 19,
+    "t_3d9dc202e2204b": 7,
+    "t_3e9ff6b878aa63": 8,
+    "t_3ed667a6df7867": 3,
+    "t_4020781c525391": 8,
+    "t_40bc957ca25d3a": 19,
+    "t_41017e88eea1fb": 11,
+    "t_411cae6d5892aa": 19,
+    "t_41b957d639a293": 4,
+    "t_4575f183f380a6": 19,
+    "t_457844dbd44f83": 19,
+    "t_45987a5b806318": 19,
+    "t_46abc8bdf18c42": 19,
+    "t_476393c0e677a1": 8,
+    "t_49ebfb99dc5d79": 19,
+    "t_4bd74cf8f428bd": 19,
+    "t_4c41b8fa2b7752": 5,
+    "t_4ca081ec6bf38a": 19,
+    "t_4ce83528900301": 19,
+    "t_4e23429d6dddf4": 8,
+    "t_4e6c3e7516e6fa": 6,
+    "t_4f362350aca43a": 19,
+    "t_503aa7661653c6": 3,
+    "t_50fa74ea598e32": 5,
+    "t_519a56cb1ee73f": 19,
+    "t_5330f94bd4510a": 5,
+    "t_53b7711ad4d8d3": 4,
+    "t_5436b2a8be7a33": 8,
+    "t_55049c614a7610": 19,
+    "t_55ad2f2d92fce3": 4,
+    "t_56ace07fc65af8": 4,
+    "t_57fb9d9e138a63": 4,
+    "t_592ffb9a909273": 1,
+    "t_59385e0f7bb7c2": 6,
+    "t_5a4f7f2eadd1bc": 6,
+    "t_5acf39fbb9a188": 7,
+    "t_5bac772ff3cc1c": 19,
+    "t_5d7747e0d598ac": 19,
+    "t_5d92dbae28bc95": 4,
+    "t_5dae79d9429dee": 19,
+    "t_5dc0ea679239f7": 19,
+    "t_5e0f30f5a229b5": 1,
+    "t_60df20eac70434": 19,
+    "t_61390cd9941db3": 19,
+    "t_614190eab3326e": 11,
+    "t_617d2c9b9cdc92": 19,
+    "t_619ab954281e12": 5,
+    "t_63908fa4605758": 4,
+    "t_639bbd14f4518e": 6,
+    "t_6629ecbde79927": 19,
+    "t_68e9478914a7e8": 4,
+    "t_69d4b1cb3f5121": 11,
+    "t_6c7ff6fb9c65ac": 19,
+    "t_6db1e48239a62a": 3,
+    "t_6eeb806503e6c6": 6,
+    "t_7163f4f84087b1": 11,
+    "t_717799f568960a": 4,
+    "t_7187b39397994f": 4,
+    "t_73033c7d24df93": 19,
+    "t_73329c65c0d878": 4,
+    "t_7401465c9eca5b": 19,
+    "t_7456e52354adf8": 19,
+    "t_7548089fd2473b": 8,
+    "t_7570a6c3b27cbd": 4,
+    "t_762376ff811c10": 7,
+    "t_76c2b2aae4094c": 19,
+    "t_77e05d4fd81a71": 6,
+    "t_77e0bcb24dbde2": 8,
+    "t_783e2bfc78de15": 5,
+    "t_78a42966bec569": 5,
+    "t_79c3551680b74f": 8,
+    "t_7a47812112360a": 8,
+    "t_7d9f2bf558eed0": 19,
+    "t_7ebdcb2aaa77d8": 4,
+    "t_7edfa1e3c21d94": 8,
+    "t_80d94e31c52b65": 3,
+    "t_818804050764f0": 8,
+    "t_837d83feb890b2": 2,
+    "t_879f34deff94ce": 19,
+    "t_8961c723f57098": 8,
+    "t_8974fb10663cd7": 19,
+    "t_8bb47ef25d9430": 5,
+    "t_8e8239ef7555e8": 19,
+    "t_8f872f905d0851": 3,
+    "t_90fa6df5d3c7b4": 3,
+    "t_911fc902c26690": 4,
+    "t_91d29cad96a4d8": 8,
+    "t_922c75770ccde2": 6,
+    "t_925c557695e670": 19,
+    "t_9291671b0019eb": 3,
+    "t_92c0a3eaef2e4d": 19,
+    "t_941fbde27b4ef8": 19,
+    "t_953358092dc569": 3,
+    "t_9582f298ea2e03": 19,
+    "t_97ac2b0379a43d": 19,
+    "t_99834d8bd1b7a6": 1,
+    "t_99c1a55912f158": 19,
+    "t_9a39e3049b9d36": 4,
+    "t_9b96de7f5d0d85": 6,
+    "t_9d317d96337dba": 4,
+    "t_9fa133a387cbbc": 19,
+    "t_a07180b0892c19": 11,
+    "t_a0bb028a1e0d4f": 11,
+    "t_a132a0f59dd742": 19,
+    "t_a1e097352b0043": 6,
+    "t_a4112b5d051cd0": 19,
+    "t_a431d5128ed051": 19,
+    "t_a4c3c15393d61f": 19,
+    "t_a600bcecadd716": 19,
+    "t_a64e82991bd9f1": 8,
+    "t_a74438d9c624cd": 19,
+    "t_a9a44e07976304": 5,
+    "t_ab6be1aab5cb90": 19,
+    "t_aefb271e39dd74": 8,
+    "t_af64a9e32d4468": 5,
+    "t_afc7d948aae3a5": 3,
+    "t_b055a5e95255a6": 4,
+    "t_b0e65a9e8bf5bc": 8,
+    "t_b1afb1b2d556ac": 5,
+    "t_b39724f9203832": 8,
+    "t_b859781b426f4e": 8,
+    "t_b8d3274861de17": 3,
+    "t_b8db03e5356e2f": 19,
+    "t_b9a7efd1142304": 19,
+    "t_bc75aebf1a6249": 8,
+    "t_bcacdf7b20ee1f": 6,
+    "t_bcb2750a3f856d": 19,
+    "t_bda498ca46a446": 19,
+    "t_be34f89f9d8b57": 19,
+    "t_bf084a0fa4d898": 4,
+    "t_bf6a8247a64c03": 19,
+    "t_c08510517eedd1": 6,
+    "t_c3027f9563760b": 3,
+    "t_c3b97d838c202a": 8,
+    "t_c45c99f7702449": 5,
+    "t_c48701ba3ddd3d": 6,
+    "t_c5932c81a7a978": 6,
+    "t_c77e33d6de5c5f": 11,
+    "t_c812d93e0a989e": 4,
+    "t_c875331ddbbfd4": 4,
+    "t_c877a415d3d98f": 5,
+    "t_c9895474607583": 3,
+    "t_cb4280f728d932": 19,
+    "t_cb66a0989b7980": 19,
+    "t_cce2ca835c88d6": 19,
+    "t_cebec41557478c": 4,
+    "t_cf51d77ed6162e": 19,
+    "t_d045c1bd03d97a": 3,
+    "t_d070a08fa62776": 8,
+    "t_d09c28d259aba3": 4,
+    "t_d0b407e114084d": 3,
+    "t_d41e2bcbfb8f79": 3,
+    "t_d716a8fb6b17c2": 6,
+    "t_d767f26dcb5074": 6,
+    "t_d92c8241b36a3b": 5,
+    "t_dadfaf967014d7": 11,
+    "t_ddd263c694cb52": 7,
+    "t_df3662a15e7fa5": 19,
+    "t_e03e889d03c0c7": 19,
+    "t_e09f788aed2f3b": 4,
+    "t_e217490f934400": 6,
+    "t_e24c7b8b220a4e": 11,
+    "t_e283a4ea00c373": 8,
+    "t_e490cec3cd15e6": 4,
+    "t_e515d90dbd6bf4": 19,
+    "t_e79c94d40b2cf1": 6,
+    "t_e8df0ba5d8fbfa": 19,
+    "t_e99a56fe51ae5d": 19,
+    "t_eae183e9d8d839": 8,
+    "t_eb13ceb5528f1f": 19,
+    "t_ecbe7e706a5299": 6,
+    "t_ecd79dc91a000f": 8,
+    "t_ecf62016a5067e": 19,
+    "t_ed27b553a5b4c0": 5,
+    "t_ed5e6354739dd1": 4,
+    "t_eeb10c4418cdb8": 3,
+    "t_ef4f91caf458d3": 3,
+    "t_f380ea5adf4851": 19,
+    "t_f6256b55542fe0": 8,
+    "t_f63f64fb35d74b": 19,
+    "t_f6926ca620a0d9": 6,
+    "t_f882263968cccb": 3,
+    "t_f94571df1e0a3f": 6,
+    "t_f9acc413dafefc": 19,
+    "t_fe0b0c827b21d9": 8,
+    "t_ff1be6162becca": 8
+  }
+}
