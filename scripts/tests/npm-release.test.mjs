@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -75,23 +75,29 @@ async function fixture(t) {
     registry.set(name, { versions: {} });
   }
   const plan = { sha, tag: 'beta', packages };
+  const summary = path.join(directory, 'summary.md');
   const run = async ({ upload = (file, tag) => uploads.push([path.basename(file), tag]), allowFirstPublish = false } = {}) => {
     await writeFile(path.join(directory, 'release.json'), JSON.stringify(plan));
-    await publish(directory, sha, 'beta', { cwd, lookup: name => registry.get(name), upload, allowFirstPublish });
+    await publish(directory, sha, 'beta', { cwd, lookup: name => registry.get(name), upload, allowFirstPublish, summary });
   };
-  return { git, commit, run, cwd, sha, uploads, plan, registry, directory };
+  return { git, commit, run, cwd, sha, uploads, plan, registry, directory, summary };
 }
 
-test('each published archive gets its own tag, with no push of unrelated tags', async t => {
-  const { git, run, sha, uploads, plan } = await fixture(t);
-  git('tag', '--no-sign', 'unrelated');
+test('publishing a batch preserves local and remote Git tags and uses the requested npm channel', async t => {
+  const { git, run, sha, uploads, plan, summary } = await fixture(t);
+  git('tag', '--no-sign', '1.2.3');
+  git('push', '--quiet', 'origin', 'refs/tags/1.2.3');
+  git('tag', '--no-sign', 'local-only');
+
   await run();
+
   assert.deepEqual(uploads, plan.packages.map(pkg => [archiveName(pkg), 'beta']));
-  assert.equal(git('ls-remote', '--tags', 'origin'),
-    sha + '\trefs/tags/artis-agent-sdk@1.2.3\n' + sha + '\trefs/tags/artis@1.2.3');
+  assert.equal(git('tag'), '1.2.3\nlocal-only');
+  assert.equal(git('ls-remote', '--tags', 'origin'), sha + '\trefs/tags/1.2.3');
+  assert.equal(await readFile(summary, 'utf8'), '- Published @galacean/artis@1.2.3\n- Published @galacean/artis-agent-sdk@1.2.3\n');
 });
 
-test('only a confirmed local batch can mix updates and new packages, with tags for both', async t => {
+test('only a confirmed local batch can mix updates and new packages', async t => {
   const { git, run, plan, registry, uploads } = await fixture(t);
   const second = plan.packages[1];
   second.firstPublish = true;
@@ -102,7 +108,8 @@ test('only a confirmed local batch can mix updates and new packages, with tags f
 
   await run({ allowFirstPublish: true });
   assert.deepEqual(uploads, plan.packages.map(pkg => [archiveName(pkg), 'beta']));
-  assert.equal(git('ls-remote', '--tags', 'origin').split('\n').length, 2);
+  assert.equal(git('tag'), '');
+  assert.equal(git('ls-remote', '--tags', 'origin'), '');
 });
 
 test('a change in package availability after preview stops the entire local batch', async t => {
@@ -116,15 +123,19 @@ test('a change in package availability after preview stops the entire local batc
   assert.deepEqual(uploads, []);
 });
 
-test('stop on upload failure and repair only matching versions when retrying the same artifacts', async t => {
-  const { git, run, plan, registry, uploads } = await fixture(t);
-  await assert.rejects(run({ upload: () => { throw new Error('npm failed'); } }), /npm failed/);
-  assert.equal(git('tag'), '');
+test('retrying a partial release skips identical uploads without creating Git tags', async t => {
+  const { git, run, plan, registry, uploads, summary } = await fixture(t);
   const [first, second] = plan.packages;
-  registry.get(first.name).versions[first.version] = { dist: { integrity: first.integrity } };
+  await assert.rejects(run({ upload(file) {
+    if (path.basename(file) === archiveName(second)) throw new Error('npm failed');
+    registry.get(first.name).versions[first.version] = { dist: { integrity: first.integrity } };
+  } }), /npm failed/);
+  assert.equal(git('tag'), '');
   await run();
   assert.deepEqual(uploads, [[archiveName(second), 'beta']]);
-  assert.equal(git('ls-remote', '--tags', 'origin').split('\n').length, 2);
+  assert.match(await readFile(summary, 'utf8'), /Already published @galacean\/artis@1\.2\.3/);
+  assert.equal(git('tag'), '');
+  assert.equal(git('ls-remote', '--tags', 'origin'), '');
 });
 
 test('check the complete batch before uploading any package', async t => {
@@ -137,10 +148,7 @@ test('check the complete batch before uploading any package', async t => {
   await assert.rejects(run(), /clean checkout/);
   git('add', 'draft.txt');
   commit();
-  git('tag', '--no-sign', 'artis-agent-sdk@1.2.3');
   git('switch', '--quiet', '--detach', sha);
-  await assert.rejects(run(), /Conflicting Git tag/);
-  git('tag', '-d', 'artis-agent-sdk@1.2.3');
   git('push', '--quiet', 'origin', 'main');
   await assert.rejects(run(), /origin\/main/);
   registry.get(second.name).versions[second.version] = { dist: { integrity: 'other' } };

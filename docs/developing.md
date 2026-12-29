@@ -176,7 +176,9 @@ Locally, use `pnpm run publish:list` to list packages and `pnpm run publish:dry-
 
 The release builds pending packages and their build dependencies. It packs and verifies only selected versions missing from npm. For example, releasing Connect builds the bundled daemon without publishing it separately. The CLI installation and pairing checks run only when Connect is pending.
 
-Publish new packages locally first. For later versions, use the same command or configure trusted publishing for Actions. Sign in to npm with package permissions and run `pnpm run publish --tag beta --filter @galacean/artis` from a clean checkout matching `origin/main`. Review the plan and confirm in the terminal. The command uploads the verified archives and pushes each package’s Git tag to `origin` after its upload succeeds. Choose `alpha`, `beta` or `latest` explicitly.
+Publish new packages locally first. For later versions, use the same command or configure trusted publishing for Actions. Sign in to npm with package permissions and run `pnpm run publish --tag beta --filter @galacean/artis` from a clean checkout matching `origin/main`. Review the plan and confirm in the terminal. Choose the npm dist-tag explicitly with `--tag alpha`, `--tag beta` or `--tag latest`.
+
+The CLI and Actions publish the verified archives to npm and leave Git tags untouched. After verifying the published versions, maintainers can manually tag the release commit. Use the SHA in the release summary or the `sha` field in `release.json`, even if `main` has advanced since publication.
 
 ## Documentation data
 

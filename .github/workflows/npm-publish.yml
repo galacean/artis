@@ -91,7 +91,7 @@ jobs:
     environment: npm
     permissions:
       actions: read
-      contents: write
+      contents: read
       id-token: write
     steps:
       - name: Verify approval for this run
@@ -120,7 +120,7 @@ jobs:
           path: ${{ runner.temp }}/npm-release
           merge-multiple: true
 
-      - name: Publish via npm OIDC and tag each successful release
+      - name: Publish verified packages via npm OIDC
         id: publish
         env:
           DIST_TAG: ${{ inputs.tag }}
@@ -130,4 +130,4 @@ jobs:
       - name: Explain how to recover a partial release
         if: failure() && steps.publish.outcome == 'failure'
         run: |
-          echo 'Check npm and the Git tags before retrying. If main is unchanged, use **Re-run failed jobs** within 3 days to reuse the verified archives and repair missing tags. A new workflow run skips published versions.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Check npm before retrying. If main is unchanged, use **Re-run failed jobs** within 3 days to reuse the verified archives and skip identical uploads. A new workflow run skips published versions.' >> "$GITHUB_STEP_SUMMARY"
