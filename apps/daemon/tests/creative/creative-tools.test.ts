@@ -2,6 +2,7 @@ import { designScenario } from '@galacean/artis-plugins/ui-design/server/scenari
 import { uiDesign } from '@galacean/artis-plugins/ui-design/manifest';
 import { describe, expect, it } from 'vitest';
 import { Ajv } from 'ajv';
+import { classifyCreativeError } from '@galacean/artis-app-server/creative/creative-session-service';
 import { createCreativeTools, CREATIVE_TOOL_RECOVERY_INSTRUCTION, normalizeCreativeToolInput } from '@galacean/artis-app-server/runtimes/creative-tools';
 
 describe('creative tool schemas', () => {
@@ -80,9 +81,22 @@ describe('creative tool schemas', () => {
 
   it('keeps only runtime-specific tool recovery guidance outside the built-in skills', () => {
     expect(CREATIVE_TOOL_RECOVERY_INSTRUCTION).toContain('Correct an INTERACTION_INVALID request once');
+    expect(CREATIVE_TOOL_RECOVERY_INSTRUCTION).toContain('CREATIVE_SESSION_NOT_FOUND');
     expect(CREATIVE_TOOL_RECOVERY_INSTRUCTION).toContain('Never submit empty field objects');
     expect(CREATIVE_TOOL_RECOVERY_INSTRUCTION).toContain('stop without replacing it with prose');
     expect(CREATIVE_TOOL_RECOVERY_INSTRUCTION).not.toContain('CreativeBrief is');
     expect(CREATIVE_TOOL_RECOVERY_INSTRUCTION).not.toContain('purpose, audience');
+  });
+
+  it('classifies missing creative sessions and interactions as 404 errors', () => {
+    expect(classifyCreativeError(new Error('Creative session not found.'))).toMatchObject({
+      status: 404,
+      code: 'CREATIVE_SESSION_NOT_FOUND',
+    });
+    expect(classifyCreativeError(new Error('Interaction not found.'))).toEqual({
+      status: 404,
+      code: 'INTERACTION_NOT_FOUND',
+      message: 'Interaction not found.',
+    });
   });
 });
