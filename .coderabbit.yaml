@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
 language: en-US
 tone_instructions: >-
-  Write each inline finding and suggested fix in English followed by Simplified
-  Chinese in the same comment. Show code and patches only once. Keep identifiers
-  unchanged. In chat, reply in the language of the question.
+  Write each finding and suggested fix in English followed by Simplified Chinese
+  in the same comment. Keep both languages visible without folding. Show code
+  and patches once. Preserve identifiers. Reply in the question's language in chat.
 reviews:
   profile: chill
   auto_review:
@@ -14,13 +14,41 @@ reviews:
     enabled: false
   high_level_summary_in_walkthrough: true
   high_level_summary_instructions: >-
-    Summarize the changes and their impact in two short sections, English first
-    and 简体中文 second. Cover the same points in both languages. Keep file paths
-    and identifiers unchanged and show any code only once.
-  collapse_walkthrough: true
+    Use two visible sections, English followed by 简体中文. Do not use details
+    blocks. Cover the same changes, risks and verification in both languages.
+    When a public contract changes, name the affected packages and symbols,
+    explain the impact on existing callers and identify any migration steps.
+    Show code once and preserve identifiers and paths.
+  collapse_walkthrough: false
   poem: false
   in_progress_fortune: false
   path_instructions:
+    - path: "packages/**"
+      instructions: |
+        For changes that reach consumers, trace the affected API from the
+        published package entry points and subpaths through re-exports, public
+        types and runtime behavior. Distinguish internal exports from public API.
+        Check whether a new export belongs in this package, duplicates an
+        existing capability or exposes implementation details. Consider naming,
+        extension points and whether callers can use it without extra setup.
+        Compare signatures, defaults, return values and errors with the base
+        revision. For a regression, give a concrete caller example and check
+        for a consumer test. Check the affected TSDoc, README and manual even
+        when those files are absent from the diff.
+    - path: "apps/connect/**"
+      instructions: |
+        Compare the published CLI command, flags, defaults and environment
+        variable precedence with the help text, pairing page and Connect guides.
+        Identify the exact command or deployment where a mismatch affects users.
+    - path: "{**/*.md,site/content/manual/navigation.json,site/docs.config.json}"
+      instructions: |
+        Verify changed claims against the implementation and package manifests.
+        Check commands, imports, options, defaults, errors, examples and links.
+        Compare paired READMEs and guides. For changed manual pages, use the
+        configured locales in site/docs.config.json and compare the same slug
+        across languages. Check navigation, anchors and localized UI labels.
+        Report concrete missing or conflicting instructions with the affected
+        paths and locales. Group repeated gaps and ignore wording preferences.
     - path: "packages/artis/src/**"
       instructions: |
         For canvas edits, check undo and redo, save and reload, and the effect
@@ -39,3 +67,4 @@ reviews:
         For user-visible changes, check keyboard access, localized labels
         and right-to-left layouts. For async work, check that switching
         projects or conversations cannot apply stale results to the new view.
+        Check that affected manuals still describe the controls and user flow.
