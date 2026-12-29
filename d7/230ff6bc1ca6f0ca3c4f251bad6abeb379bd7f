@@ -1,0 +1,95 @@
+apps/connect/README-zh_CN.md
+  s_f7c46f6b950ee1::t_cd87de745c681e 20,23
+site/content/manual/es/artis-connect.md
+  s_f7c46f6b950ee1::t_8fe612094d1910 8,14,16,26-36
+  s_f7c46f6b950ee1::t_82c8f7602f377e 37
+site/content/manual/ar/artis-connect.md
+  s_f7c46f6b950ee1::t_cc4d68b5253540 8,14,16,26-36
+  s_f7c46f6b950ee1::t_924ac1da7e2b1a 37
+site/content/manual/zh-CN/artis-connect.md
+  s_f7c46f6b950ee1::t_bf9628a9911984 8,14,16,26-36
+  s_f7c46f6b950ee1::t_97c68ba2c9de1f 37
+site/content/manual/tr/artis-connect.md
+  s_f7c46f6b950ee1::t_cc4d68b5253540 8,14,16,26-36
+  s_f7c46f6b950ee1::t_ae1fc9e411d1f4 37
+site/content/manual/ja/artis-connect.md
+  s_f7c46f6b950ee1::t_bf9628a9911984 8,14,16,26-36
+  s_f7c46f6b950ee1::t_1b7e4a52dc5b06 37
+site/content/manual/ru/artis-connect.md
+  s_f7c46f6b950ee1::t_cc4d68b5253540 8,14,16,26-36
+  s_f7c46f6b950ee1::t_80afc59460e5c3 37
+apps/connect/README.md
+  s_f7c46f6b950ee1::t_cd87de745c681e 20,23
+tests/acceptance/options.mjs
+  s_f7c46f6b950ee1::t_46c36029718329 10
+  s_f7c46f6b950ee1::t_f4dff772067310 3,8,11-15
+site/README.md
+  s_f7c46f6b950ee1::t_cd87de745c681e 71,73,79
+site/content/manual/zh-TW/artis-connect.md
+  s_f7c46f6b950ee1::t_bf9628a9911984 8,14,16,26-36
+  s_f7c46f6b950ee1::t_a6ee81c4813a4b 37
+site/content/manual/pt/artis-connect.md
+  s_f7c46f6b950ee1::t_8fe612094d1910 8,14,16,26-36
+  s_f7c46f6b950ee1::t_7fedfc78ad3a1b 37
+site/content/manual/en/artis-connect.md
+  s_f7c46f6b950ee1::t_bf9628a9911984 8,14,16,26-36
+  s_f7c46f6b950ee1::t_86d2b4394fe3c0 37
+site/content/manual/uk/artis-connect.md
+  s_f7c46f6b950ee1::t_cc4d68b5253540 8,14,16,26-36
+  s_f7c46f6b950ee1::t_6057c65bde14e2 37
+apps/connect/src/cli.ts
+  s_f7c46f6b950ee1::t_46c36029718329 16-17
+site/content/manual/th/artis-connect.md
+  s_f7c46f6b950ee1::t_cc4d68b5253540 8,14,16,26-36
+  s_f7c46f6b950ee1::t_627b51ae5ff63b 37
+apps/web/src/features/connect/launch-command.ts
+  s_f7c46f6b950ee1::t_46c36029718329 1,8-9,12-13
+  s_f7c46f6b950ee1::t_e8ac54624b90ef 14
+site/content/manual/de/artis-connect.md
+  s_f7c46f6b950ee1::t_8fe612094d1910 8,14,16,26-36
+  s_f7c46f6b950ee1::t_da2d36675f9565 37
+apps/web/src/features/connect/connect-gate.test.tsx
+  s_f7c46f6b950ee1::t_46c36029718329 11-16,57-58,70,75-76,78-91,93
+site/content/manual/ko/artis-connect.md
+  s_f7c46f6b950ee1::t_8fe612094d1910 8,14,16,26-36
+  s_f7c46f6b950ee1::t_98ab48cc224732 37
+tests/acceptance/connect.mjs
+  s_f7c46f6b950ee1::t_f4dff772067310 6,266
+site/README-zh_CN.md
+  s_f7c46f6b950ee1::t_cd87de745c681e 71,73,79
+scripts/tests/build-pages.test.mjs
+  s_f7c46f6b950ee1::t_f4dff772067310 10,26,30,32-33
+  s_f7c46f6b950ee1::t_010065b791edd6 31
+site/content/manual/fr/artis-connect.md
+  s_f7c46f6b950ee1::t_8fe612094d1910 8,14,16,26-36
+  s_f7c46f6b950ee1::t_57d78bb04f8187 37
+tests/acceptance/pages.mjs
+  s_f7c46f6b950ee1::t_f2de987c3455cd 69-74
+  s_f7c46f6b950ee1::t_f4dff772067310 8,30,63,84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "d7230ff6bc1ca6f0ca3c4f251bad6abeb379bd7f",
+  "prompts": {},
+  "sessions": {
+    "s_f7c46f6b950ee1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b89-9040-7a72-b96f-28ddede2b96b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_010065b791edd6": 9,
+    "t_46c36029718329": 9,
+    "t_8fe612094d1910": 9,
+    "t_bf9628a9911984": 9,
+    "t_cc4d68b5253540": 9,
+    "t_cd87de745c681e": 9,
+    "t_f2de987c3455cd": 9,
+    "t_f4dff772067310": 9
+  }
+}
