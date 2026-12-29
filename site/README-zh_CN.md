@@ -24,7 +24,7 @@ pnpm dev:site
 
 更新内容后运行 `make search-index` 重建搜索索引。`make site-data` 会依次执行以上步骤。请修改源文件，`site/data/` 下生成的文件在重新构建时会被覆盖。
 
-[文档配置](docs.config.json)指定要生成的 API 版本。构建历史版本时可能需要与配置版本同名的 Git 标签，例如 `1.0.0`。这些标签由维护者在 npm 发布后[手动创建](../docs/developing-zh_CN.md#包版本管理)。若无法访问，可将完整的 API 快照恢复到 `site/data/api/`。详见[文档数据](../docs/developing-zh_CN.md#文档数据)。
+[文档配置](docs.config.json)指定要生成的 API 版本。首次构建可能需要访问相应的 Git 标签。若无法访问，可将完整的 API 快照恢复到 `site/data/api/`。详见[文档数据](../docs/developing-zh_CN.md#文档数据)。
 
 ## 部署
 

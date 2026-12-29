@@ -24,7 +24,7 @@ pnpm dev:site
 
 Run `make search-index` to refresh search after updating content. `make site-data` runs all these steps. Edit the sources because the next build replaces generated files under `site/data/`.
 
-The [documentation configuration](docs.config.json) selects API versions. Building a historical version may require a Git tag matching the configured version, such as `1.0.0`. Maintainers create these tags [manually](../docs/developing.md#package-versions) after publishing to npm. If a tag is unreachable, restore a complete API snapshot under `site/data/api/`. See [documentation data](../docs/developing.md#documentation-data).
+The [documentation configuration](docs.config.json) selects API versions. A first build may need access to matching Git tags. If a tag is unreachable, restore a complete API snapshot under `site/data/api/`. See [documentation data](../docs/developing.md#documentation-data).
 
 ## Deployment
 
