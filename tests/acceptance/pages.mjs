@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { pagesLayout, defaultPagesURL } from '../../scripts/build-pages.mjs';
-import { option, expectedConnectExecutable } from './options.mjs';
+import { option, expectedConnectCommand } from './options.mjs';
 import { launchBrowser } from './browser.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -27,7 +27,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://localhost:${server.address().port}${sitePath}`;
-const executable = expectedConnectExecutable();
+const expectedCommand = expectedConnectCommand(base + 'app/');
 let browser;
 try {
   await mkdir(path.dirname(output), { recursive: true });
@@ -60,16 +60,18 @@ try {
   await tryAgent.click();
   await page.locator('.connect-command').waitFor();
   assert.equal(page.url(), base + 'app/');
-  assert.equal(await page.locator('.connect-command').innerText(), executable + ' --app-url ' + base + 'app/');
+  assert.equal(await page.locator('.connect-command').innerText(), expectedCommand);
   report.checks.demoOpensStudio = true;
   await page.goto(base + 'zh-CN/manual/artis-connect/', { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: '用 Artis Connect 连接本机 Agent' }).first().waitFor();
   report.checks.connectGuide = true;
   await page.goto(base + 'zh-CN/manual/developer-overview/', { waitUntil: 'domcontentloaded' });
-  const serverGuide = page.getByRole('link', { name: '@galacean/artis-app-server', exact: true }).first();
-  await serverGuide.click();
-  await page.locator('.api-menu').getByText('startAppServer', { exact: true }).first().waitFor();
-  await page.getByRole('heading', { name: '扩展入口' }).first().waitFor();
+  // App Server links to its source. App Protocol has both an API menu and a package guide.
+  const serverSource = page.getByRole('link', { name: '@galacean/artis-app-server', exact: true }).first();
+  assert.equal(await serverSource.getAttribute('href'), 'https://github.com/galacean/artis/tree/main/packages/app-server');
+  await page.getByRole('link', { name: '@galacean/artis-app-protocol', exact: true }).first().click();
+  await page.locator('.api-menu').getByText('serviceURL', { exact: true }).first().waitFor();
+  await page.getByRole('heading', { name: '文档描述' }).first().waitFor();
   report.checks.publicServiceGuideAndAPI = true;
   await page.goto(base + 'zh-CN/manual/studio-workspace/', { waitUntil: 'domcontentloaded' });
   await page.getByText('通过本地 CLI 连接在线网页', { exact: true }).first().waitFor();
@@ -79,7 +81,7 @@ try {
   assert.equal(appRequests.length, 0, 'Unpaired static App must not call service APIs.');
   report.checks.unpairedAppDoesNotCallAPIs = true;
   const command = await page.locator('.connect-command').innerText();
-  assert.equal(command, executable + ' --app-url ' + base + 'app/');
+  assert.equal(command, expectedCommand);
   assert.equal((await page.locator('.connect-command-label').innerText()).includes('仓库根目录'), !process.env.ARTIS_CONNECT_TAG);
   report.checks.commandTargetsCurrentDeployment = true;
   if (!process.env.ARTIS_CONNECT_TAG) {

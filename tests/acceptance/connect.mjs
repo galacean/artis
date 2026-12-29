@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { option, appURL as resolveAppURL, connectCLI, expectedConnectExecutable } from './options.mjs';
+import { option, appURL as resolveAppURL, connectCLI, expectedConnectCommand } from './options.mjs';
 import { launchBrowser } from './browser.mjs';
 
 const web = resolveAppURL();
@@ -263,7 +263,7 @@ try {
   await stop(first.child);
   await page.getByRole('heading', { name: /本地连接已断开|Local connection lost/i }).waitFor({ timeout: 15000 });
   report.checks.disconnectShown = true;
-  const expectedCommand = expectedConnectExecutable() + ' --app-url ' + new URL('.', web).href;
+  const expectedCommand = expectedConnectCommand(web);
   assert.equal(await page.locator('.connect-command').innerText(), expectedCommand);
   await page.locator('.connect-terminal button').waitFor();
   report.checks.disconnectedCommandAvailable = true;

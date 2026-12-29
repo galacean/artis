@@ -5,15 +5,27 @@ Após o pareamento, o Studio pode acessar a projetos locais e iniciar tarefas. U
 ## Primeira conexão
 
 1. Execute `node -v` e confirme a versão 24 ou superior. Com nvm, execute primeiro `nvm use 24`. Verifique que consegue usar o agente com sessão iniciada no mesmo terminal.
-2. Abra a Artis App no site e copie o comando. Preserve o endereço completo e as aspas depois de `--app-url`. O endereço inclui o caminho de publicação e a porta.
+2. Abra o Artis App e copie o comando. O site oficial usa `npx @galacean/artis-connect` para a versão estável do npm. Se houver `@beta`, `@alpha` ou `--app-url`, mantenha o canal e o endereço completo com as aspas.
 3. Escolha o diretório de execução na tabela. Mantenha o terminal aberto, confira o site na nova aba e autorize o acesso à rede local quando o navegador pedir.
 
 | Início do comando | Onde executar |
 | --- | --- |
 | `pnpm app:connect` | Na raiz do repositório Artis. Requer pnpm 10+. Na primeira utilização, execute `pnpm install --frozen-lockfile`. Os artefatos em falta são compilados automaticamente, sem criar um link global. |
-| `npx` | Execute o comando completo em qualquer diretório. O npx obtém a versão publicada indicada pelo site; não precisa do código-fonte. |
+| `npx` | Execute em qualquer pasta, sem clonar o repositório nem instalar o Artis globalmente. Confira o nome do pacote antes de confirmar o primeiro download pelo npm. |
 
-A mesma compilação usa o mesmo início de comando na pré-visualização local e em HTTPS. Ao voltar a conectar, copie novamente o comando da página atual. Se usou `--data-dir`, acrescente o argumento do diretório original no fim.
+Se o projeto usar uma versão antiga, use uma pasta vazia ou escolha a versão estável com `npx @galacean/artis-connect@latest`. Mantenha `--app-url` em sites próprios.
+
+### Conectar sem npx · `npx: command not found`
+
+Se `node -v` indicar a versão 24 ou superior e `npm -v` exibir uma versão, troque apenas o `npx` inicial do comando copiado por `npm exec --`. Para a versão estável oficial, execute o comando a seguir.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+Mantenha os dois hífens `--` para que o npm passe os argumentos ao Connect. Para versões de teste ou sites próprios, preserve a tag da versão, `--app-url` e o endereço completo com as aspas.
+
+Se o Node.js for antigo ou o npm estiver ausente, [instale o Node.js 24 ou superior](https://nodejs.org/en/download), reabra o terminal e execute `node -v` e `npx --version`.
 
 ## Verificar com uma alteração real
 
@@ -22,6 +34,18 @@ A conversa e a tela de demonstração ficam na página inicial. O botão da demo
 Em um novo projeto, anexe uma imagem e peça ao agente que a coloque no canvas como imagem principal e adicione o título “Primavera” em verde. Recarregue a página e confira se você consegue mover a imagem e o título separadamente.
 
 Para testar a [confirmação da substituição](../agent-proposals/), anexe uma imagem e peça: «Substitua a imagem principal pelo anexo, mantendo a posição e o ângulo.» Aceitar deve mostrar a nova imagem sem mudar o número de camadas; rejeitar deve manter a original.
+
+## Salvar, fazer backup e transferir projetos
+
+O Connect cria a pasta de dados na primeira execução e mostra o caminho em `Project data directory` no terminal. A opção `--data-dir` tem prioridade sobre `ARTIS_CONNECT_DATA_DIR`. Sem essas opções, a CLI usa os caminhos abaixo.
+
+- macOS · `~/Library/Application Support/Artis`
+- Windows · `%LOCALAPPDATA%\Artis`
+- Linux · `$XDG_DATA_HOME/artis`
+
+No Linux, o padrão é `~/.local/share/artis` quando `XDG_DATA_HOME` não está definido. Limpar o cache do npm preserva os projetos na pasta padrão.
+
+Pressione Ctrl+C no terminal original e aguarde o encerramento do Connect. Copie toda a pasta de dados para um local seguro. Para restaurar, copie o backup para uma pasta nova e acrescente `--data-dir "/path/to/restored-copy"` ao comando original com o caminho real. Mantenha o original até conferir os projetos e recursos.
 
 ## Desconectar e voltar a conectar
 
