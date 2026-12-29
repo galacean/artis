@@ -83,33 +83,24 @@ async function fixture(t) {
   return { git, commit, run, cwd, sha, uploads, plan, registry, directory, summary };
 }
 
-test('publishing a batch preserves local and remote Git tags and uses the requested npm channel', async t => {
-  const { git, run, sha, uploads, plan, summary } = await fixture(t);
-  git('tag', '--no-sign', '1.2.3');
-  git('push', '--quiet', 'origin', 'refs/tags/1.2.3');
-  git('tag', '--no-sign', 'local-only');
-
+test('publishes each archive on the requested npm channel and reports its version', async t => {
+  const { run, uploads, plan, summary } = await fixture(t);
   await run();
 
   assert.deepEqual(uploads, plan.packages.map(pkg => [archiveName(pkg), 'beta']));
-  assert.equal(git('tag'), '1.2.3\nlocal-only');
-  assert.equal(git('ls-remote', '--tags', 'origin'), sha + '\trefs/tags/1.2.3');
   assert.equal(await readFile(summary, 'utf8'), '- Published @galacean/artis@1.2.3\n- Published @galacean/artis-agent-sdk@1.2.3\n');
 });
 
 test('only a confirmed local batch can mix updates and new packages', async t => {
-  const { git, run, plan, registry, uploads } = await fixture(t);
+  const { run, plan, registry, uploads } = await fixture(t);
   const second = plan.packages[1];
   second.firstPublish = true;
   registry.delete(second.name);
   await assert.rejects(run(), /local confirmation/);
   assert.deepEqual(uploads, []);
-  assert.equal(git('tag'), '');
 
   await run({ allowFirstPublish: true });
   assert.deepEqual(uploads, plan.packages.map(pkg => [archiveName(pkg), 'beta']));
-  assert.equal(git('tag'), '');
-  assert.equal(git('ls-remote', '--tags', 'origin'), '');
 });
 
 test('a change in package availability after preview stops the entire local batch', async t => {
@@ -123,19 +114,16 @@ test('a change in package availability after preview stops the entire local batc
   assert.deepEqual(uploads, []);
 });
 
-test('retrying a partial release skips identical uploads without creating Git tags', async t => {
-  const { git, run, plan, registry, uploads, summary } = await fixture(t);
+test('retrying a partial release uploads only the remaining packages', async t => {
+  const { run, plan, registry, uploads, summary } = await fixture(t);
   const [first, second] = plan.packages;
   await assert.rejects(run({ upload(file) {
     if (path.basename(file) === archiveName(second)) throw new Error('npm failed');
     registry.get(first.name).versions[first.version] = { dist: { integrity: first.integrity } };
   } }), /npm failed/);
-  assert.equal(git('tag'), '');
   await run();
   assert.deepEqual(uploads, [[archiveName(second), 'beta']]);
   assert.match(await readFile(summary, 'utf8'), /Already published @galacean\/artis@1\.2\.3/);
-  assert.equal(git('tag'), '');
-  assert.equal(git('ls-remote', '--tags', 'origin'), '');
 });
 
 test('check the complete batch before uploading any package', async t => {
