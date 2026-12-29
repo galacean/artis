@@ -1,0 +1,69 @@
+site/content/manual/zh-CN/artis-connect.md
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+site/content/manual/de/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+site/content/manual/es/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+site/content/manual/ar/artis-connect.md
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+site/content/manual/fr/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+site/content/manual/ru/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+site/content/manual/zh-TW/artis-connect.md
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+site/content/manual/tr/artis-connect.md
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+site/content/manual/pt/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+site/content/manual/ko/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+site/content/manual/th/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+site/content/manual/uk/artis-connect.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+apps/connect/README-zh_CN.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 25-31
+apps/connect/README.md
+  s_f7c46f6b950ee1::t_230fb33093c57b 25-31
+site/content/manual/en/artis-connect.md
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+site/content/manual/ja/artis-connect.md
+  s_f7c46f6b950ee1::t_eb2ed47747e559 18-28
+  s_f7c46f6b950ee1::t_230fb33093c57b 16-17
+scripts/tests/build-pages.test.mjs
+  s_f7c46f6b950ee1::t_230fb33093c57b 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "a6c1c4fcd49886ca975368688193537d634cbe8a",
+  "prompts": {},
+  "sessions": {
+    "s_f7c46f6b950ee1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b89-9040-7a72-b96f-28ddede2b96b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_230fb33093c57b": 12,
+    "t_eb2ed47747e559": 12
+  }
+}
