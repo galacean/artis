@@ -13,7 +13,19 @@ Après association, Studio peut accéder aux projets locaux et lancer des tâche
 | `pnpm app:connect` | À la racine du dépôt Artis. Nécessite pnpm 10+. Exécutez d’abord `pnpm install --frozen-lockfile`. Les éléments manquants sont compilés automatiquement ; aucun lien global n’est nécessaire. |
 | `npx` | Exécutez la commande depuis le dossier de votre choix, sans cloner le dépôt ni installer Artis globalement. Vérifiez le nom du paquet avant de confirmer le téléchargement proposé par npm. |
 
-Si `npx: command not found` apparaît, [installez Node.js 24 ou une version ultérieure](https://nodejs.org/en/download), rouvrez le terminal et exécutez `node -v` et `npx --version`. Si le projet utilise une ancienne version, choisissez un dossier vide ou lancez la version stable avec `npx @galacean/artis-connect@latest`. Conservez `--app-url` pour un site auto-hébergé.
+Si le projet utilise une ancienne version, choisissez un dossier vide ou lancez la version stable avec `npx @galacean/artis-connect@latest`. Conservez `--app-url` pour un site auto-hébergé.
+
+### Se connecter sans npx · `npx: command not found`
+
+Si `node -v` indique la version 24 ou une version ultérieure et que `npm -v` affiche une version, remplacez uniquement le `npx` initial de la commande copiée par `npm exec --`. Pour la version stable officielle, utilisez la commande suivante.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+Conservez les deux tirets `--` pour que npm transmette les arguments à Connect. Pour une préversion ou un site auto-hébergé, gardez le canal, `--app-url` et l’adresse complète avec les guillemets.
+
+Si Node.js est trop ancien ou si npm manque, [installez Node.js 24 ou une version ultérieure](https://nodejs.org/en/download), rouvrez le terminal et exécutez `node -v` et `npx --version`.
 
 ## Vérifier avec une modification réelle
 

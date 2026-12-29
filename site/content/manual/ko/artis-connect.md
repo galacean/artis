@@ -13,7 +13,19 @@
 | `pnpm app:connect` | Artis 소스 저장소 루트에서 실행합니다. pnpm 10+가 필요합니다. 처음에는 `pnpm install --frozen-lockfile`을 실행하세요. 빌드 결과가 없으면 자동으로 빌드하며 전역 링크는 필요하지 않습니다. |
 | `npx` | 어느 폴더에서나 실행할 수 있습니다. 저장소 복제나 전역 설치는 필요 없습니다. 첫 다운로드 시 npm이 확인을 요청하면 패키지 이름을 확인하세요. |
 
-`npx: command not found` 가 표시되면 [Node.js 24 이상을 설치](https://nodejs.org/en/download)하고 터미널을 다시 열어 `node -v` 와 `npx --version` 을 실행하세요. 현재 프로젝트에 구버전이 있다면 빈 폴더에서 실행하거나 `npx @galacean/artis-connect@latest` 로 정식 버전을 선택하세요. 자체 호스팅 시 `--app-url` 을 유지하세요.
+현재 프로젝트에 구버전이 있다면 빈 폴더에서 실행하거나 `npx @galacean/artis-connect@latest` 로 정식 버전을 선택하세요. 자체 호스팅 시 `--app-url` 을 유지하세요.
+
+### npx 없이 연결하기 · `npx: command not found`
+
+`node -v` 가 24 이상이고 `npm -v` 로 버전을 확인할 수 있다면 복사한 명령 맨 앞의 `npx` 만 `npm exec --` 로 바꾸세요. 공식 사이트의 정식 버전은 다음 명령으로 실행합니다.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+npm이 인수를 Connect에 전달하도록 하이픈 두 개 `--` 를 유지하세요. 시험 버전이나 자체 호스팅 사이트에서는 버전 태그, `--app-url`, 따옴표를 포함한 전체 주소를 그대로 두세요.
+
+Node.js 버전이 낮거나 npm이 없으면 [Node.js 24 이상을 설치](https://nodejs.org/en/download)하고 터미널을 다시 열어 `node -v` 와 `npx --version` 을 실행하세요.
 
 ## 실제 수정으로 연결 확인하기
 

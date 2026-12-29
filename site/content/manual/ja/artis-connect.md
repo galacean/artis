@@ -13,7 +13,19 @@
 | `pnpm app:connect` | Artis リポジトリのルート。pnpm 10+ が必要です。初回は `pnpm install --frozen-lockfile` を実行します。必要な成果物がなければ自動ビルドされ、グローバルリンクは不要です。 |
 | `npx` | どのディレクトリからでも実行できます。リポジトリの取得やグローバルインストールは不要です。初回に npm がダウンロードの確認を求めたら、パッケージ名を確認して許可します。 |
 
-`npx: command not found` と表示されたら、[Node.js 24 以降をインストール](https://nodejs.org/en/download)して端末を開き直し、`node -v` と `npx --version` を実行します。プロジェクトに古い Connect がある場合は、空のディレクトリで実行するか、`npx @galacean/artis-connect@latest` で安定版を指定します。独自のサイトでは `--app-url` を残してください。
+プロジェクトに古い Connect がある場合は、空のディレクトリで実行するか、`npx @galacean/artis-connect@latest` で安定版を指定します。独自のサイトでは `--app-url` を残してください。
+
+### npx が見つからない場合 · `npx: command not found`
+
+`node -v` が 24 以上で、`npm -v` でバージョンが表示される場合は、コピーしたコマンドの先頭の `npx` だけを `npm exec --` に置き換えます。公式サイトの安定版には次のコマンドを使います。
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+引数を Connect に渡すため、ハイフン 2 つ `--` を残してください。プレビュー版や独自のサイトでは、バージョンタグ、`--app-url`、引用符を含む URL 全体をそのまま使います。
+
+Node.js が古い場合や npm が見つからない場合は、[Node.js 24 以降をインストール](https://nodejs.org/en/download)して端末を開き直し、`node -v` と `npx --version` を実行します。
 
 ## 実際の編集で接続を確認
 

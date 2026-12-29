@@ -13,7 +13,19 @@ Eşleştirmeden sonra Studio yerel projelere erişip görev başlatabilir. Yaln�
 | `pnpm app:connect` | Artis kaynak deposunun kökünde. pnpm 10+ gerekir. İlk kullanımda `pnpm install --frozen-lockfile` çalıştırın. Eksik derleme çıktıları otomatik hazırlanır; genel bağlantı gerekmez. |
 | `npx` | Depoyu klonlamadan veya Artis’i genel olarak kurmadan herhangi bir klasörde çalıştırın. İlk indirmeyi onaylamadan önce npm’in gösterdiği paket adını kontrol edin. |
 
-`npx: command not found` hatası alırsanız [Node.js 24 veya üstünü yükleyin](https://nodejs.org/en/download), terminali yeniden açıp `node -v` ve `npx --version` komutlarını çalıştırın. Projede eski bir sürüm varsa boş bir klasör kullanın veya `npx @galacean/artis-connect@latest` ile kararlı sürümü seçin. Kendi sitenizde `--app-url` seçeneğini koruyun.
+Projede eski bir sürüm varsa boş bir klasör kullanın veya `npx @galacean/artis-connect@latest` ile kararlı sürümü seçin. Kendi sitenizde `--app-url` seçeneğini koruyun.
+
+### npx olmadan bağlanma · `npx: command not found`
+
+`node -v` en az 24 sürümünü gösteriyorsa ve `npm -v` bir sürüm numarası veriyorsa kopyaladığınız komutun yalnızca başındaki `npx` ifadesini `npm exec --` ile değiştirin. Resmî kararlı sürüm için aşağıdaki komutu çalıştırın.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+npm’in bağımsız değişkenleri Connect’e iletmesi için çift tireyi `--` koruyun. Ön sürümde veya kendi sitenizde sürüm etiketini, `--app-url` seçeneğini ve tırnak işaretleriyle birlikte tam adresi koruyun.
+
+Node.js eskiyse veya npm yoksa [Node.js 24 veya üstünü yükleyin](https://nodejs.org/en/download), terminali yeniden açıp `node -v` ve `npx --version` komutlarını çalıştırın.
 
 ## Gerçek bir değişiklikle doğrulayın
 

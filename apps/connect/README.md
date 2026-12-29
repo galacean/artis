@@ -22,6 +22,13 @@ Open Studio and copy the full pairing command. The stable npm command for the of
 - For `pnpm app:connect`, install dependencies and run the command from the Artis repository root. It builds missing packages on demand without a global link.
 - Run an `npx` command from any directory with Node.js 24+ and a signed-in agent. Use an empty directory if your project has an older Connect dependency. See the [connection guide](https://github.com/galacean/artis/blob/HEAD/site/content/manual/en/artis-connect.md) for setup, storage and migration.
 
+If you have Node.js 24+ and `npm -v` works but `npx` is unavailable, replace only the leading `npx` with `npm exec --`. Keep any version tag and options. The first command connects to the official site. For a self-hosted site, replace the example URL in the second command with your App URL.
+
+```sh
+npm exec -- @galacean/artis-connect
+npm exec -- @galacean/artis-connect --app-url https://example.com/app/
+```
+
 A public site requires confirmation for a new pairing. If the browser does not open, use the private link printed in the terminal. Each link works once and expires after five minutes. Run the command again for a fresh link.
 
 ## Project storage and disconnection

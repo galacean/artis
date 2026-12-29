@@ -13,7 +13,19 @@ Tras emparejar, Studio puede acceder a proyectos locales e iniciar tareas. Empar
 | `pnpm app:connect` | En la raíz del repositorio Artis. Requiere pnpm 10+. Primero ejecuta `pnpm install --frozen-lockfile`. Los artefactos que falten se compilan automáticamente; no hace falta enlazar globalmente. |
 | `npx` | Ejecuta el comando en cualquier carpeta. No hace falta clonar el repositorio ni instalar Artis globalmente. Comprueba el nombre del paquete antes de aceptar la primera descarga de npm. |
 
-Si aparece `npx: command not found`, [instala Node.js 24 o posterior](https://nodejs.org/en/download), vuelve a abrir la terminal y ejecuta `node -v` y `npx --version`. Si el proyecto tiene una versión anterior, usa una carpeta vacía o elige la estable con `npx @galacean/artis-connect@latest`. Conserva `--app-url` para tu propio sitio.
+Si el proyecto tiene una versión anterior, usa una carpeta vacía o elige la estable con `npx @galacean/artis-connect@latest`. Conserva `--app-url` para tu propio sitio.
+
+### Conexión sin npx · `npx: command not found`
+
+Si `node -v` muestra la versión 24 o posterior y `npm -v` devuelve una versión, sustituye solo el `npx` inicial del comando copiado por `npm exec --`. Para la versión estable oficial, ejecuta el siguiente comando.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+Conserva el doble guion `--` para que npm pase los argumentos a Connect. Para una versión preliminar o un sitio propio, mantén la etiqueta de versión, `--app-url` y la dirección completa con las comillas.
+
+Si Node.js es antiguo o falta npm, [instala Node.js 24 o posterior](https://nodejs.org/en/download), vuelve a abrir la terminal y ejecuta `node -v` y `npx --version`.
 
 ## Verificar con una modificación real
 

@@ -13,7 +13,19 @@ A paired Studio site can read local projects and start tasks. Pair only with sit
 | `pnpm app:connect` | Run from the Artis repository root with pnpm 10+. Run `pnpm install --frozen-lockfile` once before first use. The command builds missing packages on demand. No global link is required. |
 | `npx` | Run from any directory. You can use Artis without cloning the repository or installing it globally. On first use, check the package name before accepting the npm download prompt. |
 
-If you see `npx: command not found`, [install Node.js 24 or later](https://nodejs.org/en/download), reopen the terminal and run `node -v` and `npx --version`. If the current project has an older Connect dependency, run from an empty directory or use `npx @galacean/artis-connect@latest` for the stable release. Keep `--app-url` for a custom deployment.
+If the current project has an older Connect dependency, run from an empty directory or use `npx @galacean/artis-connect@latest` for the stable release. Keep `--app-url` for a custom deployment.
+
+### Connect without npx · `npx: command not found`
+
+If `node -v` shows version 24 or later and `npm -v` prints a version, replace just the initial `npx` in the copied command with `npm exec --`. For the official stable release, run the following command.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+Keep the double dash `--` so npm passes the arguments to Connect. For a preview release or a self-hosted site, keep the version tag, `--app-url` and the full address with any quotes.
+
+If Node.js is too old or npm is missing, [install Node.js 24 or later](https://nodejs.org/en/download), reopen the terminal and run `node -v` and `npx --version`.
 
 ## Verify a real edit
 

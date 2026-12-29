@@ -13,7 +13,19 @@ Nach der Kopplung kann Studio auf lokale Projekte zugreifen und Aufgaben starten
 | `pnpm app:connect` | Im Stamm des Artis-Quellcode-Repositorys. Erfordert pnpm 10+. Führen Sie zuerst `pnpm install --frozen-lockfile` aus. Fehlende Build-Ergebnisse werden automatisch erzeugt; keine globale Verknüpfung nötig. |
 | `npx` | In jedem Verzeichnis ausführbar. Ein Klon des Repositorys oder eine globale Installation ist unnötig. Prüfen Sie den Paketnamen, bevor Sie den ersten Download durch npm bestätigen. |
 
-Bei `npx: command not found` [installieren Sie Node.js ab Version 24](https://nodejs.org/en/download), öffnen das Terminal erneut und prüfen `node -v` und `npx --version`. Ist lokal eine ältere Version installiert, verwenden Sie ein leeres Verzeichnis oder `npx @galacean/artis-connect@latest` für die stabile Version. Behalten Sie bei eigener Bereitstellung `--app-url` bei.
+Ist lokal eine ältere Version installiert, verwenden Sie ein leeres Verzeichnis oder `npx @galacean/artis-connect@latest` für die stabile Version. Behalten Sie bei eigener Bereitstellung `--app-url` bei.
+
+### Verbindung ohne npx · `npx: command not found`
+
+Wenn `node -v` mindestens Version 24 und `npm -v` eine Versionsnummer anzeigt, ersetzen Sie im kopierten Befehl nur das erste `npx` durch `npm exec --`. Für die offizielle stabile Version verwenden Sie diesen Befehl.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+Das doppelte Minuszeichen `--` sorgt dafür, dass npm die Argumente an Connect weitergibt. Behalten Sie für Vorabversionen oder eigene Websites das Versions-Tag, `--app-url` und die vollständige Adresse samt Anführungszeichen bei.
+
+Falls Node.js zu alt ist oder npm fehlt, [installieren Sie Node.js ab Version 24](https://nodejs.org/en/download), öffnen Sie das Terminal erneut und prüfen Sie `node -v` und `npx --version`.
 
 ## Verbindung durch eine echte Änderung prüfen
 

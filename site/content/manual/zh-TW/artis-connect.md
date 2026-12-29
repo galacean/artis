@@ -13,7 +13,19 @@
 | `pnpm app:connect` | 在 Artis 原始碼倉庫根目錄執行。需要 pnpm 10+。首次使用先執行 `pnpm install --frozen-lockfile`，缺少構建產物時命令會自動構建，無需全域性連結。 |
 | `npx` | 可在任何目錄執行，無需下載原始碼或全域安裝 Artis。首次執行時，npm 可能會詢問是否下載，請核對套件名稱後確認。 |
 
-若看到 `npx: command not found`，請[安裝 Node.js 24 或更新版本](https://nodejs.org/en/download)，重新開啟終端機，執行 `node -v` 和 `npx --version`。若目前專案安裝了舊版 Connect，可在空目錄執行，或用 `npx @galacean/artis-connect@latest` 指定正式版。自架網站請保留 `--app-url`。
+若目前專案安裝了舊版 Connect，可在空目錄執行，或用 `npx @galacean/artis-connect@latest` 指定正式版。自架網站請保留 `--app-url`。
+
+### 找不到 npx 時如何連線 · `npx: command not found`
+
+若 `node -v` 顯示版本 24 或更新版本，且 `npm -v` 能顯示版本號，只要將複製的命令開頭的 `npx` 換成 `npm exec --`。官方正式版可直接執行下列命令。
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+請保留雙連字號 `--`，讓 npm 將參數傳給 Connect。使用測試版或自架網站時，請保留版本標籤、`--app-url` 和完整網址及引號。
+
+若 Node.js 版本過舊或找不到 npm，請[安裝 Node.js 24 或更新版本](https://nodejs.org/en/download)，重新開啟終端機，執行 `node -v` 和 `npx --version`。
 
 ## 用一次真實修改檢查連線
 

@@ -27,7 +27,7 @@ test('every documented public library has API entries and bilingual guides, and 
     const guide = await read('site/content/manual/' + locale + '/artis-connect.md');
     assert.match(guide, /--app-url/);
     assert.match(guide, /pnpm app:connect/);
-    for (const term of ['npx @galacean/artis-connect', 'npx --version', '--data-dir', 'ARTIS_CONNECT_DATA_DIR', 'https://nodejs.org/en/download',
+    for (const term of ['npx @galacean/artis-connect', 'npm exec -- @galacean/artis-connect', 'npx --version', '--data-dir', 'ARTIS_CONNECT_DATA_DIR', 'https://nodejs.org/en/download',
       '~/Library/Application Support/Artis', '%LOCALAPPDATA%\\Artis', '~/.local/share/artis', 'XDG_DATA_HOME']) {
       assert(guide.includes(term), `${locale} Connect guide is missing ${term}`);
     }
