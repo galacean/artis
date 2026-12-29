@@ -29,4 +29,6 @@ Describe the user-visible change, note compatibility or release implications, an
 
 Once a maintainer grants the [CodeRabbit GitHub App](https://docs.coderabbit.ai/platforms/github-com) access to this repository, [our configuration](./.coderabbit.yaml) enables automatic reviews for non-draft PRs targeting the default branch. Follow-up pushes receive incremental reviews. CodeRabbit does not approve PRs automatically.
 
+We ask CodeRabbit to write summaries, inline findings and suggested fixes in English followed by Simplified Chinese. Each comment includes code or patches only once. Chat replies follow the language of the question.
+
 For feedback on a draft, post `@coderabbitai review` in a PR comment. Use `@coderabbitai full review` to request a fresh review of the entire diff. See [review commands](https://docs.coderabbit.ai/guides/commands).

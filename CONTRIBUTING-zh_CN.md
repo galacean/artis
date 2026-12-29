@@ -28,4 +28,6 @@ pnpm install --frozen-lockfile
 
 维护者需先授权 [CodeRabbit GitHub App](https://docs.coderabbit.ai/platforms/github-com) 访问本仓库。按[仓库配置](./.coderabbit.yaml)，CodeRabbit 会自动评审提交到默认分支的非草稿 PR。后续推送时只检查新增改动。CodeRabbit 不会自动批准 PR。
 
+我们要求 CodeRabbit 用英文和简体中文撰写评审摘要、行内问题说明和修改建议，英文在前，中文在后。同一条评论里的代码和补丁只展示一次。对话时，CodeRabbit 使用提问者的语言回复。
+
 草稿阶段如需反馈，可在 PR 评论中发送 `@coderabbitai review`。如需重新检查全部改动，可发送 `@coderabbitai full review`。详见[评审命令](https://docs.coderabbit.ai/guides/commands)。
