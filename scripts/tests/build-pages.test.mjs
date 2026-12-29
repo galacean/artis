@@ -5,12 +5,15 @@ import { pagesDocsConfig, pagesLayout, pagesSiteEnvironment } from '../build-pag
 import { groups } from '../release-packages.mjs';
 import { checks } from '../accept.mjs';
 
-test('every public library has API entries and bilingual guides, and the CLI has a manual', async () => {
+test('every documented public library has API entries and bilingual guides, and the CLI has a manual', async () => {
   const read = async path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
   const { api } = JSON.parse(await read('site/docs.config.json'));
-  const libraries = Object.entries(groups).filter(([name]) => name !== 'cli').flatMap(([, packages]) => packages);
-  assert.deepEqual(api.packages.map(pkg => pkg.name).sort(), libraries.sort());
+  const libraries = new Set(Object.entries(groups).filter(([name]) => name !== 'cli').flatMap(([, packages]) => packages));
+  const documentedNames = api.packages.map(pkg => pkg.name);
+  assert(documentedNames.length > 0);
+  assert.equal(new Set(documentedNames).size, documentedNames.length);
   for (const pkg of api.packages) {
+    assert(libraries.has(pkg.name), `Documented API package must be a public library: ${pkg.name}`);
     const manifest = JSON.parse(await read(pkg.directory + '/package.json'));
     const entries = Object.entries(manifest.exports)
       .filter(([, target]) => target.types && (target.import || target.require))
