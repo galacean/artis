@@ -1,0 +1,24 @@
+scripts/tests/build-pages.test.mjs
+  s_20a02147829dbf::t_292b0752d166af 8,11-14,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "c66b3b87dee849cc10b9ff25acade09b7ad105cd",
+  "prompts": {},
+  "sessions": {
+    "s_20a02147829dbf": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "5e13396d-bd63-4613-b25d-942d9df0d2f5",
+        "model": "copilot/gemini-4-neon"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  },
+  "trace_turns": {
+    "t_045c90541a0852": 1,
+    "t_292b0752d166af": 2,
+    "t_67cc9adbec07c1": 2
+  }
+}
