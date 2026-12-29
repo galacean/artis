@@ -24,3 +24,9 @@ pnpm install --frozen-lockfile
 ## Pull requests
 
 Describe the user-visible change, note compatibility or release implications, and include the validation performed. Keep generated output out of commits unless the relevant documentation workflow requires it.
+
+### CodeRabbit reviews
+
+Once a maintainer grants the [CodeRabbit GitHub App](https://docs.coderabbit.ai/platforms/github-com) access to this repository, [our configuration](./.coderabbit.yaml) enables automatic reviews for non-draft PRs targeting the default branch. Follow-up pushes receive incremental reviews. CodeRabbit does not approve PRs automatically.
+
+For feedback on a draft, post `@coderabbitai review` in a PR comment. Use `@coderabbitai full review` to request a fresh review of the entire diff. See [review commands](https://docs.coderabbit.ai/guides/commands).

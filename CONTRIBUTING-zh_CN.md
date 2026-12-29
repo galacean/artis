@@ -23,3 +23,9 @@ pnpm install --frozen-lockfile
 ## Pull Request
 
 说明用户能观察到的变化、兼容性或发布影响，以及已执行的验证。仅在文档流程明确要求时提交生成物。
+
+### CodeRabbit 评审
+
+维护者需先授权 [CodeRabbit GitHub App](https://docs.coderabbit.ai/platforms/github-com) 访问本仓库。按[仓库配置](./.coderabbit.yaml)，CodeRabbit 会自动评审提交到默认分支的非草稿 PR。后续推送时只检查新增改动。CodeRabbit 不会自动批准 PR。
+
+草稿阶段如需反馈，可在 PR 评论中发送 `@coderabbitai review`。如需重新检查全部改动，可发送 `@coderabbitai full review`。详见[评审命令](https://docs.coderabbit.ai/guides/commands)。

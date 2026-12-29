@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+  auto_approvals:
+    enabled: false
+  high_level_summary_in_walkthrough: true
+  collapse_walkthrough: true
+  poem: false
+  in_progress_fortune: false
+  path_instructions:
+    - path: "packages/artis/src/**"
+      instructions: |
+        For canvas edits, check undo and redo, save and reload, and the effect
+        on grouped items. Flag changes that break the public SDK contract.
+    - path: "packages/app-protocol/src/**"
+      instructions: |
+        Check that runtime validators, TypeScript types and the client and
+        server agree on required fields, optional fields and error responses.
+    - path: "packages/app-server/src/**"
+      instructions: |
+        Check that each request stays within its project and conversation,
+        including when a task is cancelled or retried. Flag duplicate writes
+        and access to another project's files.
+    - path: "apps/web/src/**"
+      instructions: |
+        For user-visible changes, check keyboard access, localized labels
+        and right-to-left layouts. For async work, check that switching
+        projects or conversations cannot apply stale results to the new view.
