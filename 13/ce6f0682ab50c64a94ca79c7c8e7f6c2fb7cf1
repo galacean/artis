@@ -1,0 +1,35 @@
+site/README.md
+  s_078695f38fa86b::t_9c7b2e54131cba 27
+site/README-zh_CN.md
+  s_078695f38fa86b::t_9c7b2e54131cba 27
+docs/developing.md
+  s_078695f38fa86b::t_9c7b2e54131cba 179-181
+.github/workflows/npm-publish.yml
+  s_078695f38fa86b::t_7ee711b5f1892e 94,123,133
+docs/developing-zh_CN.md
+  s_078695f38fa86b::t_9c7b2e54131cba 180-182
+scripts/tests/npm-release.test.mjs
+  s_078695f38fa86b::t_7ee711b5f1892e 4,78,81,83,86-91,93,95-97,100,111-112,126-127,129-133,136-138
+scripts/npm-release.mjs
+  s_078695f38fa86b::t_7ee711b5f1892e 53-54,72,78,84,97-98,113,116,120,133,136,138-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "13ce6f0682ab50c64a94ca79c7c8e7f6c2fb7cf1",
+  "prompts": {},
+  "sessions": {
+    "s_078695f38fa86b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0b0-8515-7f02-ac31-a8431a601b49",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7ee711b5f1892e": 1,
+    "t_9c7b2e54131cba": 1
+  }
+}
