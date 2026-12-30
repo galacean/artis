@@ -1,0 +1,25 @@
+site/src/pages/home/home-canvas-scene.test.ts
+  s_35530f45bdc892::t_c385a00e580ece 112-118
+site/src/pages/home/home-canvas-scene.ts
+  s_35530f45bdc892::t_3d336781948783 194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1f408aee98cf0d9eb42325c02d07a8d9600234f8",
+  "prompts": {},
+  "sessions": {
+    "s_35530f45bdc892": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c4e9-fc78-7780-a783-8096d04a484e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3d336781948783": 2,
+    "t_c385a00e580ece": 2
+  }
+}
