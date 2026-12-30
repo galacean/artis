@@ -40,7 +40,7 @@ test('build requests are batched before starting any service', async t => {
   assert.deepEqual(calls, [['first', 'second'], 'first', 'second']);
 });
 
-test('concurrent launchers build and start one listener, then reuse it', { skip: !['darwin', 'linux'].includes(process.platform), timeout: 30000 }, async t => {
+test('concurrent launchers with different locales build and start one listener, then reuse it', { skip: !['darwin', 'linux'].includes(process.platform), timeout: 30000 }, async t => {
   const root = await mkdtemp(path.join(tmpdir(), 'artis-concurrent-launch-'));
   const api = new URL('../src/index.mjs', import.meta.url).href;
   const reservation = createServer().listen(0, '127.0.0.1');
@@ -67,8 +67,10 @@ test('concurrent launchers build and start one listener, then reuse it', { skip:
     }));
     await rm(root, { recursive: true, force: true });
   });
-  const launches = [0, 1].map(index => new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['manager.mjs'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+  const launches = ['C', 'zh_CN.UTF-8'].map((locale, index) => new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['manager.mjs'], {
+      cwd: root, env: { ...process.env, LC_ALL: locale }, stdio: ['ignore', 'pipe', 'pipe'],
+    });
     children.push(child); outputs[index] = '';
     const timer = setTimeout(() => reject(new Error('Launcher readiness timed out: ' + outputs[index])), 15000);
     child.stdout.on('data', data => {

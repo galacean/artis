@@ -8,7 +8,11 @@ const inside = (directory, root) => directory === root || directory.startsWith(r
 const canonical = directory => { try { return realpathSync(directory); } catch { return path.resolve(directory); } };
 
 export function processes() {
-  const output = execFileSync('ps', ['-axo', 'pid=,ppid=,stat=,lstart=,command='], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  // ps localizes lstart. LC_ALL overrides LC_TIME, so preserve its character encoding for command paths separately.
+  const { LC_ALL, ...env } = process.env;
+  if (LC_ALL) env.LC_CTYPE = LC_ALL;
+  env.LC_TIME = 'C';
+  const output = execFileSync('ps', ['-axo', 'pid=,ppid=,stat=,lstart=,command='], { env, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
 
   return output.split('\n').flatMap(line => {
     const match = /^\s*(\d+)\s+(\d+)\s+(\S+)\s+(\w+\s+\w+\s+\d+\s+[\d:]+\s+\d+)\s+(.+)$/.exec(line);
