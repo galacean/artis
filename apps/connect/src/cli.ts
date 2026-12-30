@@ -2,6 +2,7 @@ import { parseArgs } from 'node:util';
 import { spawn } from 'node:child_process';
 import { connectURL } from '@galacean/artis-app-protocol';
 import { DEFAULT_CONNECT_APP_URL } from './defaults.js';
+import { startupFailure, terminalRecovery } from './recovery.js';
 import { CONNECTOR_VERSION, launchConnector } from './launcher.js';
 
 const help = `artis-connect ${CONNECTOR_VERSION}
@@ -29,6 +30,8 @@ Install Node.js 24 or later and sign in to at least one supported agent.
 Project data is stored outside the npm/npx cache by default.
 Keep this terminal open. Press Ctrl+C to stop the service started here.
 Your saved projects will remain available.
+If Connect recognizes pre-release data, confirm the backup in an interactive
+terminal. Press Enter to cancel. The --json mode never confirms a backup.
 `;
 
 async function openBrowser(url: string): Promise<void> {
@@ -45,6 +48,7 @@ async function openBrowser(url: string): Promise<void> {
 
 export async function runCLI(args: string[]): Promise<void> {
   let closing = false;
+  let json = false;
   let close: (() => Promise<void>) | undefined;
   const probe = new AbortController();
 
@@ -56,6 +60,7 @@ export async function runCLI(args: string[]): Promise<void> {
       help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' },
     } });
 
+    json = values.json;
     if (values.help === true) {
       console.info(help);
 
@@ -69,7 +74,7 @@ export async function runCLI(args: string[]): Promise<void> {
     const port = values.port === undefined ? 0 : Number(values.port);
 
     if (!Number.isInteger(port) || port < 0 || port > 65535) { throw new Error('--port must be an integer between 0 and 65535.'); }
-    const service = await launchConnector({ appURL: values['app-url'], dataDirectory: values['data-dir'], port });
+    const service = await launchConnector({ appURL: values['app-url'], dataDirectory: values['data-dir'], port, recovery: terminalRecovery(json) });
 
     close = service.close;
     const stop = (): void => {
@@ -101,7 +106,9 @@ export async function runCLI(args: string[]): Promise<void> {
       console.info(names.length ? `Detected runtimes: ${names.join(', ')}. Artis checks account access when you run a task.` : 'No runtimes found. Install a supported agent, sign in, then check again in the App settings.');
     }).catch(() => { if (!values.json && !closing) { console.error('Runtime detection did not finish. Try again in the App settings.'); } });
   } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
+    const failure = startupFailure(error);
+
+    console.error(json ? JSON.stringify({ event: 'error', ...failure }) : failure.message);
     await close?.();
     process.exitCode = 1;
   }
