@@ -1,0 +1,25 @@
+packages/service-host/tests/manager.test.mjs
+  s_8bebf29151db76::t_bf0b40bcb3bf6c 43,70-73
+packages/service-host/src/processes.mjs
+  s_8bebf29151db76::t_a2efee7b1a7588 11-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "95ecc5b9b3ad457347acad14f7df347776d32cb0",
+  "prompts": {},
+  "sessions": {
+    "s_8bebf29151db76": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c539-1049-7683-9afd-7b3196ca053a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a2efee7b1a7588": 4,
+    "t_bf0b40bcb3bf6c": 4
+  }
+}
