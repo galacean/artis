@@ -191,7 +191,7 @@ export function createHomeItems(
   return [
     {
       id: effect.id,
-      name: effect.name,
+      // Gizmo 2.11.2 recognizes the effects container by the SDK's default name "动效".
       type: ArtisItemType.EFFECTS,
       visible: true,
       property: {
