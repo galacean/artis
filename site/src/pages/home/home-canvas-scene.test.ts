@@ -109,6 +109,13 @@ describe('getEffectContentFitScale', () => {
   });
 });
 
+it('leaves the effect name to the SDK so the gizmo can select the whole effect', () => {
+  const activeEffect = getThemeEffects('light')[0];
+  const items = createHomeItems('light', messages, activeEffect, [1280, 520]);
+
+  expect(items.find(item => item.id === activeEffect.id)).not.toHaveProperty('name');
+});
+
 it('creates the home image with intrinsic sizing and uniform scale', () => {
   const activeEffect = getThemeEffects('light')[0];
   const items = createHomeItems('light', messages, activeEffect, [1280, 520]);
