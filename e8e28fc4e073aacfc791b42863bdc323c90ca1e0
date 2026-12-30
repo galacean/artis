@@ -1,0 +1,38 @@
+apps/daemon/tests/openai-runtime.test.ts
+  s_7e636d01ffe625::t_3c9c2a5a2ebb3f 2372-2462
+apps/daemon/tests/creative/creative-tools.test.ts
+  s_7e636d01ffe625::t_687576c03a7a9a 84,90-100
+  s_7e636d01ffe625::t_fe3dae77e901bc 5,101
+packages/app-server/src/runtimes/openai/index.ts
+  s_7e636d01ffe625::t_ecd2e859de4f2f 1086-1090,1092
+packages/app-server/src/creative/creative-session-service.ts
+  s_7e636d01ffe625::t_aec10a8383efbb 129-138
+packages/app-server/src/runtimes/creative-tools.ts
+  s_7e636d01ffe625::t_509ab5dd56fdce 12
+  s_7e636d01ffe625::t_40d2d50368df1a 131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "e8e28fc4e073aacfc791b42863bdc323c90ca1e0",
+  "prompts": {},
+  "sessions": {
+    "s_7e636d01ffe625": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "94a922d1-a4a7-467f-9a51-a125d45e808e",
+        "model": "copilot/gemini-4-neon"
+      },
+      "human_author": "yiiqii <yfj5tzl2005@sina.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3c9c2a5a2ebb3f": 1,
+    "t_40d2d50368df1a": 1,
+    "t_509ab5dd56fdce": 1,
+    "t_687576c03a7a9a": 1,
+    "t_aec10a8383efbb": 1,
+    "t_b13f8972fb4e98": 1,
+    "t_ecd2e859de4f2f": 1
+  }
+}
