@@ -126,6 +126,16 @@ export function classifyCreativeError (error: unknown): { status: number; code: 
 
     return { status: 400, code, message: error.message };
   }
+  if (error instanceof Error && error.message === 'Creative session not found.') {
+    return {
+      status: 404,
+      code: 'CREATIVE_SESSION_NOT_FOUND',
+      message: 'Creative session not found. Call creative_read to get an active sessionId, or call creative_update_brief without sessionId to create a new session before calling interaction_request.',
+    };
+  }
+  if (error instanceof Error && error.message === 'Interaction not found.') {
+    return { status: 404, code: 'INTERACTION_NOT_FOUND', message: error.message };
+  }
   if (error instanceof Error && CREATIVE_VALIDATION_ERROR_PATTERN.test(error.message)) {
     return { status: 400, code: 'INTERACTION_INVALID', message: error.message };
   }

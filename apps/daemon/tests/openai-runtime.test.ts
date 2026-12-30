@@ -2369,6 +2369,97 @@ describe('Creative interaction tool transport', () => {
     expect(interactionRequestCount).toBe(1);
     expect(failures).toEqual(['INTERACTION_REQUEST_FAILED']);
   });
+
+  it('lets the model create a creative session and retry interaction_request after CREATIVE_SESSION_NOT_FOUND', async () => {
+    const makeInteractionSSE = (callId: string, sessionId: string) => sse([{ choices: [{ delta: { tool_calls: [{
+      index: 0,
+      id: callId,
+      type: 'function',
+      function: {
+        name: 'interaction_request',
+        arguments: JSON.stringify({
+          sessionId,
+          request: {
+            kind: 'collect', title: '确定 T 恤图案方向',
+            pages: [{ pageId: 'page-1', fields: [{
+              fieldId: 'style', factKey: 'visualDirection', label: '视觉风格', required: true,
+              type: 'single-select', options: [{ id: 'retro', label: '复古美式插画' }],
+            }] }],
+          },
+        }),
+      },
+    }] }, finish_reason: 'tool_calls' }] }]);
+    const createBriefSSE = sse([{ choices: [{ delta: { tool_calls: [{
+      index: 0,
+      id: 'brief-call-1',
+      type: 'function',
+      function: {
+        name: 'creative_update_brief',
+        arguments: JSON.stringify({
+          brief: {
+            schemaVersion: 1, scenarioId: 'image', scenarioVersion: 1,
+            facts: [{ key: 'goal', value: '设计个 T 恤的图案', source: 'user-explicit', needsConfirmation: false }],
+          },
+        }),
+      },
+    }] }, finish_reason: 'tool_calls' }] }]);
+    const modelResponses = [
+      discoverSSE('creative'),
+      makeInteractionSSE('interaction-call-1', 'placeholder'),
+      createBriefSSE,
+      makeInteractionSSE('interaction-call-2', 'creative-1'),
+    ];
+    const modelRequestBodies: Record<string, unknown>[] = [];
+    const creativeCalls: { name: string; input: unknown }[] = [];
+    let interactionSucceeded = false;
+    const context = {
+      ...await createTestLaunchContext(),
+      toolEnvironment: { ARTIS_DAEMON_URL: 'http://127.0.0.1:4000', ARTIS_TOOL_TOKEN: 'run-token' },
+    };
+    const runtime = createOpenAIRuntime({
+      providerProfileStore: await createProfileStore(),
+      hostTools: () => createTestHostTools(context.builtInSkills, {
+        creative: async (name, input) => {
+          creativeCalls.push({ name, input });
+          if (name === 'interaction_request' && (input as { sessionId?: string }).sessionId === 'placeholder') {
+            throw new HostToolError(
+              'CREATIVE_SESSION_NOT_FOUND',
+              404,
+              'Creative session not found. Call creative_read to get an active sessionId, or call creative_update_brief without sessionId to create a new session before calling interaction_request.',
+            );
+          }
+          if (name === 'creative_update_brief') {
+            return { sessionId: 'creative-1', briefVersion: 1, contentHash: 'a'.repeat(64) };
+          }
+          interactionSucceeded = true;
+
+          return { interaction: { interactionId: 'interaction-1' }, run: { status: 'suspended' } };
+        },
+      }),
+      fetch: async (_input, init) => {
+        modelRequestBodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+
+        return modelResponses.shift()!;
+      },
+    });
+
+    await runtime.start(createInput(), {
+      emit: async () => {},
+      end: async () => {},
+      fail: async code => { throw new Error(code); },
+    }, context);
+    await waitFor(() => interactionSucceeded);
+
+    expect(modelRequestBodies).toHaveLength(4);
+    expect(creativeCalls.map(call => call.name)).toEqual([
+      'interaction_request',
+      'creative_update_brief',
+      'interaction_request',
+    ]);
+    const recoveryMessages = modelRequestBodies[2].messages as { role: string; content: string }[];
+
+    expect(recoveryMessages.findLast(message => message.role === 'tool')?.content).toContain('CREATIVE_SESSION_NOT_FOUND');
+  });
 });
 
 type OpenAIMessageForTest = {

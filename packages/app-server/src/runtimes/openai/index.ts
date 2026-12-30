@@ -1083,9 +1083,13 @@ export function createOpenAIRuntime (options: OpenAIRuntimeOptions = {}): AgentR
             message: getString(errorResult?.error) ?? 'The structured interaction request failed.',
           };
 
-          const canCorrectInput = failure.code === 'INTERACTION_INVALID' && getNumber(errorResult?.status) === 400;
+          const status = getNumber(errorResult?.status);
+          const canRecover =
+            (failure.code === 'INTERACTION_INVALID' && status === 400) ||
+            (failure.code === 'CREATIVE_SESSION_NOT_FOUND' && status === 404) ||
+            ((failure.code === 'INTERACTION_STATE_CONFLICT' || failure.code === 'BRIEF_VERSION_CONFLICT') && status === 409);
 
-          if (!canCorrectInput || state.interactionRequestFailure) {
+          if (!canRecover || state.interactionRequestFailure) {
             await sink.emit({ type: 'tool_result', toolUseId, content: result, isError: true });
             await sink.fail('INTERACTION_REQUEST_FAILED', failure.message);
 
