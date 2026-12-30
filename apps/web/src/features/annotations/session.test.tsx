@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { ArtisCanvasBridgeState } from '../canvas/use-artis-canvas-bridge';
 import { rectangle, type Scene } from './geometry';
+import { capturing, resolveFrames } from './frames';
 import { AnnotationSurfaceRegistry } from './surface';
 import { useAnnotationSession, type Batch } from './session';
 import { makePreview } from './preview';
@@ -111,7 +112,8 @@ it('anchors requests to their real card despite overlaps and restores a preview 
 
 it('freezes the card, stores only proposed differences and sends them with the owner ID', async () => {
   const apply = vi.fn();
-  const capture = vi.fn(async () => 'frame');
+  const frame = Promise.withResolvers<string>();
+  const capture = vi.fn(() => frame.promise);
 
   scene.targets.get('card')!.capture = capture;
   surfaces.forItem('card', 'Annotate').registerSurface({ id: 'doc', hitTest: () => ({
@@ -122,6 +124,13 @@ it('freezes the card, stores only proposed differences and sends them with the o
   await act(async () => { api.mark(scene, [[10, 20]]); });
   expect(capture).toHaveBeenCalledOnce();
   act(() => api.edit('Use bold'));
+  act(() => api.control('bold', true));
+  expect(apply).not.toHaveBeenCalled();
+  await act(async () => {
+    frame.resolve('frame');
+    await resolveFrames(scene, [api.editor!.note]);
+  });
+  expect(api.editor?.note.frames?.some(capturing)).toBe(false);
   act(() => api.control('bold', true));
   act(() => api.control('bold', false));
   expect(api.editor?.note.controls).toBeUndefined();
