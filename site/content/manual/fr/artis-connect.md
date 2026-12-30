@@ -47,12 +47,6 @@ Sous Linux, `~/.local/share/artis` est utilisé si `XDG_DATA_HOME` est absent. V
 
 Appuyez sur Ctrl+C dans le terminal d’origine et attendez l’arrêt de Connect. Copiez tout le dossier de données en lieu sûr. Pour restaurer les projets, copiez la sauvegarde dans un nouveau dossier et ajoutez `--data-dir "/path/to/restored-copy"` à la commande initiale en indiquant le chemin réel. Conservez l’original jusqu’à la vérification des projets et des ressources.
 
-### Si Connect ne peut pas ouvrir les données
-
-Pour les données reconnues d’une préversion prise en charge, Connect affiche le dossier et le nombre de projets. Saisissez `y` pour déplacer les données dans un dossier de sauvegarde voisin dont le chemin s’affiche. Les anciens projets restent dans la sauvegarde. Entrée ou Ctrl+C annule l’opération et laisse les données en place.
-
-Avec `--json` ou un terminal non interactif, aucune sauvegarde automatique n’a lieu. Pour un essai séparé, ajoutez `--data-dir "./artis-new"` et choisissez un nouveau dossier vide. Si la version est inconnue, vérifiez les mises à jour ou utilisez la version d’origine. Protégez la sauvegarde, qui peut contenir des identifiants.
-
 ## Déconnexion et reconnexion
 
 - **Projet introuvable** : vérifiez `Project data directory` dans le terminal et réutilisez le même `--data-dir`. Ctrl+C arrête le service en conservant les projets enregistrés.

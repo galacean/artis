@@ -47,12 +47,6 @@ Unter Linux gilt `~/.local/share/artis`, wenn `XDG_DATA_HOME` fehlt. Beim Leeren
 
 Drücken Sie im ursprünglichen Terminal Ctrl+C und warten Sie, bis Connect beendet ist. Sichern Sie das gesamte Datenverzeichnis an einem sicheren Ort. Kopieren Sie zur Wiederherstellung die Sicherung in ein neues Verzeichnis und ergänzen Sie den ursprünglichen Befehl um `--data-dir "/path/to/restored-copy"` mit dem tatsächlichen Pfad. Behalten Sie das Original, bis Sie die Projekte und Dateien geprüft haben.
 
-### Wenn Connect die Daten nicht öffnen kann
-
-Bei erkannten Daten einer unterstützten Vorabversion zeigt Connect Pfad und Projektanzahl an. Mit `y` verschieben Sie die Daten in ein benachbartes Sicherungsverzeichnis. Das Terminal zeigt den Pfad an. Alte Projekte bleiben in der Sicherung. Enter oder Ctrl+C bricht ab und lässt die Daten am ursprünglichen Ort.
-
-Mit `--json` oder ohne interaktives Terminal erfolgt keine automatische Sicherung. Verwenden Sie zum separaten Start ein neues, leeres Verzeichnis mit `--data-dir "./artis-new"`. Prüfen Sie bei unbekannten Versionen auf Updates oder verwenden Sie die ursprüngliche Version. Schützen Sie Sicherungen, da sie Zugangsdaten enthalten können.
-
 ## Trennen und wieder verbinden
 
 - **Projekt fehlt**: Prüfen Sie `Project data directory` im Terminal und verwenden Sie beim Neustart dasselbe `--data-dir`. Ctrl+C stoppt den Dienst, behält gespeicherte Projekte aber bei.

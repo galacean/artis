@@ -47,12 +47,6 @@ On Linux, `~/.local/share/artis` is the default when `XDG_DATA_HOME` is unset. C
 
 Before copying data, press Ctrl+C in the terminal that started Connect and wait for it to stop. Copy the entire data directory to a secure location. To restore or move projects, copy the backup into a new directory and append `--data-dir "/path/to/restored-copy"` to the original command using the new path. Keep the original until you have verified the projects and assets.
 
-### If Connect cannot open your data
-
-When Connect recognizes a supported pre-release store, the terminal shows its path and project count. Enter `y` to move the old data to a backup beside that directory and start fresh. The terminal prints the backup path. Old projects stay in the backup. Press Enter or Ctrl+C to cancel and keep the original data in place.
-
-With `--json` or a non-interactive terminal, Connect never confirms a backup. To try Artis separately, append `--data-dir "./artis-new"` and choose a new, empty folder. For an unknown data version, check for an update or use the version that created the data. Keep backups private because they may contain credentials.
-
 ## Disconnect and reconnect
 
 - If **projects are missing**, check `Project data directory` in the terminal and reuse the same `--data-dir`. Pressing Ctrl+C in the original terminal stops the service and preserves saved projects.
