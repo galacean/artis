@@ -47,6 +47,12 @@ Linux’ta `XDG_DATA_HOME` tanımlı değilse `~/.local/share/artis` kullanılı
 
 Connect’i başlattığınız terminalde Ctrl+C tuşlarına basıp hizmetin durmasını bekleyin. Veri klasörünün tamamını güvenli bir yere kopyalayın. Geri yüklemek için yedeği yeni bir klasöre kopyalayın ve ilk komuta gerçek yolu kullanarak `--data-dir "/path/to/restored-copy"` ekleyin. Projeleri ve dosyaları kontrol edene kadar asıl klasörü saklayın.
 
+### Connect verileri açamazsa
+
+Connect desteklenen bir ön sürümün verilerini tanıdığında dizini ve proje sayısını gösterir. `y` girerseniz eski veriler aynı üst dizindeki bir yedeğe taşınır ve yolu terminalde gösterilir. Eski projeler yedekte kalır. İşlemi iptal edip verileri yerinde bırakmak için Enter veya Ctrl+C tuşlarına basın.
+
+`--json` ile veya etkileşimsiz terminalde otomatik yedekleme yapılmaz. Ayrı denemek için `--data-dir "./artis-new"` ile yeni ve boş bir klasör seçin. Bilinmeyen sürümlerde güncellemeleri kontrol edin veya veriyi oluşturan sürümü kullanın. Yedek kimlik bilgileri içerebilir, güvenli bir yerde saklayın.
+
 ## Bağlantıyı kesme ve yeniden bağlanma
 
 - **Proje görünmüyor**: Terminaldeki `Project data directory` bilgisini kontrol edip yeniden başlatırken aynı `--data-dir` değerini kullanın. Ctrl+C servisi durdurur ancak kayıtlı projeleri korur.

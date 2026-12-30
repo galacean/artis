@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { backendConfig, backendEnvironment, localConfig, webConfigID, developmentEnvironment, connectPort } from '../service-config.mjs';
 import { ensure, startProcess, pnpm, portOpen } from '../../packages/service-host/src/process-launcher.mjs';
 import { identifyService } from './process-identity.mjs';
-import { assertLocalDataAvailable, prepareLocalDataDirectory } from './local-processes.mjs';
+import { assertLocalDataAvailable } from './local-processes.mjs';
 import { currentConnectSpec, existingConnect, startConnect } from './connect-launch.mjs';
 import { WORKSPACE_PROTOCOL_VERSION } from '../../packages/workspace/src/protocol-version.ts';
 
@@ -36,9 +36,12 @@ export const services = [
       specs: [{ label: 'Local daemon', roles: ['Local daemon', 'App Service（持有数据目录）'], port: config.daemon,
         dataDirectory: config.dataDirectory, origin: config.webURL, workspaceProtocolVersion: WORKSPACE_PROTOCOL_VERSION }],
       build: build(['@galacean/artis-agent-daemon...']),
-      async prepare({ missing }) { if (missing) await prepareLocalDataDirectory(config.dataDirectory, root); },
+      prepare({ missing }) { if (missing) assertLocalDataAvailable(config.dataDirectory, root); },
       async start() {
-        await ensure('local daemon', config.daemon, () => startProcess('local-daemon', process.execPath, ['apps/daemon/dist/main.js'], root, {
+        // Only this checkout's managed store may be archived automatically.
+        const args = ['apps/daemon/dist/main.js'];
+        if (config.dataDirectory === path.join(root, '.aa')) { args.push('--archive-legacy-data'); }
+        await ensure('local daemon', config.daemon, () => startProcess('local-daemon', process.execPath, args, root, {
           ...env, ARTIS_WEB_PORT: String(config.web), ARTIS_PORT: String(config.daemon), ARTIS_AGENT_DATA_DIR: config.dataDirectory,
         }));
       },

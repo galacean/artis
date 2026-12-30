@@ -47,6 +47,12 @@ En Linux se usa `~/.local/share/artis` si no se define `XDG_DATA_HOME`. Borrar l
 
 Pulsa Ctrl+C en la terminal original y espera a que Connect se detenga. Copia la carpeta de datos completa en un lugar seguro. Para restaurarla, copia el respaldo en una carpeta nueva y añade `--data-dir "/path/to/restored-copy"` al comando original con la ruta real. Conserva el original hasta comprobar los proyectos y sus recursos.
 
+### Si Connect no puede abrir los datos
+
+Cuando reconoce datos de una versión preliminar compatible, Connect muestra la carpeta y el número de proyectos. Escribe `y` para mover los datos a una copia de seguridad junto a la carpeta original. La terminal muestra su ruta. Los proyectos anteriores quedan en la copia. Pulsa Enter o Ctrl+C para cancelar sin mover nada.
+
+Con `--json` o sin terminal interactiva no se crean copias automáticas. Para probar por separado, añade `--data-dir "./artis-new"` y elige una carpeta nueva y vacía. Si la versión es desconocida, busca actualizaciones o usa la versión original. Mantén la copia en privado porque puede contener credenciales.
+
 ## Desconectar y reconectar
 
 - **No aparece el proyecto**: comprueba `Project data directory` en el terminal y reutiliza el mismo `--data-dir`. Ctrl+C detiene el servicio y conserva los proyectos guardados.

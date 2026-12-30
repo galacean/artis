@@ -5,6 +5,9 @@ import type { DaemonServerOptions } from '../server.js';
 import { ConnectSessions } from './sessions.js';
 import { createConnectAccessPolicy } from './access-policy.js';
 
+export { startWithDataRecovery, LocalDataError } from '../data-recovery.js';
+export type { Recovery } from '../data-recovery.js';
+
 export async function startConnectedDaemon(options: Omit<DaemonServerOptions, 'host' | 'accessPolicy' | 'allowedOrigins'> & {
   appURL: string;
   persistentId?: string;

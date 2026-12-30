@@ -7,8 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { assertLocalDataAvailable, prepareLocalDataDirectory } from '../dev/local-processes.mjs';
-import { appServiceStatus, discoverAppProcesses } from '../dev/local-processes.mjs';
+import { assertLocalDataAvailable, appServiceStatus, discoverAppProcesses } from '../dev/local-processes.mjs';
 import { stopAppServices } from '../services.mjs';
 
 test('detects a stdin daemon holding the data lock on a custom port and preserves its data after shutdown', { skip: !['darwin', 'linux'].includes(process.platform) }, async t => {
@@ -50,33 +49,4 @@ test('detects a stdin daemon holding the data lock on a custom port and preserve
   assert.doesNotThrow(() => assertLocalDataAvailable(data, root));
   await access(path.join(data, '.daemon-lock.sqlite'));
   assert.equal(await readFile(path.join(data, 'saved-project.txt'), 'utf8'), 'saved project');
-});
-
-
-test('moves an incompatible local database to a timestamped backup before startup', async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'artis-schema-recovery-'));
-  const data = path.join(root, '.aa');
-  const packageFile = fileURLToPath(new URL('../../packages/app-server/package.json', import.meta.url));
-  const Database = createRequire(packageFile)('better-sqlite3');
-
-  try {
-    await mkdir(data, { recursive: true });
-    const database = new Database(path.join(data, 'app.sqlite'));
-
-    database.pragma('user_version = 2');
-    database.exec('CREATE TABLE marker(value TEXT)');
-    database.close();
-    await writeFile(path.join(data, 'saved-project.txt'), 'preserve me');
-
-    const backup = await prepareLocalDataDirectory(data, root);
-
-    assert(backup?.includes('.aa-schema2-backup-'));
-    assert.equal(await readFile(path.join(backup, 'saved-project.txt'), 'utf8'), 'preserve me');
-    const fresh = new Database(path.join(data, 'app.sqlite'));
-
-    fresh.close();
-    await rm(backup, { force: true, recursive: true });
-  } finally {
-    await rm(root, { force: true, recursive: true });
-  }
 });

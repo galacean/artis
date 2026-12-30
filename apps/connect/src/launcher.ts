@@ -4,7 +4,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { setTimeout } from 'node:timers/promises';
-import { startConnectedDaemon } from '@galacean/artis-agent-daemon/connect';
+import { startConnectedDaemon, startWithDataRecovery, type Recovery } from '@galacean/artis-agent-daemon/connect';
 import {
   connectURL,
   CONNECT_PROTOCOL_VERSION,
@@ -37,15 +37,16 @@ async function atomicJSON(file: string, value: unknown): Promise<void> {
   try { await writeFile(temporary, JSON.stringify(value), { mode: 0o600 }); await rename(temporary, file); } finally { await rm(temporary, { force: true }); }
 }
 
-async function persistentId(directory: string): Promise<string> {
+async function persistentId(directory: string) {
   const file = path.join(directory, 'connect-id');
+  const id = await readFile(file, 'utf8').catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== 'ENOENT') { throw error; }
+  });
 
-  try { await writeFile(file, randomUUID(), { flag: 'wx', mode: 0o600 }); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'EEXIST') { throw error; } }
-  const id = (await readFile(file, 'utf8')).trim();
+  if (id === undefined) { return { id: randomUUID(), file }; }
+  if (!/^[0-9a-f-]{36}$/.test(id.trim())) { throw new Error('Invalid service ID. Check the connect-id file in the selected data directory.'); }
 
-  if (!/^[0-9a-f-]{36}$/.test(id)) { throw new Error('Invalid service ID. Check the connect-id file in the selected data directory.'); }
-
-  return id;
+  return { id: id.trim() };
 }
 
 async function reuse(file: string, appURL: URL) {
@@ -110,7 +111,7 @@ async function startupLock(directory: string): Promise<() => Promise<void>> {
   }
 }
 
-type LaunchOptions = { appURL: string; dataDirectory?: string; port?: number };
+type LaunchOptions = { appURL: string; dataDirectory?: string; port?: number; recovery?: Recovery };
 
 export async function launchConnector(options: LaunchOptions) {
   parseConnectAppURL(options.appURL);
@@ -118,30 +119,40 @@ export async function launchConnector(options: LaunchOptions) {
 
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const release = await startupLock(directory);
+  const start = () => launchUnlocked({ ...options, dataDirectory: directory });
 
-  try { return await launchUnlocked({ ...options, dataDirectory: directory }); } finally { await release(); }
+  try {
+    return options.recovery ? await startWithDataRecovery(directory, start, options.recovery) : await start();
+  } finally {
+    await release();
+  }
 }
 
-async function launchUnlocked(options: LaunchOptions) {
+async function launchUnlocked(options: LaunchOptions & { dataDirectory: string }) {
   const appURL = parseConnectAppURL(options.appURL);
-  const dataDirectory = path.resolve(options.dataDirectory ?? defaultDataDirectory());
-
-  await mkdir(dataDirectory, { recursive: true, mode: 0o700 });
+  const { dataDirectory } = options;
   const registry = path.join(dataDirectory, 'connect-instance.json');
   const existing = await reuse(registry, appURL);
 
   if (existing) {
-    if (options.port && Number(new URL(existing.instance.serviceURL).port || 80) !== options.port) {
+    if (options.port !== undefined && options.port !== 0 && Number(new URL(existing.instance.serviceURL).port || 80) !== options.port) {
       throw new Error('Artis Connect is already using this data directory on another port. Stop the running service before changing ports.');
     }
 
     return { ...existing, serviceURL: existing.instance.serviceURL, dataDirectory, reused: true, close: async (): Promise<void> => {} };
   }
-  const id = await persistentId(dataDirectory);
+  const { id, file } = await persistentId(dataDirectory);
   const daemon = await startConnectedDaemon({ appURL: appURL.href, dataDirectory, port: options.port ?? 0, persistentId: id, version: CONNECTOR_VERSION });
   const instance: Instance = { protocolVersion: CONNECT_PROTOCOL_VERSION, serviceURL: daemon.url, instanceId: daemon.instanceId, controlToken: daemon.controlToken, pid: process.pid };
 
-  try { await atomicJSON(registry, instance); } catch (error) { await daemon.close(); throw error; }
+  try {
+    // A refused startup must not assign a new identity to an old store.
+    if (file !== undefined) { await writeFile(file, id, { flag: 'wx', mode: 0o600 }); }
+    await atomicJSON(registry, instance);
+  } catch (error) {
+    await daemon.close();
+    throw error;
+  }
 
   return {
     instance, serviceURL: daemon.url, launchURL: daemon.launchURL(), dataDirectory, reused: false,

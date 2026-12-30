@@ -37,6 +37,12 @@ A public site requires confirmation for a new pairing. If the browser does not o
 - Projects are stored locally. Your agent may send prompts and relevant file contents to its model provider during a task.
 - Running the command again for the same site and directory reuses the service. Press Ctrl+C in the original terminal to stop it. Saved projects remain available. Browser access expires after eight hours by default or when the service stops.
 
+### If Connect cannot open your data
+
+When Connect recognizes a supported pre-release store, the terminal shows its path and project count. Enter `y` to move the old data to a backup beside that directory and start fresh. The terminal prints the backup path. Old projects stay in the backup. Press Enter or Ctrl+C to cancel and keep the original data in place.
+
+With `--json` or a non-interactive terminal, Connect never confirms a backup. To try Artis separately, append `--data-dir "./artis-new"` and choose a new, empty folder. For an unknown data version, check for an update or use the version that created the data. Keep backups private because they may contain credentials.
+
 ## Options
 
 | Option | Purpose |

@@ -40,6 +40,8 @@ dist-ssr
 
 # Local Artis Agent API provider configuration (contains API keys, excluded from version control)
 .aa/
+.aa-backup-schema*/
+.aa-failed-start-*/
 
 # Local requirement pool and task list (intake-issue skill artifacts, excluded from version control)
 .issues/

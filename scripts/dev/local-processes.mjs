@@ -1,5 +1,4 @@
 import { existsSync, realpathSync } from 'node:fs';
-import { mkdir, rename } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,45 +36,4 @@ export function assertLocalDataAvailable(dataDirectory, root = repository) {
   } finally {
     database.close();
   }
-}
-
-
-/**
- * Prepare a local data directory for the current v1 service. An incompatible
- * database is moved aside with its original schema in the directory name.
- * The application database itself remains strict and never migrates schemas.
- */
-export async function prepareLocalDataDirectory (dataDirectory, root = repository) {
-  assertLocalDataAvailable(dataDirectory, root);
-  const databaseFile = path.join(dataDirectory, 'app.sqlite');
-
-  if (!existsSync(databaseFile)) {
-    return undefined;
-  }
-  const Database = require('better-sqlite3');
-  const database = new Database(databaseFile, { readonly: true, fileMustExist: true });
-  let version;
-
-  try {
-    version = Number(database.pragma('user_version', { simple: true }));
-  } finally {
-    database.close();
-  }
-  if (version === 0 || version === 1) {
-    return undefined;
-  }
-
-  const timestamp = new Date().toISOString().replaceAll(/[-:.TZ]/g, '').slice(0, 14);
-  let backup = `${dataDirectory}-schema${version}-backup-${timestamp}`;
-  let suffix = 0;
-
-  while (existsSync(backup)) {
-    suffix += 1;
-    backup = `${dataDirectory}-schema${version}-backup-${timestamp}-${suffix}`;
-  }
-  await rename(dataDirectory, backup);
-  await mkdir(dataDirectory, { recursive: true, mode: 0o700 });
-  console.warn(`[local] 数据目录 schema ${version} 与当前版本 schema 1 不兼容。旧数据已备份到 ${backup}，将使用新的空数据目录启动。`);
-
-  return backup;
 }
