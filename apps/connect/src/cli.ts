@@ -13,8 +13,8 @@ Usage
   pnpm app:connect --app-url <url>
 
   With a published npm release
-  npx @galacean/artis-connect@latest
-  npx @galacean/artis-connect@latest --app-url <url>
+  npx @galacean/artis-connect
+  npx @galacean/artis-connect --app-url <url>
 
 Options
   --app-url <url>   App URL (default: ${DEFAULT_CONNECT_APP_URL})

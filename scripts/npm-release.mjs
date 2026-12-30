@@ -10,7 +10,6 @@ import { verifyPackages } from './verify-connect-package.mjs';
 const { GITHUB_ACTIONS, GITHUB_REF, GITHUB_SHA, GITHUB_OUTPUT, GITHUB_STEP_SUMMARY, RUNNER_TEMP, RELEASE_MODE, RELEASE_SCOPE, DIST_TAG } = process.env;
 const run = (cmd, args, env = process.env) => execFileSync(cmd, args, { stdio: 'inherit', env });
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
-const gitTag = pkg => pkg.name.slice('@galacean/'.length) + '@' + pkg.version;
 const integrity = async file => 'sha512-' + createHash('sha512').update(await readFile(file)).digest('base64');
 
 function npmPublish(file, tag, { dryRun = false } = {}) {
@@ -51,8 +50,8 @@ async function prepare(packages, names, { tag, sha, directory, publish, actions 
   const pending = new Map(entries.filter(pkg => !pkg.skip).map(pkg => [pkg.name, pkg]));
   const lines = [
     '## npm · ' + (publish ? 'Publish' : 'Dry Run') + ' · ' + tag, '', 'Commit ' + sha, '',
-    '| Order | Package | Current ' + tag + ' | Version | Archive | Git tag | Status |',
-    '| --- | --- | --- | --- | --- | --- | --- |',
+    '| Order | Package | Current ' + tag + ' | Version | Archive | Status |',
+    '| --- | --- | --- | --- | --- | --- |',
   ];
   const ordered = await buildRelease(packages, pending, directory);
   if (ordered.length) {
@@ -70,19 +69,19 @@ async function prepare(packages, names, { tag, sha, directory, publish, actions 
       pkg.integrity = await integrity(file);
       const size = Math.ceil((await stat(file)).size / 1024) + ' KiB';
       const status = pkg.firstPublish ? 'First publish (local)' : 'Pending';
-      lines.push('| ' + [index + 1, pkg.name, pkg.current ?? '—', pkg.version, size, gitTag(pkg), status].join(' | ') + ' |');
+      lines.push('| ' + [index + 1, pkg.name, pkg.current ?? '—', pkg.version, size, status].join(' | ') + ' |');
     }
     await writeFile(path.join(directory, 'release.json'), JSON.stringify({ sha, tag, packages: ordered }, null, 2) + '\n');
     if (actions) await appendFile(GITHUB_OUTPUT, 'ready=true\n');
   }
   for (const pkg of entries.filter(pkg => pkg.skip)) {
-    lines.push('| ' + ['—', pkg.name, pkg.current ?? '—', pkg.version, '—', '—', 'Already published'].join(' | ') + ' |');
+    lines.push('| ' + ['—', pkg.name, pkg.current ?? '—', pkg.version, '—', 'Already published'].join(' | ') + ' |');
   }
   if (!pending.size) lines.push('', 'All selected versions are already on npm.');
   if (first.length) lines.push('', publish
     ? 'Confirm that your npm account can create the new packages listed above.'
     : 'For first releases, use pnpm run publish locally with the same tag and selection.');
-  if (actions && publish && pending.size) lines.push('', 'Review deployments → npm to approve these archives and Git tags.');
+  if (actions && publish && pending.size) lines.push('', 'Review deployments → npm to approve these archives.');
   await writeFile(actions ? GITHUB_STEP_SUMMARY : path.join(directory, 'summary.md'), lines.join('\n') + '\n');
   console.info(lines.join('\n'), '\nOutput:', directory);
   return pending.size;
@@ -95,8 +94,8 @@ async function confirm(scope, tag) {
   const phrase = 'publish ' + scope + ' ' + tag;
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = await terminal.question('Upload to public npm as ' + account + ' and push tags to origin. Type "' + phrase + '" to proceed: ');
-    if (answer !== phrase) throw new Error('Cancelled. No uploads or tags.');
+    const answer = await terminal.question('Upload to public npm as ' + account + '. Type "' + phrase + '" to proceed: ');
+    if (answer !== phrase) throw new Error('Cancelled. No uploads.');
   } finally {
     terminal.close();
   }
@@ -111,24 +110,19 @@ function checkCommit(cwd, sha) {
   }
 }
 
-// Check the entire approved batch before uploading. A retry can repair a tag
-// only when the registry holds exactly the same tarball.
+// Check the entire batch before uploading. On retry, skip only identical tarballs.
 export async function publish(directory, sha, tag, { cwd = process.cwd(), lookup = registryPackage, upload = npmPublish, summary, allowFirstPublish = false } = {}) {
   const plan = JSON.parse(await readFile(path.join(directory, 'release.json'), 'utf8'));
-  if (plan.sha !== sha || plan.tag !== tag) throw new Error('Unexpected release commit or tag.');
+  if (plan.sha !== sha || plan.tag !== tag) throw new Error('Unexpected release commit or npm dist-tag.');
   const allowed = new Set(Object.values(groups).flat());
-  const refs = new Map(git(cwd, 'ls-remote', '--refs', '--tags', 'origin').split('\n').map(line => line.split('\t').reverse()));
-  const local = new Map(git(cwd, 'for-each-ref', '--format=%(refname)%09%(objectname)', 'refs/tags').split('\n').map(line => line.split('\t')));
   const queue = [];
   for (const pkg of plan.packages) {
-    const label = gitTag(pkg);
+    const label = `${pkg.name}@${pkg.version}`;
     if (!allowed.delete(pkg.name) || !/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(pkg.version) || (tag === 'latest' && pkg.version.includes('-'))) {
       throw new Error('Invalid package in release: ' + label);
     }
     const file = path.join(directory, archiveName(pkg));
     if (await integrity(file) !== pkg.integrity) throw new Error('Archive changed: ' + label);
-    const ref = 'refs/tags/' + label;
-    if ([refs, local].some(map => map.has(ref) && map.get(ref) !== sha)) throw new Error('Conflicting Git tag: ' + label);
     const metadata = await lookup(pkg.name);
     // Only a confirmed local plan may create a package. Recheck the name after confirmation.
     if (pkg.firstPublish && !allowFirstPublish) throw new Error('First releases require local confirmation: ' + label);
@@ -136,17 +130,14 @@ export async function publish(directory, sha, tag, { cwd = process.cwd(), lookup
     if (isNew !== pkg.firstPublish) throw new Error('Package availability changed. Review a new plan for ' + label);
     const existing = metadata?.versions[pkg.version];
     if (existing && existing.dist?.integrity !== pkg.integrity) throw new Error('Different archive on npm: ' + label);
-    queue.push({ file, label, existing, ref });
+    queue.push({ file, label, existing });
   }
   checkCommit(cwd, sha);
-  for (const { file, label, existing, ref } of queue) {
+  for (const { file, label, existing } of queue) {
     if (!existing) await upload(file, tag);
-    if (!refs.has(ref)) {
-      if (!local.has(ref)) git(cwd, 'tag', '--no-sign', label, sha);
-      git(cwd, 'push', '--no-follow-tags', 'origin', sha + ':' + ref);
-    }
-    console.info('Released', label);
-    if (summary) await appendFile(summary, '- Released ' + label + '\n');
+    const result = (existing ? 'Already published ' : 'Published ') + label;
+    console.info(result);
+    if (summary) await appendFile(summary, '- ' + result + '\n');
   }
 }
 

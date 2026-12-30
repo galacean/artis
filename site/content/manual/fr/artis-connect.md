@@ -5,15 +5,27 @@ Après association, Studio peut accéder aux projets locaux et lancer des tâche
 ## Première connexion
 
 1. Exécutez `node -v` et vérifiez la version 24 ou supérieure. Avec nvm, vous pouvez lancer `nvm use 24`. L’agent doit être connecté à son compte et utilisable dans ce même terminal.
-2. Ouvrez Artis App sur le site et copiez la commande. Conservez l’adresse complète et les guillemets après `--app-url`. L’adresse contient le chemin de déploiement et le port.
+2. Ouvrez Artis App et copiez la commande. Pour la version stable de npm, le site officiel utilise `npx @galacean/artis-connect`. Conservez les éventuels suffixes `@beta` ou `@alpha` et l’argument `--app-url` complet, guillemets compris.
 3. Choisissez le répertoire selon le tableau. Gardez le terminal ouvert, vérifiez le site dans le nouvel onglet et autorisez l’accès au réseau local lorsque le navigateur le demande.
 
 | Début de commande | Où l’exécuter |
 | --- | --- |
 | `pnpm app:connect` | À la racine du dépôt Artis. Nécessite pnpm 10+. Exécutez d’abord `pnpm install --frozen-lockfile`. Les éléments manquants sont compilés automatiquement ; aucun lien global n’est nécessaire. |
-| `npx` | Exécutez la commande complète dans n’importe quel répertoire. npx récupère la version publiée indiquée par le site, sans télécharger les sources. |
+| `npx` | Exécutez la commande depuis le dossier de votre choix, sans cloner le dépôt ni installer Artis globalement. Vérifiez le nom du paquet avant de confirmer le téléchargement proposé par npm. |
 
-Une même compilation utilise le même début de commande en aperçu local et sur HTTPS. Pour reconnecter, copiez à nouveau la commande de la page d’association actuelle. Si vous utilisiez `--data-dir`, ajoutez à la fin l’argument du répertoire d’origine.
+Si le projet utilise une ancienne version, choisissez un dossier vide ou lancez la version stable avec `npx @galacean/artis-connect@latest`. Conservez `--app-url` pour un site auto-hébergé.
+
+### Se connecter sans npx · `npx: command not found`
+
+Si `node -v` indique la version 24 ou une version ultérieure et que `npm -v` affiche une version, remplacez uniquement le `npx` initial de la commande copiée par `npm exec --`. Pour la version stable officielle, utilisez la commande suivante.
+
+```sh
+npm exec -- @galacean/artis-connect
+```
+
+Conservez les deux tirets `--` pour que npm transmette les arguments à Connect. Pour une préversion ou un site auto-hébergé, gardez le canal, `--app-url` et l’adresse complète avec les guillemets.
+
+Si Node.js est trop ancien ou si npm manque, [installez Node.js 24 ou une version ultérieure](https://nodejs.org/en/download), rouvrez le terminal et exécutez `node -v` et `npx --version`.
 
 ## Vérifier avec une modification réelle
 
@@ -22,6 +34,18 @@ La conversation et le canevas de démonstration restent sur la page d’accueil.
 Dans un nouveau projet, joignez une image et demandez à votre agent de la placer sur le canevas comme image principale et d’ajouter le titre « Printemps » en vert. Rechargez la page et vérifiez que vous pouvez déplacer séparément l’image et le titre.
 
 Pour tester la [confirmation du remplacement](../agent-proposals/), joignez une image et demandez : « Remplace l’image principale par la pièce jointe en conservant sa position et son angle. » Accepter doit afficher la nouvelle image sans changer le nombre de calques ; refuser doit conserver l’originale.
+
+## Enregistrer, sauvegarder et transférer les projets
+
+Connect crée le dossier de données au premier lancement. Le terminal affiche son chemin sous `Project data directory`. L’option `--data-dir` est prioritaire sur `ARTIS_CONNECT_DATA_DIR`. Sans ces paramètres, la CLI utilise les chemins suivants.
+
+- macOS · `~/Library/Application Support/Artis`
+- Windows · `%LOCALAPPDATA%\Artis`
+- Linux · `$XDG_DATA_HOME/artis`
+
+Sous Linux, `~/.local/share/artis` est utilisé si `XDG_DATA_HOME` est absent. Vider le cache npm préserve les projets du dossier par défaut.
+
+Appuyez sur Ctrl+C dans le terminal d’origine et attendez l’arrêt de Connect. Copiez tout le dossier de données en lieu sûr. Pour restaurer les projets, copiez la sauvegarde dans un nouveau dossier et ajoutez `--data-dir "/path/to/restored-copy"` à la commande initiale en indiquant le chemin réel. Conservez l’original jusqu’à la vérification des projets et des ressources.
 
 ## Déconnexion et reconnexion
 

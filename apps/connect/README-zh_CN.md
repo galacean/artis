@@ -17,10 +17,17 @@ pnpm app:up -- --only connect
 
 ## 连接已部署的 Studio
 
-打开 Studio，复制配对页的完整命令。命令会带上当前站点的 `--app-url`，请保留子路径和末尾斜杠。远程站点需要 HTTPS。
+打开 Studio 并复制完整的配对命令。官方站点的 npm 正式版使用 `npx @galacean/artis-connect`。如果有 `@beta`、`@alpha` 或 `--app-url`，请保留版本标签、完整地址和引号。远程站点需要 HTTPS。
 
 - `pnpm app:connect` 开头的命令在已安装依赖的 Artis 仓库根目录运行。缺少构建产物时会自动构建，无需全局链接。
-- `npx` 开头的命令可在任意目录运行。只需 Node.js 24+ 和已登录的 Agent，npx 会获取站点指定的 npm 版本。
+- `npx` 开头的命令可在任意目录运行。需要 Node.js 24+ 和已登录的 Agent。若当前项目依赖旧版 Connect，可改在空目录运行。安装、数据目录及迁移见[连接指南](https://github.com/galacean/artis/blob/HEAD/site/content/manual/zh-CN/artis-connect.md)。
+
+如果已安装 Node.js 24+ 且能运行 `npm -v`，但找不到 `npx`，只需将命令开头的 `npx` 换成 `npm exec --`。保留版本标签和 `--app-url` 等参数。第一条命令连接官方站点，第二条连接自部署站点，请将示例地址换成自己的 App 地址。
+
+```sh
+npm exec -- @galacean/artis-connect
+npm exec -- @galacean/artis-connect --app-url https://example.com/app/
+```
 
 公开站点首次连接需要确认授权。若网页没有自动打开，使用终端中的配对链接。链接仅可使用一次，5 分钟后过期，请勿转发。重新运行命令可获取新链接。
 

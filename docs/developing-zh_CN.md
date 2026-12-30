@@ -177,7 +177,7 @@ pnpm test:artifacts
 
 发布流程会构建待发包及其构建依赖，只打包并验收选中且尚未发布的版本。例如，发布 Connect 时会构建内置的 daemon，但不会单独发布 daemon。只有待发清单包含 Connect 时才检查 CLI 安装和配对。
 
-新包用本地命令首发，后续版本可继续在本地发布，也可配置信任后用 Actions 发布。登录有权限的 npm 账号，在与 `origin/main` 一致的干净工作区运行 `pnpm run publish --tag beta --filter @galacean/artis`。核对清单并按终端提示确认，命令会上传本次验收的压缩包，每成功发布一个包就向 `origin` 推送对应的 Git 标签。可选渠道为 `alpha`、`beta` 和 `latest`。
+新包用本地命令首发，后续版本可继续在本地发布，也可配置信任后用 Actions 发布。登录有权限的 npm 账号，在与 `origin/main` 一致的干净工作区运行 `pnpm run publish --tag beta --filter @galacean/artis`。核对清单并按终端提示确认，命令会上传本次验收的压缩包。可选渠道为 `alpha`、`beta` 和 `latest`。
 
 ## 文档数据
 
