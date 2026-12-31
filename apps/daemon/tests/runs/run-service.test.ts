@@ -168,27 +168,6 @@ describe('RunService', () => {
     expect(releasePreviews).toHaveBeenCalledWith('project-1', second.run.runId);
   });
 
-  it('does not grant another lifetime to an expired run on restart', async () => {
-    const store = new InMemoryRunStore();
-    const issue = vi.fn(() => ({}));
-    const { run } = await store.create({
-      runId: 'run-expired', projectId: 'project-1', conversationId: 'session-1', runtimeId: 'test', agentId: 'agent',
-      task: { kind: 'agent' }, clientRequestId: 'expired', requestMessage: 'Hello', requestHash: 'hash', snapshotId: 'snapshot-1',
-    });
-    const now = vi.spyOn(Date, 'now').mockReturnValue(run.createdAt + 7_200_001);
-
-    try {
-      const service = await createService(store, undefined, undefined, { createToolEnvironment: issue });
-
-      expect(issue).not.toHaveBeenCalled();
-      await expect(service.getRun(run.runId, run.conversationId)).resolves.toMatchObject({
-        status: 'failed', terminalReason: 'TOOL_TOKEN_EXPIRED',
-      });
-    } finally {
-      now.mockRestore();
-    }
-  });
-
   it('revokes tool access before cancellation finishes', async () => {
     const revoke = vi.fn();
     const cancel = vi.fn(async () => {});

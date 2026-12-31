@@ -124,9 +124,11 @@ The browser Bridge checks canvas mutations, requests confirmation when required 
 
 ### Run tool authorization
 
-A file generation task can spend more than 15 minutes running local commands between two host tool calls. Tool access lasts until the run begins to finish, suspend or cancel, with a fixed two-hour limit from run creation. Calls do not extend this deadline. A recovered run gets a new credential for the remaining time only.
+Each run gets a fresh tool token scoped to its project, conversation and permitted tools. The token stays valid while the run is active, even if the agent spends hours generating files locally between tool calls. No keepalive is needed.
 
-Set `ARTIS_TOOL_TOKEN_TTL_MS` on the service process or pass `toolTokenTtlMs` to `startAppServer`. The option takes precedence. Use a positive integer up to 2147483647 ms. On timeout, the service fails the run with `TOOL_TOKEN_EXPIRED`. Start a new run to continue. This setting is independent of workspace idle cleanup.
+App Server revokes the token before cleanup on completion, failure, suspension or cancellation. A runtime that supports recovery receives a new token when App Server restores the run. Starting another run in the same conversation also issues a new token with that run’s permissions.
+
+Tool access has no independent timeout. Hosts that need a runtime limit should cancel the run. Workspace idle cleanup is separate.
 
 ## Host registration and process management
 

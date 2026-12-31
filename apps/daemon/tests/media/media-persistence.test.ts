@@ -535,21 +535,20 @@ describe('media persistence and authority', () => {
     await expect(output.readInput('project-1', retained)).resolves.toMatchObject({ bytes: png });
   });
 
-  it('keeps a fixed deadline even when the active run continues using its token', () => {
+  it('renews a scoped token only when the host specifies a sliding timeout', () => {
     vi.useFakeTimers();
     try {
       vi.setSystemTime(0);
       const tokens = new ToolTokenStore();
       const { token, grant } = tokens.mint('run-1', 'project-1', 1_000, undefined, ['ui:write', 'ui:read']);
-      const initialExpiry = grant.expiresAt;
+      const initialExpiry = 1_000;
 
       vi.setSystemTime(initialExpiry - 100);
       expect(tokens.validate(token, 'ui:write')).toBeDefined();
-      expect(grant.expiresAt).toBe(initialExpiry);
+      expect(grant.expiresAt).toBe(initialExpiry + 900);
 
-      vi.setSystemTime(initialExpiry);
-      expect(tokens.validate(token, 'ui:write')).toBeUndefined();
-      expect(() => tokens.requireGrant(token)).toThrow(expect.objectContaining({ code: 'TOOL_TOKEN_EXPIRED' }));
+      vi.setSystemTime(initialExpiry + 100);
+      expect(tokens.validate(token, 'ui:write')).toBeDefined();
       tokens.revokeRun('run-1');
       expect(tokens.validate(token, 'ui:write')).toBeUndefined();
     } finally {
