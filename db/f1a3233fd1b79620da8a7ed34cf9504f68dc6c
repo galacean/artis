@@ -1,0 +1,48 @@
+apps/daemon/tests/codex-app-server-runtime.test.ts
+  s_e730a798f4122e::t_3218c5f1021d18 647-669,671-689
+  s_e730a798f4122e::t_d54eec29add6ed 2,670,787
+apps/daemon/src/runtimes/codex/index.ts
+  s_e730a798f4122e::t_d54eec29add6ed 2,523,526-533
+apps/daemon/tests/http/ui-tool-routes.test.ts
+  s_e730a798f4122e::t_d54eec29add6ed 140,297,455
+docs/app-services.md
+  s_e730a798f4122e::t_d54eec29add6ed 133-134
+packages/app-server/tests/http/mcp-router.test.ts
+  s_e730a798f4122e::t_d54eec29add6ed 106,141,181,196,218,231,254,302-303,358
+apps/daemon/tests/media/media-persistence.test.ts
+  s_e730a798f4122e::t_d54eec29add6ed 506
+docs/app-services-zh_CN.md
+  s_e730a798f4122e::t_d54eec29add6ed 135-136
+apps/daemon/tests/openai-runtime.test.ts
+  s_e730a798f4122e::t_d54eec29add6ed 26
+apps/daemon/tests/http/creative-routes.test.ts
+  s_e730a798f4122e::t_d54eec29add6ed 39
+packages/app-server/tests/tool-token-store.test.ts
+  s_e730a798f4122e::t_d54eec29add6ed 12,21,24,29
+packages/app-server/src/server.ts
+  s_e730a798f4122e::t_d54eec29add6ed 191
+packages/app-server/src/security/tool-token-store.ts
+  s_e730a798f4122e::t_fefbceef680706 48
+  s_e730a798f4122e::t_d54eec29add6ed 8,36,38-41,51,67,71,85,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "dbf1a3233fd1b79620da8a7ed34cf9504f68dc6c",
+  "prompts": {},
+  "sessions": {
+    "s_e730a798f4122e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c683-8977-7f12-8720-6396fb41dc95",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3218c5f1021d18": 5,
+    "t_d54eec29add6ed": 5,
+    "t_fefbceef680706": 5
+  }
+}
