@@ -23,7 +23,7 @@ import { createTestLaunchContext } from './built-in-skills-fixture.js';
 function mediaFixture(media: MediaService, emit?: (event: AgentRunEventPayload) => void, reference?: string) {
   const registry = new HostToolRegistry();
   const toolTokens = new ToolTokenStore();
-  const { token } = toolTokens.mint('run-1', 'project-1', 60_000, undefined, ['media:generate', 'media:repoll']);
+  const { token } = toolTokens.mint('run-1', 'project-1', undefined, ['media:generate', 'media:repoll']);
   const runs = {
     assertToolRunActive: async () => {},
     getCreativeExecutionContext: async () => reference ? { sessionId: 'session-1', briefVersion: 2, requiredInputAssetPaths: [reference] } : undefined,

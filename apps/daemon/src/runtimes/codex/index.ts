@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { HTTPError } from '@galacean/artis-app-server';
 import { ProtocolValidationError } from '@galacean/artis-agent-sdk/protocol';
 import type { CanvasCommandResult, CanvasSnapshot } from '@galacean/artis-agent-sdk/protocol';
 import {
@@ -519,10 +520,17 @@ async function routeServerMessage (state: CodexAppServerState, message: JsonRpcS
 }
 
 async function executeCanvasProposalTool (state: CodexAppServerState, params: Record<string, unknown> | undefined): Promise<unknown> {
-  if (state.currentSnapshot.capabilities.readOnly || !resolveActiveToolScopes(state).includes('canvas:propose')) {
+  if (state.currentSnapshot.capabilities.readOnly) {
     return dynamicToolErrorOutput(new Error('Canvas mutation access is unavailable for this run.'));
   }
-  await state.context.assertRunCanPerformSideEffects?.();
+  try {
+    if (!resolveActiveToolScopes(state).includes('canvas:propose')) {
+      return dynamicToolErrorOutput(new HTTPError(403, 'TOOL_SCOPE_DENIED', 'This run cannot propose canvas edits.'));
+    }
+    await state.context.assertRunCanPerformSideEffects?.();
+  } catch (error) {
+    return dynamicToolErrorOutput(error);
+  }
   const callId = getString(params?.callId);
   const proposalId = callId ? `codex-${state.input.runId}-${callId}` : `codex-${state.input.runId}-${randomUUID()}`;
 

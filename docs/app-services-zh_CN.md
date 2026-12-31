@@ -132,6 +132,8 @@ daemon 注册 Codex App Server、agy 和 OpenAI 兼容 API；OpenSandbox 在容�
 
 工具授权没有独立的超时限制。宿主如需限制执行时长，应在达到上限时取消任务。工作区空闲回收由单独的配置管理。
 
+自定义宿主如需自行签发凭据，请调用 `toolTokens.mint(runId, projectId, conversationId, scopes)`。升级时请移除原来的第三个参数，包括用来占位的 `undefined`。任务结束时调用 `revokeRun(runId)` 撤销授权。
+
 ## 服务注册与进程管理
 
 已部署服务只需提供连接。需要由本地启动器管理的宿主，可在 `scripts/dev/host-services.mjs` 中注册，或通过 `--services <module>` 提供外部模块。模块负责配置、进程识别、健康检查和启动。

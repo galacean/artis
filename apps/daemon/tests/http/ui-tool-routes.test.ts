@@ -137,7 +137,7 @@ describe('UI tool routes', () => {
       { builtInDesignSystems: await loadBuiltInDesignSystems() },
     );
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run-1', 'project-1', undefined, 'conversation-1', ['ui:read', 'ui:write']);
+    const { token } = tokens.mint('run-1', 'project-1', 'conversation-1', ['ui:read', 'ui:write']);
     const publishedWorkflowIds: string[] = [];
     const bindHTMLCreativeExecution = vi.fn()
       .mockRejectedValueOnce(new CreativeSessionConflictError('ACTIVE_SESSION_CONFLICT', 'Another creative session is active.'));
@@ -294,7 +294,7 @@ describe('UI tool routes', () => {
 
   it('starts a UI workflow without a generation authorization record', async () => {
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run-unconfirmed', 'project-1', undefined, 'conversation-1', ['ui:read', 'ui:write']);
+    const { token } = tokens.mint('run-unconfirmed', 'project-1', 'conversation-1', ['ui:read', 'ui:write']);
     const start = vi.fn(async () => ({ workflow: { workflowId: 'ui-workflow-1' } }));
     const uiService = { start } as unknown as UIWorkflowService;
     const runs = {
@@ -452,7 +452,7 @@ describe('UI tool routes', () => {
       stageBuiltInSkills: async () => {},
       createToolEnvironment: (runId, projectId, conversationId) => ({
         ARTIS_DAEMON_URL: baseURL,
-        ARTIS_TOOL_TOKEN: tokens.mint(runId, projectId, undefined, conversationId, ['ui:read', 'ui:write']).token,
+        ARTIS_TOOL_TOKEN: tokens.mint(runId, projectId, conversationId, ['ui:read', 'ui:write']).token,
       }),
     });
     uiRoutes = express.Router();

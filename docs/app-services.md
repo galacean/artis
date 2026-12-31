@@ -130,6 +130,8 @@ App Server revokes the token before cleanup on completion, failure, suspension o
 
 Tool access has no independent timeout. Hosts that need a runtime limit should cancel the run. Workspace idle cleanup is separate.
 
+Custom hosts that issue credentials directly should call `toolTokens.mint(runId, projectId, conversationId, scopes)`. Remove the former third argument, including any `undefined` placeholder. Call `revokeRun(runId)` when the run ends.
+
 ## Host registration and process management
 
 A deployed service only needs a connection. For local process management, register a host in `scripts/dev/host-services.mjs` or supply an external module with `--services <module>`. The module provides configuration, process identification, health checks and startup.

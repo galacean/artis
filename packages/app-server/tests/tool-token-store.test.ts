@@ -9,9 +9,8 @@ describe('run tool grants', () => {
   it('keeps a run grant usable without idle renewal until revoked', () => {
     vi.useFakeTimers();
     const tokens = new ToolTokenStore();
-    const { token, grant } = tokens.mint('run', 'project', undefined, 'chat', ['slides:write', 'project:read']);
+    const { token } = tokens.mint('run', 'project', 'chat', ['slides:write', 'project:read']);
 
-    expect(grant.expiresAt).toBeUndefined();
     vi.advanceTimersByTime(3 * 60 * 60_000);
     expect(resolveRunToolScopes(tokens, token, identity)).toContain('slides:write');
     expect(tokens.validate(token, 'project:read')).toBeDefined();
@@ -19,23 +18,15 @@ describe('run tool grants', () => {
     expect(tokens.validateAny(token)).toBeUndefined();
   });
 
-  it('distinguishes an explicitly timed-out token from a missing tool scope', () => {
-    vi.useFakeTimers();
+  it('rejects old positional calls instead of silently granting default scopes', () => {
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run', 'project', 1_000, 'chat', ['project:read']);
 
-    vi.advanceTimersByTime(1_000);
-    expect(() => resolveRunToolScopes(tokens, token, identity)).toThrow(expect.objectContaining({ code: 'TOOL_TOKEN_EXPIRED' }));
-    expect(tokens.validateAny(token)).toBeUndefined();
-  });
-
-  it.each([0, -1, NaN, Infinity, 1.5])('rejects an invalid lifetime of %s ms', ttl => {
-    expect(() => new ToolTokenStore().mint('run', 'project', ttl)).toThrow(RangeError);
+    expect(() => Reflect.apply(tokens.mint, tokens, ['run', 'project', undefined, undefined, ['project:read']])).toThrow(TypeError);
   });
 
   it('binds runtime calls to the grant and honors scope reduction and revocation', () => {
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run', 'project', undefined, 'chat', ['project:read', 'slides:write']);
+    const { token } = tokens.mint('run', 'project', 'chat', ['project:read', 'slides:write']);
 
     for (const key of ['projectId', 'runId', 'conversationId']) {
       expect(() => resolveRunToolScopes(tokens, token, { ...identity, [key]: 'other' })).toThrow(expect.objectContaining({

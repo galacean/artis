@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { HTTPError } from '@galacean/artis-app-server';
 import { InMemoryAgentSessionStore } from '@galacean/artis-app-server/storage/agent-session-store';
 import { HostToolRegistry } from '@galacean/artis-app-server/runtimes/host-tool-registry';
 import { ToolTokenStore } from '@galacean/artis-app-server/security/tool-token-store';
@@ -643,6 +644,49 @@ describe('Codex app-server runtime', () => {
     expect(runSink.emitted).toContainEqual({ type: 'end', reason: 'completed' });
   });
 
+  it.each(['TOOL_TOKEN_INVALID', 'TOOL_SCOPE_DENIED', 'RUN_TERMINAL'])('returns %s as a Canvas tool failure before dispatch', async code => {
+    const tokens = new ToolTokenStore();
+    const request = input();
+
+    request.commandCapabilities = ['item.updateProperty'];
+    request.initialCanvasSnapshot.capabilities.commands = request.commandCapabilities;
+    const { token } = tokens.mint(request.runId, request.projectId);
+    const transport = new FakeAppServerTransport(method => {
+      if (method === 'initialize' || method === 'turn/interrupt') { return {}; }
+      if (method === 'thread/start') { return { thread: { id: 'thread-1' } }; }
+      if (method === 'turn/start') { return { turn: { id: 'turn-1' } }; }
+      throw new Error(`Unexpected method: ${method}`);
+    });
+    const runtime = createCodexAppServerRuntime({
+      detect: async () => ({ runtimeId: 'codex', available: true }),
+      transportFactory: () => transport,
+      toolTokens: tokens,
+    });
+    const runSink = sink();
+    const handle = await runtime.start(request, runSink, {
+      builtInSkills: skillsCatalog(), projectCwd: '/tmp/project',
+      toolEnvironment: { ARTIS_TOOL_TOKEN: token },
+      assertRunCanPerformSideEffects: async () => {
+        if (code === 'RUN_TERMINAL') { throw new HTTPError(409, code, 'Run finished.'); }
+      },
+    });
+
+    try {
+      await flush();
+      if (code === 'TOOL_TOKEN_INVALID') { tokens.revokeRun(request.runId); }
+      if (code === 'TOOL_SCOPE_DENIED') { tokens.restrictRun(request.runId, ['canvas:inspect']); }
+      const result = await transport.emit({
+        id: 42, method: 'item/tool/call',
+        params: { callId: 'blocked', threadId: 'thread-1', turnId: 'turn-1', tool: 'canvas_command_proposal', arguments: {} },
+      });
+
+      expect(result).toMatchObject({ success: false, errorMessage: expect.stringContaining(`[${code}]`) });
+      expect(runSink.emitted).not.toContainEqual(expect.objectContaining({ type: 'canvas_command_proposal' }));
+    } finally {
+      await runtime.cancel(handle);
+    }
+  });
+
   it('returns validation error to Codex for malformed canvas_command_proposal arguments so the model can retry in-turn', async () => {
     const transport = new FakeAppServerTransport(method => {
       if (method === 'initialize') {return {};}
@@ -740,7 +784,7 @@ describe('Codex app-server runtime', () => {
 
   it('enforces live ToolTokenStore.restrictRun scope contraction on dynamic tool calls', async () => {
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run-1', 'project-1', 60_000, 'conversation-1', ['media:generate']);
+    const { token } = tokens.mint('run-1', 'project-1', 'conversation-1', ['media:generate']);
     const transport = new FakeAppServerTransport(method => {
       if (method === 'initialize') {return {};}
       if (method === 'thread/start') {return { thread: { id: 'thread-1' } };}
