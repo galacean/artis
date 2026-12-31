@@ -1,0 +1,32 @@
+apps/daemon/src/runtimes/codex/index.ts
+  s_e730a798f4122e::t_6d5302d66b6d21 432
+  s_e730a798f4122e::t_09e09eda51ed3c 294,400-410,433,695-698
+apps/daemon/tests/codex-app-server-runtime.test.ts
+  s_e730a798f4122e::t_90bcdafcbeb796 142
+  s_e730a798f4122e::t_6fbd50c8deb571 11,23-24,55,141,143-196,278-279,284,843-844,851
+  s_e730a798f4122e::t_659bbc584d9a10 798,840-842,848-850
+apps/daemon/src/runtimes/codex/probe.ts
+  s_e730a798f4122e::t_09e09eda51ed3c 44-45,148-149,175-176,309,312
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "91cc2fff5d8da9010f50975f940f3fdd6bd55eba",
+  "prompts": {},
+  "sessions": {
+    "s_e730a798f4122e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c683-8977-7f12-8720-6396fb41dc95",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_09e09eda51ed3c": 8,
+    "t_6d5302d66b6d21": 8,
+    "t_6fbd50c8deb571": 8,
+    "t_90bcdafcbeb796": 8
+  }
+}
