@@ -291,6 +291,7 @@ function rejectPendingProposal (state: CodexAppServerState, error: Error): void 
 }
 
 async function closeCodexAppServerState (state: CodexAppServerState): Promise<void> {
+  if (state.abortController.signal.aborted) { return; }
   clearIdleTimer(state);
   rejectPendingProposal(state, new Error('The run is no longer active.'));
   state.removeServerHandler?.();
@@ -396,6 +397,17 @@ async function startCodexAppServerTurn (state: CodexAppServerState): Promise<voi
 
   state.deliveredContext = turn.hashes;
   await startTurn(state, prompt);
+
+  // turn/start only acknowledges the request. A process can exit with no RPC pending.
+  if (!state.transport.exited) { return; }
+  await state.transport.exited;
+  if (state.terminal) { return; }
+
+  state.terminal = true;
+  state.activeTurnId = undefined;
+  state.context.invalidateAvailability?.();
+  await state.sink.fail('CODEX_APP_SERVER_EXITED', 'Codex app-server exited before the turn completed.', true);
+  await closeCodexAppServerState(state);
 }
 
 async function startTurn (state: CodexAppServerState, prompt: string): Promise<void> {
@@ -417,6 +429,8 @@ async function startTurn (state: CodexAppServerState, prompt: string): Promise<v
     ...(model && model !== 'default' ? { model } : {}),
     ...(effort && effort !== 'default' ? { effort } : {}),
   }, 30_000);
+
+  if (state.terminal) { return; }
   const turn = getRecord(getRecord(response)?.turn);
 
   state.activeTurnId = getString(turn?.id);
@@ -678,6 +692,10 @@ async function completeTurn (state: CodexAppServerState, params: Record<string, 
   const status = getString(turn?.status);
 
   if (status === 'completed') {
+    // A final turn notification wins over process exit while the host saves the work.
+    state.terminal = true;
+    state.activeTurnId = undefined;
+    clearIdleTimer(state);
     const items = turn?.items;
 
     if (Array.isArray(items)) {
@@ -685,18 +703,14 @@ async function completeTurn (state: CodexAppServerState, params: Record<string, 
         await emitCompletedAgentMessage(state, getRecord(itemValue));
       }
     }
-    state.activeTurnId = undefined;
-    clearIdleTimer(state);
     try {
       await state.context.finalizeWorkspace?.();
     } catch (error) {
-      state.terminal = true;
       await state.sink.fail('WORKSPACE_FINALIZE_FAILED', error instanceof Error ? error.message : 'Workspace finalization failed.');
       await closeCodexAppServerState(state);
 
       return undefined;
     }
-    state.terminal = true;
     if (state.cancelled) { return; }
     state.session.complete(state.threadId, state.deliveredContext, state.lastNativeUsage);
     await state.sink.end('completed');
