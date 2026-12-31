@@ -1,0 +1,39 @@
+packages/app-server/src/security/tool-token-store.ts
+  s_e730a798f4122e::t_698e52e3381469 8,32,39-42,47,49,79
+  s_e730a798f4122e::t_a2205f714734a4 36,38,52,67-78,80-84,86,88,92,94-95,107,116
+packages/app-server/src/server.ts
+  s_e730a798f4122e::t_698e52e3381469 10,125,190-191
+apps/daemon/tests/media/media-persistence.test.ts
+  s_e730a798f4122e::t_214311add61619 544
+  s_e730a798f4122e::t_22e4ecb2bc0c2c 538,548,550-551
+packages/app-server/tests/remote-canvas-mcp.test.ts
+  s_e730a798f4122e::t_214311add61619 33,232,245,248,257-259,261-279
+packages/app-server/tests/tool-token-store.test.ts
+  s_e730a798f4122e::t_214311add61619 9,14-18,20-27,29,32
+packages/app-server/src/runs/run-service.ts
+  s_e730a798f4122e::t_698e52e3381469 133,212,604
+docs/app-services-zh_CN.md
+  s_e730a798f4122e::t_d0b830ee7886e1 129,131-133
+docs/app-services.md
+  s_e730a798f4122e::t_1806e577bfbb7a 127,129-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "e52eb19bc1bcd4f6ec62f9c0684049a7394dbd2c",
+  "prompts": {},
+  "sessions": {
+    "s_e730a798f4122e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c683-8977-7f12-8720-6396fb41dc95",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_214311add61619": 10,
+    "t_698e52e3381469": 10
+  }
+}
