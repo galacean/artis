@@ -36,7 +36,7 @@ describe('creative routes', () => {
 
     sessions.registerScenario('ui-design', designScenario);
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run-1', project.id, undefined, conversation.id);
+    const { token } = tokens.mint('run-1', project.id, conversation.id);
     const suspendForInteraction = vi.fn(async (_runId: string, _conversationId: string, interaction: unknown) => ({
       runId: 'run-1', status: 'suspended', interaction,
     }));

@@ -41,6 +41,8 @@ export type JsonRpcServerMessage = Record<string, unknown> & {
 export type JsonRpcServerMessageHandler = (message: JsonRpcServerMessage) => unknown;
 
 export type JsonRpcTransport = {
+  /** Resolves once the process has exited and its final stdout frames have been read. */
+  readonly exited?: Promise<void>;
   request (method: string, params?: unknown, timeoutMs?: number): Promise<unknown>;
   onServerMessage? (handler: JsonRpcServerMessageHandler): () => void;
   close (): void | Promise<void>;
@@ -143,7 +145,8 @@ export class StdioJsonRpcTransport implements JsonRpcTransport {
   private stderr = '';
   private closed = false;
   private readonly serverMessageHandlers = new Set<JsonRpcServerMessageHandler>();
-  private exitCode: number | null = null;
+  private readonly exit = Promise.withResolvers<void>();
+  readonly exited = this.exit.promise;
 
   constructor (executablePath: string, args: string[], options: { cwd?: string; environment?: NodeJS.ProcessEnv } = {}) {
     this.child = spawn(executablePath, args, {
@@ -169,7 +172,8 @@ export class StdioJsonRpcTransport implements JsonRpcTransport {
     });
 
     this.child.once('close', code => {
-      this.exitCode = code;
+      this.closed = true;
+      this.exit.resolve();
       const message = this.stderr.trim() ? `app-server exited with code ${code ?? 'unknown'}: ${this.stderr.trim().slice(0, 512)}` : `app-server exited with code ${code ?? 'unknown'}`;
 
       if (this.stdoutRemainder.trim().length > 0) {
@@ -302,10 +306,10 @@ export class StdioJsonRpcTransport implements JsonRpcTransport {
       return;
     }
     this.closed = true;
-    if (this.exitCode === null && !this.child.killed) {
+    if (!this.child.killed) {
       this.child.kill('SIGTERM');
       const sigkill = setTimeout(() => {
-        if (this.exitCode === null) {
+        if (this.child.exitCode === null && this.child.signalCode === null) {
           this.child.kill('SIGKILL');
         }
       }, 1_000);

@@ -503,7 +503,7 @@ describe('media persistence and authority', () => {
     await expect(output.saveUpload('project-1', 'bad.png', Buffer.from('not an image'))).rejects.toThrow('not supported');
 
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run-1', 'project-1', 20, undefined, ['media:generate', 'canvas:inspect']);
+    const { token } = tokens.mint('run-1', 'project-1', undefined, ['media:generate', 'canvas:inspect']);
 
     expect(tokens.validate(token, 'media:generate')).toMatchObject({ projectId: 'project-1', runId: 'run-1' });
     expect(tokens.validate(token, 'canvas:inspect')).toMatchObject({ projectId: 'project-1' });
@@ -533,27 +533,6 @@ describe('media persistence and authority', () => {
     expect(output.preview('project-1', 'run-1', first.path)).toBeUndefined();
     expect(output.preview('project-1', 'run-2', anotherRun.path)).toEqual(png);
     await expect(output.readInput('project-1', retained)).resolves.toMatchObject({ bytes: png });
-  });
-
-  it('renews a scoped token expiry while the active run continues using it', () => {
-    vi.useFakeTimers();
-    try {
-      vi.setSystemTime(0);
-      const tokens = new ToolTokenStore();
-      const { token, grant } = tokens.mint('run-1', 'project-1', 1_000, undefined, ['ui:write', 'ui:read']);
-      const initialExpiry = grant.expiresAt;
-
-      vi.setSystemTime(initialExpiry - 100);
-      expect(tokens.validate(token, 'ui:write')).toBeDefined();
-      expect(grant.expiresAt).toBe(initialExpiry + 900);
-
-      vi.setSystemTime(initialExpiry + 100);
-      expect(tokens.validate(token, 'ui:write')).toBeDefined();
-      tokens.revokeRun('run-1');
-      expect(tokens.validate(token, 'ui:write')).toBeUndefined();
-    } finally {
-      vi.useRealTimers();
-    }
   });
 
   it('limits concurrent upstream executions per provider and releases slots when queued tasks are cancelled', async () => {

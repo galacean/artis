@@ -103,7 +103,7 @@ describe('App Service HTTP MCP', () => {
 
   it('initializes and lists/calls only tools available to the run grant', async () => {
     const { url, tokens } = await startApp();
-    const grant = tokens.mint('run-1', 'project-1', 15_000, 'conversation-1');
+    const grant = tokens.mint('run-1', 'project-1', 'conversation-1');
 
     const initialize = await fetch(url, {
       method: 'POST',
@@ -138,7 +138,7 @@ describe('App Service HTTP MCP', () => {
 
   it('rejects MCP discovery and calls after the run token is revoked', async () => {
     const { url, tokens } = await startApp();
-    const grant = tokens.mint('run-revoked', 'project-1', 15_000, 'conversation-1');
+    const grant = tokens.mint('run-revoked', 'project-1', 'conversation-1');
 
     tokens.revokeRun('run-revoked');
 
@@ -153,8 +153,8 @@ describe('App Service HTTP MCP', () => {
       body: JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'canvas_inspect', arguments: {} } }),
     });
 
-    expect(listed.status).toBe(403);
-    expect(called.status).toBe(403);
+    expect(listed.status).toBe(401);
+    expect(called.status).toBe(401);
   });
 
   it('handles ping and initialized notifications before tool authorization', async () => {
@@ -178,7 +178,7 @@ describe('App Service HTTP MCP', () => {
 
   it('rejects a tool immediately after the run scopes are reduced', async () => {
     const { url, tokens } = await startApp();
-    const grant = tokens.mint('run-restricted', 'project-1', 15_000, 'conversation-1');
+    const grant = tokens.mint('run-restricted', 'project-1', 'conversation-1');
 
     tokens.restrictRun('run-restricted', []);
     const response = await fetch(url, {
@@ -188,11 +188,12 @@ describe('App Service HTTP MCP', () => {
     });
 
     expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: { code: 'TOOL_SCOPE_DENIED' } });
   });
 
   it('cancels an active tool call by JSON-RPC request id', async () => {
     const { url, tokens } = await startApp({ toolTimeoutMs: 2_000, executeDelayMs: 50 });
-    const grant = tokens.mint('run-cancelled', 'project-1', 15_000, 'conversation-1');
+    const grant = tokens.mint('run-cancelled', 'project-1', 'conversation-1');
 
     const call = fetch(url, {
       method: 'POST',
@@ -214,7 +215,7 @@ describe('App Service HTTP MCP', () => {
 
   it('cancels a tool call after the configured timeout', async () => {
     const { url, tokens } = await startApp({ toolTimeoutMs: 10, executeDelayMs: 50 });
-    const grant = tokens.mint('run-timeout', 'project-1', 15_000, 'conversation-1');
+    const grant = tokens.mint('run-timeout', 'project-1', 'conversation-1');
 
     const response = await fetch(url, {
       method: 'POST',
@@ -227,7 +228,7 @@ describe('App Service HTTP MCP', () => {
 
   it('rejects tool results above the configured response size', async () => {
     const { url, tokens } = await startApp({ maxResultBytes: 4 });
-    const grant = tokens.mint('run-large-result', 'project-1', 15_000, 'conversation-1');
+    const grant = tokens.mint('run-large-result', 'project-1', 'conversation-1');
 
     const response = await fetch(url, {
       method: 'POST',
@@ -250,7 +251,7 @@ describe('App Service HTTP MCP', () => {
       },
       execute: async () => ({ assetPath: `artis-preview:${'a'.repeat(64)}` }),
     });
-    const grant = tokens.mint('run-render', 'project-1', 15_000, 'conversation-1');
+    const grant = tokens.mint('run-render', 'project-1', 'conversation-1');
 
     const response = await fetch(url, {
       method: 'POST',
@@ -275,7 +276,7 @@ describe('App Service HTTP MCP', () => {
         body: JSON.stringify({ jsonrpc: '2.0', id: 4, method, params: { name: 'canvas_inspect', arguments: {} } }),
       });
 
-      expect(response.status).toBe(403);
+      expect(response.status).toBe(401);
     }
   });
 
@@ -298,8 +299,8 @@ describe('App Service HTTP MCP', () => {
         return { runId: context.runId, ok: true };
       },
     });
-    const grantA = tokens.mint('run-a', 'project-1', 15_000, 'conversation-1');
-    const grantB = tokens.mint('run-b', 'project-1', 15_000, 'conversation-2');
+    const grantA = tokens.mint('run-a', 'project-1', 'conversation-1');
+    const grantB = tokens.mint('run-b', 'project-1', 'conversation-2');
 
     const callA = fetch(url, {
       method: 'POST',
@@ -354,7 +355,7 @@ describe('App Service HTTP MCP', () => {
       throw new Error('Test MCP server did not bind.');
     }
 
-    const grant = tokens.mint('run-1', 'project-1', 15_000, 'conversation-1', ['media:generate']);
+    const grant = tokens.mint('run-1', 'project-1', 'conversation-1', ['media:generate']);
     const response = await fetch(`http://127.0.0.1:${address.port}/v1/mcp`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${grant.token}` },

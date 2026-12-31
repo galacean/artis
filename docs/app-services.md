@@ -122,6 +122,16 @@ The local daemon registers Codex App Server, agy and OpenAI-compatible providers
 
 The browser Bridge checks canvas mutations, requests confirmation when required and returns a receipt after persistence. Cancellation prevents late submissions. Screenshots use the runtime's vision input. Use export tools for downloads. File tasks complete when the project accepts the final work. See the [workspace contract](agent-workspaces.md).
 
+### Run tool authorization
+
+Each run gets a fresh tool token scoped to its project, conversation and permitted tools. The token stays valid while the run is active, even if the agent spends hours generating files locally between tool calls. No keepalive is needed.
+
+App Server revokes the token before cleanup on completion, failure, suspension or cancellation. A runtime that supports recovery receives a new token when App Server restores the run. Starting another run in the same conversation also issues a new token with that run’s permissions.
+
+Tool access has no independent timeout. Hosts that need a runtime limit should cancel the run. Workspace idle cleanup is separate.
+
+Custom hosts that issue credentials directly should call `toolTokens.mint(runId, projectId, conversationId, scopes)`. Remove the former third argument, including any `undefined` placeholder. Call `revokeRun(runId)` when the run ends.
+
 ## Host registration and process management
 
 A deployed service only needs a connection. For local process management, register a host in `scripts/dev/host-services.mjs` or supply an external module with `--services <module>`. The module provides configuration, process identification, health checks and startup.

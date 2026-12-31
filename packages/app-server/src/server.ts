@@ -188,7 +188,7 @@ async function startAppServerWithLock(options: AppServerOptions, dataDirectory: 
     mediaService,
     plugins,
     createToolEnvironment: (runId, projectId, conversationId) => {
-      const { token } = toolTokens.mint(runId, projectId, undefined, conversationId, plugins.scopes(runId, ALL_TOOL_SCOPES));
+      const { token } = toolTokens.mint(runId, projectId, conversationId, plugins.scopes(runId, ALL_TOOL_SCOPES));
 
       return {
         ARTIS_PROJECT_Id: projectId,

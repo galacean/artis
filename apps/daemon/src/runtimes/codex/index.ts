@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { HTTPError } from '@galacean/artis-app-server';
 import { ProtocolValidationError } from '@galacean/artis-agent-sdk/protocol';
 import type { CanvasCommandResult, CanvasSnapshot } from '@galacean/artis-agent-sdk/protocol';
 import {
@@ -85,18 +86,15 @@ function structuredDynamicToolOutput (value: unknown, supportedStructured: boole
   };
 }
 
-function dynamicToolErrorOutput (error: unknown): unknown {
-  return { success: false, errorMessage: error instanceof Error ? error.message : String(error) };
+function dynamicToolErrorOutput (error: unknown) {
+  const detail = error instanceof Error ? error.message : String(error);
+  const code = error instanceof Error && 'code' in error && typeof error.code === 'string' ? error.code : undefined;
+
+  return { success: false, errorMessage: code !== undefined ? '[' + code + '] ' + detail : detail };
 }
 
 function resolveActiveToolScopes (state: CodexAppServerState): readonly ToolScope[] {
-  if (state.toolTokens) {
-    const grant = state.toolTokens.validateAny(state.context.toolEnvironment?.ARTIS_TOOL_TOKEN);
-
-    return grant?.runId === state.input.runId && grant.projectId === state.input.projectId ? grant.scopes : [];
-  }
-
-  return resolveRunToolScopes(state.toolTokens, state.context.toolEnvironment?.ARTIS_TOOL_TOKEN);
+  return resolveRunToolScopes(state.toolTokens, state.context.toolEnvironment?.ARTIS_TOOL_TOKEN, state.input);
 }
 
 export function createCodexAppServerRuntime (options: CodexAppServerRuntimeOptions = {}): AgentRuntimeAdapter {
@@ -135,7 +133,7 @@ export function createCodexAppServerRuntime (options: CodexAppServerRuntimeOptio
         runtimeId: descriptor.id,
         providerIdentity,
         bootstrap,
-        scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN),
+        scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN, input),
         input,
         context,
       });
@@ -293,6 +291,7 @@ function rejectPendingProposal (state: CodexAppServerState, error: Error): void 
 }
 
 async function closeCodexAppServerState (state: CodexAppServerState): Promise<void> {
+  if (state.abortController.signal.aborted) { return; }
   clearIdleTimer(state);
   rejectPendingProposal(state, new Error('The run is no longer active.'));
   state.removeServerHandler?.();
@@ -398,6 +397,17 @@ async function startCodexAppServerTurn (state: CodexAppServerState): Promise<voi
 
   state.deliveredContext = turn.hashes;
   await startTurn(state, prompt);
+
+  // turn/start only acknowledges the request. A process can exit with no RPC pending.
+  if (!state.transport.exited) { return; }
+  await state.transport.exited;
+  if (state.terminal) { return; }
+
+  state.terminal = true;
+  state.activeTurnId = undefined;
+  state.context.invalidateAvailability?.();
+  await state.sink.fail('CODEX_APP_SERVER_EXITED', 'Codex app-server exited before the turn completed.', true);
+  await closeCodexAppServerState(state);
 }
 
 async function startTurn (state: CodexAppServerState, prompt: string): Promise<void> {
@@ -419,6 +429,8 @@ async function startTurn (state: CodexAppServerState, prompt: string): Promise<v
     ...(model && model !== 'default' ? { model } : {}),
     ...(effort && effort !== 'default' ? { effort } : {}),
   }, 30_000);
+
+  if (state.terminal) { return; }
   const turn = getRecord(getRecord(response)?.turn);
 
   state.activeTurnId = getString(turn?.id);
@@ -522,10 +534,17 @@ async function routeServerMessage (state: CodexAppServerState, message: JsonRpcS
 }
 
 async function executeCanvasProposalTool (state: CodexAppServerState, params: Record<string, unknown> | undefined): Promise<unknown> {
-  if (state.currentSnapshot.capabilities.readOnly || !resolveActiveToolScopes(state).includes('canvas:propose')) {
+  if (state.currentSnapshot.capabilities.readOnly) {
     return dynamicToolErrorOutput(new Error('Canvas mutation access is unavailable for this run.'));
   }
-  await state.context.assertRunCanPerformSideEffects?.();
+  try {
+    if (!resolveActiveToolScopes(state).includes('canvas:propose')) {
+      return dynamicToolErrorOutput(new HTTPError(403, 'TOOL_SCOPE_DENIED', 'This run cannot propose canvas edits.'));
+    }
+    await state.context.assertRunCanPerformSideEffects?.();
+  } catch (error) {
+    return dynamicToolErrorOutput(error);
+  }
   const callId = getString(params?.callId);
   const proposalId = callId ? `codex-${state.input.runId}-${callId}` : `codex-${state.input.runId}-${randomUUID()}`;
 
@@ -651,11 +670,11 @@ async function executeDynamicTool (state: CodexAppServerState, params: Record<st
 
     return structuredDynamicToolOutput(result, params?.supportedResultFormat === 'structuredContent');
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const result = dynamicToolErrorOutput(error);
 
-    await state.sink.emit({ type: 'tool_result', toolUseId, content: message, isError: true });
+    await state.sink.emit({ type: 'tool_result', toolUseId, content: result.errorMessage, isError: true });
 
-    return dynamicToolErrorOutput(error);
+    return result;
   }
 }
 
@@ -673,6 +692,10 @@ async function completeTurn (state: CodexAppServerState, params: Record<string, 
   const status = getString(turn?.status);
 
   if (status === 'completed') {
+    // A final turn notification wins over process exit while the host saves the work.
+    state.terminal = true;
+    state.activeTurnId = undefined;
+    clearIdleTimer(state);
     const items = turn?.items;
 
     if (Array.isArray(items)) {
@@ -680,18 +703,14 @@ async function completeTurn (state: CodexAppServerState, params: Record<string, 
         await emitCompletedAgentMessage(state, getRecord(itemValue));
       }
     }
-    state.activeTurnId = undefined;
-    clearIdleTimer(state);
     try {
       await state.context.finalizeWorkspace?.();
     } catch (error) {
-      state.terminal = true;
       await state.sink.fail('WORKSPACE_FINALIZE_FAILED', error instanceof Error ? error.message : 'Workspace finalization failed.');
       await closeCodexAppServerState(state);
 
       return undefined;
     }
-    state.terminal = true;
     if (state.cancelled) { return; }
     state.session.complete(state.threadId, state.deliveredContext, state.lastNativeUsage);
     await state.sink.end('completed');

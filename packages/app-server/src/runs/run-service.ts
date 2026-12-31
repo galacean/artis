@@ -561,6 +561,11 @@ export class RunService {
         .map((entry, index, all) => index === all.length - 1 && entry.role === 'user'
           ? { ...entry, content: request.message + attachmentContext }
           : entry);
+
+      // Cancellation can finish while attachment preparation is still in progress.
+      if (launch.signal.aborted || this.finishingReasons.has(runId)) {
+        return { created: true, run: this.toRunRecord((await this.requireRun(runId)).run) };
+      }
       const launchRestorationEpoch = currentContext.projectRestoration?.epoch;
       const handle = await runtime.start({
         runId: created.run.runId,
@@ -696,7 +701,10 @@ export class RunService {
     }
     const run = (await this.requireRun(runId)).run;
 
-    if (run.projectId !== projectId || TERMINAL_STATUSES.has(run.status)) {
+    if (run.projectId !== projectId) {
+      throw new HTTPError(403, 'PROJECT_MISMATCH', 'The run belongs to another project.');
+    }
+    if (TERMINAL_STATUSES.has(run.status)) {
       throw new HTTPError(409, 'RUN_TERMINAL', 'This run cannot perform more actions.');
     }
     if (this.interactionBlockedRuns.has(runId)) {
@@ -1602,6 +1610,8 @@ export class RunService {
       return pending;
     }
     this.finishingReasons.set(runId, reason);
+    // Fence new tool calls before asynchronous cancellation and workspace cleanup.
+    this.options.revokeToolAccess?.(runId);
     const finishing = this.finishOnce(runId, reason, errorCode, errorMessage, retryable);
 
     this.finishingRuns.set(runId, finishing);
@@ -1696,7 +1706,6 @@ export class RunService {
     this.options.plugins?.end(runId);
     this.canvasContextOrder.delete(runId);
     this.canvasContexts.delete(runId);
-    this.options.revokeToolAccess?.(runId);
   }
 
   private async cancelRunMediaTasks (runId: string): Promise<void> {

@@ -109,7 +109,8 @@ export function createConnectAccessPolicy(options: {
         return;
       }
       if (credential !== '') {
-        if (request.path === MCP_PATH && request.method === 'POST' && toolTokens.validateAny(credential)) {
+        if (request.path === MCP_PATH && request.method === 'POST') {
+          toolTokens.requireGrant(credential);
           next();
 
           return;

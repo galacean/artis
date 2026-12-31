@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { HTTPError } from '@galacean/artis-app-server';
 import { InMemoryAgentSessionStore } from '@galacean/artis-app-server/storage/agent-session-store';
 import { HostToolRegistry } from '@galacean/artis-app-server/runtimes/host-tool-registry';
 import { ToolTokenStore } from '@galacean/artis-app-server/security/tool-token-store';
@@ -7,7 +8,7 @@ import { prepareRuntimeTurnContext, PROMPT_FORMAT_VERSION } from '@galacean/arti
 import { resolveRunToolScopes } from '@galacean/artis-app-server/security/tool-token-store';
 import type { AgentRuntimeEventSink, AgentRuntimeStartInput } from '@galacean/artis-app-server/runtimes/types';
 import { codexBootstrap } from '../src/runtimes/codex/bootstrap.js';
-import { CodexAppServerJsonRpcError } from '../src/runtimes/codex/probe.js';
+import { CodexAppServerJsonRpcError, StdioJsonRpcTransport } from '../src/runtimes/codex/probe.js';
 import type {
   JsonRpcServerMessage,
   JsonRpcServerMessageHandler,
@@ -19,6 +20,8 @@ import { resolveCodexProviderIdentity } from '../src/runtimes/codex/session.js';
 class FakeAppServerTransport implements JsonRpcTransport {
   readonly requests: { method: string; params?: unknown }[] = [];
   readonly handlers = new Set<JsonRpcServerMessageHandler>();
+  readonly exit = Promise.withResolvers<void>();
+  readonly exited = this.exit.promise;
   closed = false;
 
   constructor (private readonly responder: (method: string, params?: unknown) => unknown | Promise<unknown>) {}
@@ -49,6 +52,7 @@ class FakeAppServerTransport implements JsonRpcTransport {
 
   close (): void {
     this.closed = true;
+    this.exit.resolve();
   }
 }
 
@@ -134,6 +138,62 @@ describe('Codex app-server runtime', () => {
     }
   });
 
+  it('fails the run when the Codex process exits after acknowledging turn/start', async () => {
+    const child = String.raw`
+      const lines = require('node:readline').createInterface({ input: process.stdin });
+      lines.on('line', line => {
+        const { id, method } = JSON.parse(line);
+        const result = method === 'thread/start' ? { thread: { id: 'thread-1' } }
+          : method === 'turn/start' ? { turn: { id: 'turn-1' } } : {};
+        process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n', () => {
+          if (method === 'turn/start') process.exit(1);
+        });
+      });
+    `;
+    const transport = new StdioJsonRpcTransport(process.execPath, ['-e', child]);
+    const runtime = createCodexAppServerRuntime({
+      detect: async () => ({ runtimeId: 'codex', available: true }),
+      transportFactory: () => transport,
+    });
+    const output = sink();
+    const finalizeWorkspace = vi.fn(async () => {});
+
+    try {
+      await runtime.start(input(), output, { builtInSkills: skillsCatalog(), projectCwd: '/tmp/project', finalizeWorkspace });
+      await vi.waitFor(() => expect(output.emitted).toEqual([
+        expect.objectContaining({ type: 'fail', code: 'CODEX_APP_SERVER_EXITED', retryable: true }),
+      ]), { timeout: 3000 });
+      expect(finalizeWorkspace).not.toHaveBeenCalled();
+      await expect(transport.request('turn/interrupt', {}, 100)).rejects.toMatchObject({ code: 'PROCESS_EXIT' });
+    } finally {
+      transport.close();
+    }
+  });
+
+  it('honors turn/completed when Codex exits while the workspace is being saved', async () => {
+    const transport = new FakeAppServerTransport(method => {
+      if (method === 'initialize') { return {}; }
+      if (method === 'thread/start') { return { thread: { id: 'thread-1' } }; }
+      if (method === 'turn/start') { return { turn: { id: 'turn-1' } }; }
+      throw new Error(`Unexpected method: ${method}`);
+    });
+    const runtime = createCodexAppServerRuntime({
+      detect: async () => ({ runtimeId: 'codex', available: true }),
+      transportFactory: () => transport,
+    });
+    const output = sink();
+    const finalizeWorkspace = vi.fn(async () => {
+      transport.exit.resolve();
+      await flush();
+    });
+
+    await runtime.start(input(), output, { builtInSkills: skillsCatalog(), projectCwd: '/tmp/project', finalizeWorkspace });
+    await flush();
+    await transport.emit({ method: 'turn/completed', params: { turn: { id: 'turn-1', status: 'completed' } } });
+    expect(finalizeWorkspace).toHaveBeenCalledOnce();
+    expect(output.emitted).toEqual([{ type: 'end', reason: 'completed' }]);
+  });
+
   it('keeps native writes disabled for a read-only Canvas even when a workspace is prepared', async () => {
     const transport = new FakeAppServerTransport(method => {
       if (method === 'initialize' || method === 'turn/interrupt') { return {}; }
@@ -215,11 +275,13 @@ describe('Codex app-server runtime', () => {
       detect: async () => ({ runtimeId: 'codex-app-server', available: true }),
       transportFactory: () => transport,
     });
-    const handle = await runtime.start(input(), sink(), { builtInSkills: skillsCatalog(), projectCwd: '/tmp/project' });
+    const output = sink();
+    const handle = await runtime.start(input(), output, { builtInSkills: skillsCatalog(), projectCwd: '/tmp/project' });
 
     await flush();
 
     await runtime.cancel(handle, 'canceled');
+    expect(output.emitted).toEqual([]);
 
     expect(transport.requests.find(request => request.method === 'turn/interrupt')?.params).toEqual({ threadId: 'thread-1', turnId: 'turn-1' });
     expect(transport.closed).toBe(true);
@@ -643,6 +705,49 @@ describe('Codex app-server runtime', () => {
     expect(runSink.emitted).toContainEqual({ type: 'end', reason: 'completed' });
   });
 
+  it.each(['TOOL_TOKEN_INVALID', 'TOOL_SCOPE_DENIED', 'RUN_TERMINAL'])('returns %s as a Canvas tool failure before dispatch', async code => {
+    const tokens = new ToolTokenStore();
+    const request = input();
+
+    request.commandCapabilities = ['item.updateProperty'];
+    request.initialCanvasSnapshot.capabilities.commands = request.commandCapabilities;
+    const { token } = tokens.mint(request.runId, request.projectId);
+    const transport = new FakeAppServerTransport(method => {
+      if (method === 'initialize' || method === 'turn/interrupt') { return {}; }
+      if (method === 'thread/start') { return { thread: { id: 'thread-1' } }; }
+      if (method === 'turn/start') { return { turn: { id: 'turn-1' } }; }
+      throw new Error(`Unexpected method: ${method}`);
+    });
+    const runtime = createCodexAppServerRuntime({
+      detect: async () => ({ runtimeId: 'codex', available: true }),
+      transportFactory: () => transport,
+      toolTokens: tokens,
+    });
+    const runSink = sink();
+    const handle = await runtime.start(request, runSink, {
+      builtInSkills: skillsCatalog(), projectCwd: '/tmp/project',
+      toolEnvironment: { ARTIS_TOOL_TOKEN: token },
+      assertRunCanPerformSideEffects: async () => {
+        if (code === 'RUN_TERMINAL') { throw new HTTPError(409, code, 'Run finished.'); }
+      },
+    });
+
+    try {
+      await flush();
+      if (code === 'TOOL_TOKEN_INVALID') { tokens.revokeRun(request.runId); }
+      if (code === 'TOOL_SCOPE_DENIED') { tokens.restrictRun(request.runId, ['canvas:inspect']); }
+      const result = await transport.emit({
+        id: 42, method: 'item/tool/call',
+        params: { callId: 'blocked', threadId: 'thread-1', turnId: 'turn-1', tool: 'canvas_command_proposal', arguments: {} },
+      });
+
+      expect(result).toMatchObject({ success: false, errorMessage: expect.stringContaining(`[${code}]`) });
+      expect(runSink.emitted).not.toContainEqual(expect.objectContaining({ type: 'canvas_command_proposal' }));
+    } finally {
+      await runtime.cancel(handle);
+    }
+  });
+
   it('returns validation error to Codex for malformed canvas_command_proposal arguments so the model can retry in-turn', async () => {
     const transport = new FakeAppServerTransport(method => {
       if (method === 'initialize') {return {};}
@@ -690,7 +795,7 @@ describe('Codex app-server runtime', () => {
     expect(runSink.emitted.filter(event => (event as { type?: string }).type === 'end')).toEqual([]);
   });
 
-  it('unblocks a pending canvas_command_proposal tool call when the run is canceled', async () => {
+  it.each(['cancel', 'process exit'])('unblocks a pending canvas_command_proposal on %s', async reason => {
     const transport = new FakeAppServerTransport(method => {
       if (method === 'initialize') {return {};}
       if (method === 'thread/start') {return { thread: { id: 'thread-cancel-proposal' } };}
@@ -732,15 +837,23 @@ describe('Codex app-server runtime', () => {
     });
 
     await flush();
-    await runtime.cancel(handle, 'canceled');
+    if (reason === 'cancel') {
+      await runtime.cancel(handle, 'canceled');
+    } else {
+      transport.exit.resolve();
+    }
     const result = await toolCallPromise;
 
     expect(result).toMatchObject({ success: false, errorMessage: 'The run is no longer active.' });
+    expect(transport.closed).toBe(true);
+    if (reason === 'process exit') {
+      expect(runSink.emitted).toContainEqual(expect.objectContaining({ type: 'fail', code: 'CODEX_APP_SERVER_EXITED' }));
+    }
   });
 
   it('enforces live ToolTokenStore.restrictRun scope contraction on dynamic tool calls', async () => {
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run-1', 'project-1', 60_000, 'conv-1', ['media:generate']);
+    const { token } = tokens.mint('run-1', 'project-1', 'conversation-1', ['media:generate']);
     const transport = new FakeAppServerTransport(method => {
       if (method === 'initialize') {return {};}
       if (method === 'thread/start') {return { thread: { id: 'thread-1' } };}

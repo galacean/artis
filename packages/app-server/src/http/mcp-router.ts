@@ -76,11 +76,7 @@ export function createMCPRouter (registry: HostToolRegistry, tokens: ToolTokenSt
       }
 
       const token = extractBearerToken(request.header('authorization'));
-      const grant = tokens.validateAny(token);
-
-      if (!grant) {
-        throw new HTTPError(403, 'TOOL_TOKEN_INVALID', 'A valid run-scoped tool token is required.');
-      }
+      const grant = tokens.requireGrant(token);
 
       await runs.assertToolRunActive(grant.runId, grant.projectId);
       const context = {
@@ -129,7 +125,7 @@ export function createMCPRouter (registry: HostToolRegistry, tokens: ToolTokenSt
         throw new HTTPError(404, 'MCP_TOOL_NOT_FOUND', `Host tool '${name}' is not registered.`);
       }
       if (!tool.requiredScopes.every(scope => grant.scopes.includes(scope))) {
-        throw new HTTPError(403, 'TOOL_TOKEN_INVALID', `Host tool '${name}' is not authorized by this run grant.`);
+        throw new HTTPError(403, 'TOOL_SCOPE_DENIED', `Host tool '${name}' is not authorized by this run grant.`);
       }
 
       const controller = new AbortController();

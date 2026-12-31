@@ -229,6 +229,57 @@ describe('remote Canvas MCP through the App Service access policy', () => {
     expect((await app.call('/v1/plugins')).installed.some((item: { id: string }) => item.id === id)).toBe(false);
   });
 
+  it('publishes after a 16-minute tool gap and can still query the work three hours into the run', async () => {
+    const app = await setup(false, true);
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now + 969_066);
+
+    try {
+      const result = await app.mcp('tools/call', { name: 'slides_publish', arguments: {
+        id: 'deck', title: 'Long generation',
+        pages: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><text>Page 1</text></svg>'],
+      } });
+
+      expect(result.status).toBe(200);
+      expect(JSON.parse((await result.json()).result.content[0].text)).toMatchObject({ pageCount: 1, itemIds: ['node-deck'] });
+      clock.mockReturnValue(now + 3 * 60 * 60_000);
+      const list = await app.mcp('tools/call', { name: 'work_list', arguments: { query: 'deck' } });
+
+      expect(list.status).toBe(200);
+      expect(JSON.parse((await list.json()).result.content[0].text)).toMatchObject({ total: 1 });
+    } finally {
+      clock.mockRestore();
+    }
+    await app.sink.end('completed');
+    expect(app.tokens.validateAny(app.token)).toBeUndefined();
+  });
+
+  it('issues independent credentials for successive runs in one conversation', async () => {
+    const app = await setup();
+    const { project, conversation, canvas, snapshot, token } = app;
+
+    app.tokens.restrictRun(app.run.runId, ['project:read']);
+    await app.sink.end('completed');
+    const { run } = await app.call('/v1/runs', {
+      protocolVersion: 1, projectId: project.id, conversationId: conversation.id, clientRequestId: 'second',
+      runtimeId: 'remote-fixture', agentId: 'agent', task: { kind: 'agent' }, message: 'Continue',
+      canvasRevision: 1, canvasVersion: canvas.version, canvasContentHash: canvas.contentHash, canvasSnapshot: snapshot,
+    });
+    const second = app.current();
+
+    expect(second.token).not.toBe(token);
+    expect(app.tokens.requireGrant(second.token)).toMatchObject({
+      runId: run.runId, projectId: project.id, conversationId: conversation.id, scopes: expect.arrayContaining(['canvas:inspect']),
+    });
+    const stale = await app.mcp('tools/list', undefined, token);
+
+    expect(stale.status).toBe(401);
+    expect(await stale.json()).toMatchObject({ code: 'TOOL_TOKEN_INVALID' });
+    expect((await app.mcp('tools/list')).status).toBe(200);
+    await second.sink.fail('RUNTIME_FAILED', 'Execution stopped');
+    expect((await app.mcp('tools/list')).status).toBe(401);
+  });
+
   it('publishes SVG pages as one work, refuses invalid edits, and revises the existing card', async () => {
     const app = await setup(false, true);
     const publish = async (input: unknown) => {
