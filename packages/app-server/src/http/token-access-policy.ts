@@ -101,7 +101,8 @@ export function createTokenAccessPolicy(secret: string, origins: string[]): AppS
 
         return;
       }
-      if (request.path === MCP_PATH && request.method === 'POST' && toolTokens.validateAny(bearer)) {
+      if (request.path === MCP_PATH && request.method === 'POST' && bearer !== undefined) {
+        toolTokens.requireGrant(bearer);
         next();
 
         return;

@@ -34,6 +34,7 @@ import type {
 import type { ProjectRestoration } from '../workspaces/checkpoints.js';
 import { PROJECT_RESTORATION_INSTRUCTION } from '../runtimes/agent-prompt.js';
 import { HTTPError } from '../http/errors.js';
+import { toolTokenLifetime } from '../security/tool-token-store.js';
 import type { RuntimeRegistry } from '../runtimes/registry.js';
 import type { AgentRuntimeAdapter, AgentRuntimeEventSink, AgentRuntimeHandle, AgentRuntimeStartInput } from '../runtimes/types.js';
 import { loadBuiltInSkills } from '../skills/built-in-skills.js';
@@ -130,7 +131,8 @@ export type RunServiceOptions = {
   canvasStore?: CanvasRepository;
   codeWorkspaces?: WorkspaceProjectHost;
   mediaService?: Pick<MediaService, 'openResource'> & Partial<Pick<MediaService, 'get' | 'uploadCanvasRender' | 'releasePreviews' | 'readProjectImage' | 'cancel' | 'cancelTasksAndWait' | 'cancelProjectTasksAndWait' | 'cancelConversationTasksAndWait'>>;
-  createToolEnvironment?: (runId: string, projectId: string, conversationId: string) => NodeJS.ProcessEnv;
+  toolTokenTtlMs?: number;
+  createToolEnvironment?: (runId: string, projectId: string, conversationId: string, remainingMs: number) => NodeJS.ProcessEnv;
   revokeToolAccess?: (runId: string) => void;
   findCreativeExecutionContext?: (projectId: string, conversationId: string) => CreativeExecutionContext | undefined | Promise<CreativeExecutionContext | undefined>;
   completeCreativeExecution?: (context: CreativeExecutionContext, state: 'delivered' | 'failed' | 'canceled') => 'delivered' | 'failed' | 'canceled' | false | Promise<'delivered' | 'failed' | 'canceled' | false>;
@@ -162,6 +164,7 @@ type RunCreationOptions = {
 /** The plugin manages tasks and receives execution results from the host service that hosts it. */
 export class RunService {
   private readonly handles = new Map<string, { adapter: AgentRuntimeAdapter; handle: AgentRuntimeHandle; restorationEpoch?: number }>();
+  private readonly toolDeadlines = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly launches = new Map<string, AbortController>();
   private readonly finishingRuns = new Map<string, Promise<void>>();
   private readonly finishingReasons = new Map<string, 'suspended' | 'completed' | 'failed' | 'canceled'>();
@@ -199,6 +202,10 @@ export class RunService {
 
     for (const run of runs) {
       if (!TERMINAL_STATUSES.has(run.status)) {
+        if (this.options.createToolEnvironment && this.remainingToolTime(run) <= 0) {
+          await this.expireToolAccess(run.runId);
+          continue;
+        }
         const runtime = this.runtimeRegistry.get(run.runtimeId);
 
         const restored = this.options.plugins ? await this.options.plugins.restore(run.runId) : true;
@@ -209,7 +216,7 @@ export class RunService {
             const workspace = await this.options.codeWorkspaces.resumeRun(run.projectId, run.conversationId, run.runId);
             const handle = await runtime.recover(run.runId, this.createSink(run.runId), {
               builtInSkills: this.skillsFor(run.runId)!, projectCwd: workspace.rootPath!,
-              toolEnvironment: this.options.createToolEnvironment?.(run.runId, run.projectId, run.conversationId),
+              toolEnvironment: this.createToolEnvironment(run),
               getCreativeExecutionContext: () => this.getCreativeExecutionContext(run.runId, run.projectId),
               finalizeWorkspace: async () => { await this.options.codeWorkspaces!.accept(run.projectId, run.conversationId, `run-${run.runId}`); },
               assertRunCanPerformSideEffects: () => this.assertToolRunActive(run.runId, run.projectId),
@@ -561,6 +568,11 @@ export class RunService {
         .map((entry, index, all) => index === all.length - 1 && entry.role === 'user'
           ? { ...entry, content: request.message + attachmentContext }
           : entry);
+
+      // Cancellation can finish while attachment preparation is still in progress.
+      if (launch.signal.aborted || this.finishingReasons.has(runId)) {
+        return { created: true, run: this.toRunRecord((await this.requireRun(runId)).run) };
+      }
       const launchRestorationEpoch = currentContext.projectRestoration?.epoch;
       const handle = await runtime.start({
         runId: created.run.runId,
@@ -596,7 +608,7 @@ export class RunService {
         } : {}),
         assistantMessageId,
         previousAssistantMessageId,
-        toolEnvironment: { ...this.options.createToolEnvironment?.(created.run.runId, request.projectId, request.conversationId), ...(workspacePreparation?.provider === 'local' ? { PATH: [workspaceToolDirectory, process.env.PATH].filter(Boolean).join(path.delimiter) } : {}) },
+        toolEnvironment: { ...this.createToolEnvironment(created.run), ...(workspacePreparation?.provider === 'local' ? { PATH: [workspaceToolDirectory, process.env.PATH].filter(Boolean).join(path.delimiter) } : {}) },
         assertRunCanPerformSideEffects: () => this.assertToolRunActive(created.run.runId, request.projectId),
         getCreativeExecutionContext: () => this.getCreativeExecutionContext(created.run.runId, request.projectId),
       });
@@ -614,6 +626,11 @@ export class RunService {
         await sink.fail(error.code, error.message);
 
         return { created: true, run: this.toRunRecord((await this.requireRun(created.run.runId)).run) };
+      }
+      if (error instanceof HTTPError && error.code === 'TOOL_TOKEN_EXPIRED') {
+        await this.expireToolAccess(runId);
+
+        return { created: true, run: this.toRunRecord((await this.requireRun(runId)).run) };
       }
       this.runtimeRegistry.invalidate(request.runtimeId);
       await sink.fail('RUNTIME_START_FAILED', 'The selected runtime could not start.');
@@ -687,6 +704,34 @@ export class RunService {
     return this.options.codeWorkspaces.projectCatalog(projectId);
   }
 
+  // Recovery receives a new credential, but never a fresh time budget.
+  private remainingToolTime (run: StoredRun): number {
+    const ttl = toolTokenLifetime(this.options.toolTokenTtlMs);
+
+    return ttl - Math.max(0, Date.now() - run.createdAt);
+  }
+
+  private createToolEnvironment (run: StoredRun): NodeJS.ProcessEnv | undefined {
+    if (!this.options.createToolEnvironment) { return; }
+    const remaining = this.remainingToolTime(run);
+
+    if (remaining <= 0) { throw new HTTPError(401, 'TOOL_TOKEN_EXPIRED', 'The run tool token has expired.'); }
+    const { runId, projectId, conversationId } = run;
+    const environment = this.options.createToolEnvironment(runId, projectId, conversationId, remaining);
+    const timer = setTimeout(() => {
+      void this.expireToolAccess(runId).catch(() => console.error('Unable to close expired run', runId));
+    }, remaining);
+
+    timer.unref();
+    this.toolDeadlines.set(runId, timer);
+
+    return environment;
+  }
+
+  private expireToolAccess (runId: string): Promise<void> {
+    return this.finish(runId, 'failed', 'TOOL_TOKEN_EXPIRED', 'The run reached its tool authorization deadline.', false);
+  }
+
   async assertToolRunActive (runId: string, projectId: string): Promise<void> {
     if (this.interactionBlockedRuns.has(runId)) {
       throw new HTTPError(409, 'RUN_SUSPENDED', 'This run has requested user input and cannot perform more actions.');
@@ -696,7 +741,10 @@ export class RunService {
     }
     const run = (await this.requireRun(runId)).run;
 
-    if (run.projectId !== projectId || TERMINAL_STATUSES.has(run.status)) {
+    if (run.projectId !== projectId) {
+      throw new HTTPError(403, 'PROJECT_MISMATCH', 'The run belongs to another project.');
+    }
+    if (TERMINAL_STATUSES.has(run.status)) {
       throw new HTTPError(409, 'RUN_TERMINAL', 'This run cannot perform more actions.');
     }
     if (this.interactionBlockedRuns.has(runId)) {
@@ -1602,6 +1650,10 @@ export class RunService {
       return pending;
     }
     this.finishingReasons.set(runId, reason);
+    // Fence new tool calls before asynchronous cancellation and workspace cleanup.
+    clearTimeout(this.toolDeadlines.get(runId));
+    this.toolDeadlines.delete(runId);
+    this.options.revokeToolAccess?.(runId);
     const finishing = this.finishOnce(runId, reason, errorCode, errorMessage, retryable);
 
     this.finishingRuns.set(runId, finishing);
@@ -1696,7 +1748,6 @@ export class RunService {
     this.options.plugins?.end(runId);
     this.canvasContextOrder.delete(runId);
     this.canvasContexts.delete(runId);
-    this.options.revokeToolAccess?.(runId);
   }
 
   private async cancelRunMediaTasks (runId: string): Promise<void> {

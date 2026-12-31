@@ -535,7 +535,7 @@ describe('media persistence and authority', () => {
     await expect(output.readInput('project-1', retained)).resolves.toMatchObject({ bytes: png });
   });
 
-  it('renews a scoped token expiry while the active run continues using it', () => {
+  it('keeps a fixed deadline even when the active run continues using its token', () => {
     vi.useFakeTimers();
     try {
       vi.setSystemTime(0);
@@ -545,10 +545,11 @@ describe('media persistence and authority', () => {
 
       vi.setSystemTime(initialExpiry - 100);
       expect(tokens.validate(token, 'ui:write')).toBeDefined();
-      expect(grant.expiresAt).toBe(initialExpiry + 900);
+      expect(grant.expiresAt).toBe(initialExpiry);
 
-      vi.setSystemTime(initialExpiry + 100);
-      expect(tokens.validate(token, 'ui:write')).toBeDefined();
+      vi.setSystemTime(initialExpiry);
+      expect(tokens.validate(token, 'ui:write')).toBeUndefined();
+      expect(() => tokens.requireGrant(token)).toThrow(expect.objectContaining({ code: 'TOOL_TOKEN_EXPIRED' }));
       tokens.revokeRun('run-1');
       expect(tokens.validate(token, 'ui:write')).toBeUndefined();
     } finally {

@@ -653,7 +653,7 @@ export function createOpenAIRuntime (options: OpenAIRuntimeOptions = {}): AgentR
       return;
     }
     const hostTools = options.hostTools?.();
-    const activeScopes = resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN);
+    const activeScopes = resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN, input);
     const registryContext = {
       runId: input.runId,
       projectId: input.projectId,
@@ -981,7 +981,7 @@ export function createOpenAIRuntime (options: OpenAIRuntimeOptions = {}): AgentR
 
         return hostTools.execute({
           ...registryContext,
-          scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN),
+          scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN, input),
           toolCallId,
           toolToken: context.toolEnvironment?.ARTIS_TOOL_TOKEN,
           daemonUrl: context.toolEnvironment?.ARTIS_DAEMON_URL,

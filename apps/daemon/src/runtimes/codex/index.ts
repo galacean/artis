@@ -85,18 +85,15 @@ function structuredDynamicToolOutput (value: unknown, supportedStructured: boole
   };
 }
 
-function dynamicToolErrorOutput (error: unknown): unknown {
-  return { success: false, errorMessage: error instanceof Error ? error.message : String(error) };
+function dynamicToolErrorOutput (error: unknown) {
+  const detail = error instanceof Error ? error.message : String(error);
+  const code = error instanceof Error && 'code' in error && typeof error.code === 'string' ? error.code : undefined;
+
+  return { success: false, errorMessage: code !== undefined ? '[' + code + '] ' + detail : detail };
 }
 
 function resolveActiveToolScopes (state: CodexAppServerState): readonly ToolScope[] {
-  if (state.toolTokens) {
-    const grant = state.toolTokens.validateAny(state.context.toolEnvironment?.ARTIS_TOOL_TOKEN);
-
-    return grant?.runId === state.input.runId && grant.projectId === state.input.projectId ? grant.scopes : [];
-  }
-
-  return resolveRunToolScopes(state.toolTokens, state.context.toolEnvironment?.ARTIS_TOOL_TOKEN);
+  return resolveRunToolScopes(state.toolTokens, state.context.toolEnvironment?.ARTIS_TOOL_TOKEN, state.input);
 }
 
 export function createCodexAppServerRuntime (options: CodexAppServerRuntimeOptions = {}): AgentRuntimeAdapter {
@@ -135,7 +132,7 @@ export function createCodexAppServerRuntime (options: CodexAppServerRuntimeOptio
         runtimeId: descriptor.id,
         providerIdentity,
         bootstrap,
-        scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN),
+        scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN, input),
         input,
         context,
       });
@@ -651,11 +648,11 @@ async function executeDynamicTool (state: CodexAppServerState, params: Record<st
 
     return structuredDynamicToolOutput(result, params?.supportedResultFormat === 'structuredContent');
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const result = dynamicToolErrorOutput(error);
 
-    await state.sink.emit({ type: 'tool_result', toolUseId, content: message, isError: true });
+    await state.sink.emit({ type: 'tool_result', toolUseId, content: result.errorMessage, isError: true });
 
-    return dynamicToolErrorOutput(error);
+    return result;
   }
 }
 

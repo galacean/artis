@@ -30,7 +30,7 @@ afterEach(async () => {
   }
 });
 
-async function setup(readOnly = false, workspace = false, task: RunTask = { kind: 'agent' }, fullTools = workspace) {
+async function setup(readOnly = false, workspace = false, task: RunTask = { kind: 'agent' }, fullTools = workspace, toolTokenTtlMs?: number) {
   directory = await mkdtemp(path.join(tmpdir(), 'remote-canvas-mcp-'));
   let token = '';
   let tokens!: ToolTokenStore;
@@ -41,6 +41,7 @@ async function setup(readOnly = false, workspace = false, task: RunTask = { kind
 
   server = await startAppServer({
     plugins: createOfficialServerPlugins(),
+    toolTokenTtlMs,
     dataDirectory: directory,
     accessPolicy: createTokenAccessPolicy(secret, []),
     configure: context => {
@@ -227,6 +228,49 @@ describe('remote Canvas MCP through the App Service access policy', () => {
     await app.current().sink.end('completed');
     await app.call('/v1/plugins/' + id, undefined, 'DELETE');
     expect((await app.call('/v1/plugins')).installed.some((item: { id: string }) => item.id === id)).toBe(false);
+  });
+
+  it('can publish slides and query the work after 16 minutes of local-only generation', async () => {
+    const app = await setup(false, true);
+    const { expiresAt } = app.tokens.requireGrant(app.token);
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now + 969_066);
+
+    try {
+      const result = await app.mcp('tools/call', { name: 'slides_publish', arguments: {
+        id: 'deck', title: 'Long generation',
+        pages: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><text>Page 1</text></svg>'],
+      } });
+
+      expect(result.status).toBe(200);
+      expect(JSON.parse((await result.json()).result.content[0].text)).toMatchObject({ pageCount: 1, itemIds: ['node-deck'] });
+      const list = await app.mcp('tools/call', { name: 'work_list', arguments: { query: 'deck' } });
+
+      expect(JSON.parse((await list.json()).result.content[0].text)).toMatchObject({ total: 1 });
+      // Moving past the original deadline must not grant an extra 16 minutes.
+      clock.mockReturnValue(expiresAt);
+      const expired = await app.mcp('tools/list');
+
+      expect(expired.status).toBe(401);
+      expect(await expired.json()).toMatchObject({ code: 'TOOL_TOKEN_EXPIRED' });
+    } finally {
+      clock.mockRestore();
+    }
+    await app.sink.end('completed');
+    expect(app.tokens.validateAny(app.token)).toBeUndefined();
+  });
+
+  it('fails an active run at its configured deadline and revokes the grant', async () => {
+    const app = await setup(false, false, { kind: 'agent' }, false, 500);
+
+    expect(app.tokens.validateAny(app.token)).toBeDefined();
+    await vi.waitFor(async () => {
+      expect(await app.runs.getRun(app.run.runId, app.conversation.id)).toMatchObject({
+        status: 'failed', terminalReason: 'TOOL_TOKEN_EXPIRED',
+      });
+    }, { timeout: 3_000 });
+    expect(app.tokens.validateAny(app.token)).toBeUndefined();
+    expect((await app.mcp('tools/list')).status).toBe(401);
   });
 
   it('publishes SVG pages as one work, refuses invalid edits, and revises the existing card', async () => {

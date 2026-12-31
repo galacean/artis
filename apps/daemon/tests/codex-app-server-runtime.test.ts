@@ -740,7 +740,7 @@ describe('Codex app-server runtime', () => {
 
   it('enforces live ToolTokenStore.restrictRun scope contraction on dynamic tool calls', async () => {
     const tokens = new ToolTokenStore();
-    const { token } = tokens.mint('run-1', 'project-1', 60_000, 'conv-1', ['media:generate']);
+    const { token } = tokens.mint('run-1', 'project-1', 60_000, 'conversation-1', ['media:generate']);
     const transport = new FakeAppServerTransport(method => {
       if (method === 'initialize') {return {};}
       if (method === 'thread/start') {return { thread: { id: 'thread-1' } };}

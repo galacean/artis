@@ -289,7 +289,7 @@ describe('UI tool routes', () => {
 
     const unauthorized = await callMCP(baseURL, '', 'ui_workflow_read', { workflowId: started.workflow.workflowId });
 
-    expect(unauthorized.status).toBe(403);
+    expect(unauthorized.status).toBe(401);
   });
 
   it('starts a UI workflow without a generation authorization record', async () => {

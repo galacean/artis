@@ -291,7 +291,7 @@ export function createAgyRuntime (options: AgyRuntimeOptions = {}): AgentRuntime
           const bootstrap = agyBootstrap(context);
           const checkpoint = nativeSession({
             sessionStore: options.sessionStore, runtimeId: manifest.descriptor.id, input, context, bootstrap,
-            scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN),
+            scopes: resolveRunToolScopes(options.toolTokens, context.toolEnvironment?.ARTIS_TOOL_TOKEN, input),
             providerIdentity: hashRuntimeContext({ executablePath, home: environment.HOME, version: availability.version }),
           });
 

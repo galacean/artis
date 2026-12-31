@@ -81,7 +81,7 @@ export class HostToolRegistry {
       throw new HostToolError('HOST_TOOL_UNAVAILABLE', 409, `Host tool '${name}' is not available for this run.`);
     }
     if (!tool.requiredScopes.every(scope => context.scopes.includes(scope))) {
-      throw new HostToolError('TOOL_TOKEN_INVALID', 403, `Host tool '${name}' is missing required authorization scopes.`);
+      throw new HostToolError('TOOL_SCOPE_DENIED', 403, `Host tool '${name}' is missing required authorization scopes.`);
     }
 
     return await tool.execute(context, input) as TOutput;

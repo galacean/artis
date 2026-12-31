@@ -122,6 +122,12 @@ The local daemon registers Codex App Server, agy and OpenAI-compatible providers
 
 The browser Bridge checks canvas mutations, requests confirmation when required and returns a receipt after persistence. Cancellation prevents late submissions. Screenshots use the runtime's vision input. Use export tools for downloads. File tasks complete when the project accepts the final work. See the [workspace contract](agent-workspaces.md).
 
+### Run tool authorization
+
+A file generation task can spend more than 15 minutes running local commands between two host tool calls. Tool access lasts until the run begins to finish, suspend or cancel, with a fixed two-hour limit from run creation. Calls do not extend this deadline. A recovered run gets a new credential for the remaining time only.
+
+Set `ARTIS_TOOL_TOKEN_TTL_MS` on the service process or pass `toolTokenTtlMs` to `startAppServer`. The option takes precedence. Use a positive integer up to 2147483647 ms. On timeout, the service fails the run with `TOOL_TOKEN_EXPIRED`. Start a new run to continue. This setting is independent of workspace idle cleanup.
+
 ## Host registration and process management
 
 A deployed service only needs a connection. For local process management, register a host in `scripts/dev/host-services.mjs` or supply an external module with `--services <module>`. The module provides configuration, process identification, health checks and startup.

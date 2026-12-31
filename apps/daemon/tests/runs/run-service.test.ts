@@ -168,7 +168,49 @@ describe('RunService', () => {
     expect(releasePreviews).toHaveBeenCalledWith('project-1', second.run.runId);
   });
 
+  it('does not grant another lifetime to an expired run on restart', async () => {
+    const store = new InMemoryRunStore();
+    const issue = vi.fn(() => ({}));
+    const { run } = await store.create({
+      runId: 'run-expired', projectId: 'project-1', conversationId: 'session-1', runtimeId: 'test', agentId: 'agent',
+      task: { kind: 'agent' }, clientRequestId: 'expired', requestMessage: 'Hello', requestHash: 'hash', snapshotId: 'snapshot-1',
+    });
+    const now = vi.spyOn(Date, 'now').mockReturnValue(run.createdAt + 7_200_001);
+
+    try {
+      const service = await createService(store, undefined, undefined, { createToolEnvironment: issue });
+
+      expect(issue).not.toHaveBeenCalled();
+      await expect(service.getRun(run.runId, run.conversationId)).resolves.toMatchObject({
+        status: 'failed', terminalReason: 'TOOL_TOKEN_EXPIRED',
+      });
+    } finally {
+      now.mockRestore();
+    }
+  });
+
+  it('revokes tool access before cancellation finishes', async () => {
+    const revoke = vi.fn();
+    const cancel = vi.fn(async () => {});
+    const runtime: AgentRuntimeAdapter = { ...scriptedRuntime, start: async () => ({}), cancel };
+    const service = new RunService(new InMemoryRunStore(), new RuntimeRegistry([runtime]), {
+      builtInSkills: await loadBuiltInSkills(),
+      prepareProjectDirectory: async () => {},
+      resolveProjectDirectory: () => '/test-projects/project-1',
+      stageBuiltInSkills: async () => {},
+      createToolEnvironment: () => ({}),
+      revokeToolAccess: revoke,
+    });
+    const { run } = await service.createRun(createRequest());
+
+    await service.cancelRun(run.runId, run.conversationId);
+    expect(revoke).toHaveBeenCalledExactlyOnceWith(run.runId);
+    expect(revoke).toHaveBeenCalledBefore(cancel);
+    await expect(service.assertToolRunActive(run.runId, run.projectId)).rejects.toMatchObject({ code: 'RUN_TERMINAL' });
+  });
+
   it('persists suspended as a terminal run status across daemon initialization', async () => {
+    const revoke = vi.fn();
     const store = new InMemoryRunStore();
     const handle: AgentRuntimeHandle = {};
     const cancel = vi.fn(async () => {});
@@ -180,6 +222,8 @@ describe('RunService', () => {
       cancel,
     };
     const service = new RunService(store, new RuntimeRegistry([runtime]), {
+      createToolEnvironment: () => ({}),
+      revokeToolAccess: revoke,
       builtInSkills: await loadBuiltInSkills(),
       resolveProjectDirectory: () => '/test-projects/project-1',
       prepareProjectDirectory: async () => {},
@@ -188,6 +232,7 @@ describe('RunService', () => {
     const { run } = await service.createRun(createRequest());
 
     await expect(service.suspendRun(run.runId, run.conversationId)).resolves.toMatchObject({ status: 'suspended' });
+    expect(revoke).toHaveBeenCalledBefore(cancel);
     expect(cancel).toHaveBeenCalledWith(handle, 'suspended');
     expect((await store.replayEvents(run.runId)).filter(event => event.type === 'end')).toMatchObject([{ payload: { reason: 'suspended' } }]);
     await service.initialize();

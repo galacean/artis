@@ -153,8 +153,8 @@ describe('App Service HTTP MCP', () => {
       body: JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'canvas_inspect', arguments: {} } }),
     });
 
-    expect(listed.status).toBe(403);
-    expect(called.status).toBe(403);
+    expect(listed.status).toBe(401);
+    expect(called.status).toBe(401);
   });
 
   it('handles ping and initialized notifications before tool authorization', async () => {
@@ -188,6 +188,7 @@ describe('App Service HTTP MCP', () => {
     });
 
     expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: { code: 'TOOL_SCOPE_DENIED' } });
   });
 
   it('cancels an active tool call by JSON-RPC request id', async () => {
@@ -275,7 +276,7 @@ describe('App Service HTTP MCP', () => {
         body: JSON.stringify({ jsonrpc: '2.0', id: 4, method, params: { name: 'canvas_inspect', arguments: {} } }),
       });
 
-      expect(response.status).toBe(403);
+      expect(response.status).toBe(401);
     }
   });
 

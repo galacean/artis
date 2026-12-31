@@ -7,7 +7,7 @@ import { extensionPackageTool } from './extension-packages.js';
 import { PublishedViews } from './published-views.js';
 import { PluginHost } from './plugin-host.js';
 import type { ServerPlugin } from './plugin-host.js';
-import { ALL_TOOL_SCOPES } from './security/tool-token-store.js';
+import { ALL_TOOL_SCOPES, toolTokenLifetime } from './security/tool-token-store.js';
 import { createAppHTTPHandler } from './http/app.js';
 import { RuntimeRegistry } from './runtimes/registry.js';
 import { JSONProviderProfileStore } from './providers/provider-profile-store.js';
@@ -68,6 +68,8 @@ export type AppServerOptions = {
   defaultWorkspaceProvider?: string;
   /** Idle runtime garbage collection wait time, in milliseconds. Defaults to 15 minutes, set to 0 to disable. */
   workspaceIdleMs?: number;
+  /** Maximum tool access per run, in milliseconds. Defaults to two hours, including time before recovery. */
+  toolTokenTtlMs?: number;
   /** Hosts can be set to false when showing an empty project guide on their own. */
   welcomeProjects?: boolean;
   /** A trusted example directory address; if not provided, read from `ARTIS_EXAMPLES_CATALOG_URL`. If not configured, use the built-in example. */
@@ -117,12 +119,14 @@ async function closeServer (server: Server): Promise<void> {
 
 /** Start an HTTP service and return the access address and close function. By default, bind to the localhost loopback address, and the system assigns the port. */
 export async function startAppServer(options: AppServerOptions): Promise<AppServer> {
+  const configured = process.env.ARTIS_TOOL_TOKEN_TTL_MS;
+  const toolTokenTtlMs = toolTokenLifetime(options.toolTokenTtlMs ?? (configured === undefined ? undefined : Number(configured)));
   const dataDirectory = options.dataDirectory ?? resolveAgentDataDirectory();
   const directoryLock = await DaemonDirectoryLock.acquire(dataDirectory);
   const database = options.database ?? new AgentDatabase(dataDirectory);
 
   try {
-    return await startAppServerWithLock(options, dataDirectory, directoryLock, database);
+    return await startAppServerWithLock({ ...options, toolTokenTtlMs }, dataDirectory, directoryLock, database);
   } catch (error) {
     try {
       database.close();
@@ -187,8 +191,9 @@ async function startAppServerWithLock(options: AppServerOptions, dataDirectory: 
     codeWorkspaces,
     mediaService,
     plugins,
-    createToolEnvironment: (runId, projectId, conversationId) => {
-      const { token } = toolTokens.mint(runId, projectId, undefined, conversationId, plugins.scopes(runId, ALL_TOOL_SCOPES));
+    toolTokenTtlMs: options.toolTokenTtlMs,
+    createToolEnvironment: (runId, projectId, conversationId, remainingMs) => {
+      const { token } = toolTokens.mint(runId, projectId, remainingMs, conversationId, plugins.scopes(runId, ALL_TOOL_SCOPES));
 
       return {
         ARTIS_PROJECT_Id: projectId,
