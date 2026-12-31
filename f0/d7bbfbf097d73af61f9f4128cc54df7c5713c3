@@ -1,0 +1,77 @@
+packages/app-server/src/security/tool-token-store.ts
+  s_e730a798f4122e::t_9e736da813f565 4,74,76,80,89
+  s_e730a798f4122e::t_c59fb1d2a21629 5
+  s_e730a798f4122e::t_c81d9e5139fc56 2,6-14,34,39,42,46,48,55,58,77,79,82-88,90-91,97,106
+  s_e730a798f4122e::t_321c5257fee400 3
+apps/daemon/src/runtimes/agy/index.ts
+  s_e730a798f4122e::t_9331a9c9fbf09f 294
+apps/daemon/src/runtimes/codex/index.ts
+  s_e730a798f4122e::t_9331a9c9fbf09f 96,135
+  s_e730a798f4122e::t_b6271eb574ba9f 92
+  s_e730a798f4122e::t_9e736da813f565 88-91,651,653,655
+docs/app-services.md
+  s_e730a798f4122e::t_de34551ba0ec04 125-130
+packages/app-server/src/server.ts
+  s_e730a798f4122e::t_c81d9e5139fc56 10,71-72,122-123,129,194-196
+packages/app-server/src/runs/run-service.ts
+  s_e730a798f4122e::t_c59fb1d2a21629 571
+  s_e730a798f4122e::t_9e736da813f565 572-575,719-720,722,726
+  s_e730a798f4122e::t_9331a9c9fbf09f 37,134-135,167,205-208,219,611,630-634,707-718,721,723-725,727-734,744-747,1653-1656
+packages/app-server/src/runtimes/openai/index.ts
+  s_e730a798f4122e::t_9331a9c9fbf09f 656,984
+apps/daemon/tests/codex-app-server-runtime.test.ts
+  s_e730a798f4122e::t_9331a9c9fbf09f 743
+packages/app-server/tests/http/mcp-router.test.ts
+  s_e730a798f4122e::t_45a7f97c1a3cc3 191
+  s_e730a798f4122e::t_9331a9c9fbf09f 156-157,279
+packages/app-server/tests/remote-canvas-mcp.test.ts
+  s_e730a798f4122e::t_9e736da813f565 235,251
+  s_e730a798f4122e::t_45a7f97c1a3cc3 33,44,233-234,236-250,252-274
+  s_e730a798f4122e::t_4d67dd3ef80d61 275
+packages/app-server/src/runtimes/host-tool-registry.ts
+  s_e730a798f4122e::t_c81d9e5139fc56 84
+packages/app-server/src/http/mcp-router.ts
+  s_e730a798f4122e::t_c81d9e5139fc56 79,128
+apps/daemon/src/connect/access-policy.ts
+  s_e730a798f4122e::t_c81d9e5139fc56 112-113
+packages/app-server/tests/tool-token-store.test.ts
+  s_e730a798f4122e::t_9e736da813f565 1-44
+apps/daemon/tests/http/ui-tool-routes.test.ts
+  s_e730a798f4122e::t_9331a9c9fbf09f 292
+docs/app-services-zh_CN.md
+  s_e730a798f4122e::t_de34551ba0ec04 127-132
+apps/daemon/tests/media/media-persistence.test.ts
+  s_e730a798f4122e::t_9331a9c9fbf09f 538,548,550-552
+packages/app-server/src/http/token-access-policy.ts
+  s_e730a798f4122e::t_9e736da813f565 104
+  s_e730a798f4122e::t_c81d9e5139fc56 105
+apps/daemon/tests/runs/run-service.test.ts
+  s_e730a798f4122e::t_b6271eb574ba9f 171-191
+  s_e730a798f4122e::t_e734ccf00f76d5 192-211,213,225-226,235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "f0d7bbfbf097d73af61f9f4128cc54df7c5713c3",
+  "prompts": {},
+  "sessions": {
+    "s_e730a798f4122e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c683-8977-7f12-8720-6396fb41dc95",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zheeeng <air.island.eair.island.e@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_45a7f97c1a3cc3": 6,
+    "t_9331a9c9fbf09f": 6,
+    "t_9e736da813f565": 6,
+    "t_b6271eb574ba9f": 6,
+    "t_c59fb1d2a21629": 6,
+    "t_c81d9e5139fc56": 6,
+    "t_de34551ba0ec04": 6,
+    "t_e734ccf00f76d5": 6
+  }
+}
